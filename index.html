@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="color-scheme" content="dark">
+<title>🥋 Taekwondo Progress</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#0c0c0e;--card:#16161a;--card2:#1f1f25;--bd:#2d2d36;--red:#d9001b;--red2:#ff4057;--tx:#f4f4f5;--mu:#a1a1ad;--ok:#2ecc71;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + var(--safe))}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h2{margin:0 0 8px;font-size:1.1rem}
+h3{margin:0}
+.mu{color:var(--mu)}.small{font-size:.86rem}.grow{flex:1;min-width:0;word-break:break-word}
+.top{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.94);border-bottom:2px solid var(--red);padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top h1{margin:0;font-size:1.05rem;font-weight:800;letter-spacing:.2px}
+.sv{background:var(--card2);border:1px solid var(--bd);border-radius:20px;padding:6px 12px;font-size:.78rem;color:var(--mu);min-height:36px}
+.sv.bad{color:#ffd28a;border-color:#7a5a00;background:#3b2a00}
+#banner{display:none;background:#5a1d00;color:#ffd9c2;padding:10px 14px;font-size:.88rem;border-bottom:1px solid #a33}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.card>h2:first-child{display:flex;align-items:center;gap:8px}
+.big{font-size:2rem;font-weight:800;color:var(--red2)}
+.bar{height:10px;background:#2a2a31;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:8px;transition:width .3s}
+.bar.ok i{background:linear-gradient(90deg,#1f9d57,var(--ok))}
+.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center;font-size:.8rem;color:var(--mu)}
+.stat b{display:block;font-size:1.4rem;color:var(--tx)}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;min-height:48px;padding:0 16px;font-weight:700}
+.btn:active{filter:brightness(.8)}
+.btn.sm{min-height:42px;font-size:.9rem;padding:0 12px}
+.btn.ghost{background:var(--card2);border:1px solid var(--bd);color:var(--tx)}
+.btn.danger{background:#3a0b10;color:#ff8c98;border:1px solid #6b1a24}
+.btn.full{width:100%;margin:6px 0}
+.ic{background:var(--card2);border:1px solid var(--bd);border-radius:10px;min-width:44px;min-height:44px;font-size:1.05rem}
+input,textarea,select{width:100%;background:#0f0f13;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:12px;font:inherit;min-height:46px}
+textarea{resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--red);border-color:var(--red)}
+.fl{display:block;margin:12px 0 4px;font-size:.88rem;color:var(--mu)}
+.chk{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer}
+.chk input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--red)}
+.chk.mini{min-height:44px;font-size:.85rem;color:var(--mu);flex:none}
+.pill{display:inline-block;font-size:.72rem;padding:2px 9px;border-radius:12px;background:var(--card2);border:1px solid var(--bd);color:var(--mu);white-space:nowrap}
+.pill.red{color:#ffb3bc;border-color:#6b1a24;background:#2a0b10}
+.pill.ok{color:#8ff0b5;border-color:#1d5c38;background:#0d2418}
+.warn{background:#3b2a00;border:1px solid #7a5a00;color:#ffdf8a;border-radius:12px;padding:12px;margin-bottom:12px;font-size:.9rem}
+.note{background:#1a1216;border:1px solid #4a1b26;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.92rem}
+.tip{background:var(--card2);border-left:3px solid var(--red2);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.92rem}
+/* navigation */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#000;border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--safe)}
+.tabbar button{position:relative;background:none;border:0;color:var(--mu);padding:8px 2px 6px;font-size:.7rem;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabbar button span{font-size:1.35rem;line-height:1}
+.tabbar button.on{color:#fff}
+.tabbar button.on::before{content:"";position:absolute;top:-1px;left:25%;right:25%;height:3px;background:var(--red2);border-radius:0 0 3px 3px}
+.tabbar .badge{position:absolute;top:6px;left:calc(50% + 8px);width:11px;height:11px;border-radius:50%;background:var(--red2);border:2px solid #000}
+.fab{position:fixed;right:14px;bottom:calc(72px + var(--safe));z-index:9;background:var(--red);border:0;border-radius:28px;min-height:52px;padding:0 20px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.6);color:#fff}
+.fab[hidden]{display:none}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{background:none;border:0;border-radius:10px;min-height:44px;font-weight:700;color:var(--mu)}
+.seg button.on{background:var(--red);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+.chip{flex:none;background:var(--card);border:1px solid var(--bd);border-radius:20px;min-height:40px;padding:0 14px;color:var(--mu);font-size:.9rem}
+.chip.on{background:#2a0b10;border-color:var(--red2);color:#fff}
+/* listes */
+.li{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:8px;min-height:64px}
+.li:active{background:var(--card2)}
+.li.dim{opacity:.72}
+.li b{display:block}
+.li small{display:block;color:var(--mu);font-size:.8rem;line-height:1.3}
+.li .chev{color:var(--mu);font-size:1.4rem;flex:none}
+.dot{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.25rem;background:var(--card2)}
+.pills{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+details.mod>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;font-weight:700;cursor:pointer}
+details.mod>summary::-webkit-details-marker,details.g>summary::-webkit-details-marker{display:none}
+details.mod>summary::after{content:"▾";color:var(--mu);margin-left:4px}
+details.mod[open]>summary::after{content:"▴"}
+.pc{color:var(--red2);font-weight:700}
+.pr{display:flex;align-items:center;gap:6px;border-top:1px solid var(--bd)}
+.item{border-top:1px solid var(--bd);padding:8px 0}
+.gh{margin:16px 2px 6px;font-size:.82rem;text-transform:uppercase;letter-spacing:.6px;color:var(--mu)}
+.lex{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;margin-bottom:6px}
+.hg{color:var(--red2);margin-left:6px}
+.stars{display:flex;gap:4px}
+.stars button{background:none;border:0;font-size:2rem;min-width:46px;min-height:46px;color:#555}
+.stars button.on{color:#ffb400}
+.gold{color:#ffb400}
+.ring{width:104px;height:104px;flex:none}
+.hero{display:flex;gap:14px;align-items:center}
+.seg button{font-size:.82rem}
+.qcard{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:12px;min-height:150px}
+.qcard .q{font-size:1.15rem;font-weight:700;margin:10px 0 6px}
+.qcard .hgq{color:var(--red2);font-size:1.3rem;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);border:2px solid var(--bd);border-radius:12px;min-height:52px;padding:10px 14px;margin-bottom:8px}
+.opt.ok{border-color:var(--ok);background:#0d2418}
+.opt.ko{border-color:var(--red2);background:#2a0b10}
+.rate{display:flex;gap:6px;margin:4px 0 10px}
+.rate button{flex:1;min-height:46px;background:var(--card2);border:2px solid var(--bd);border-radius:10px;font-weight:700}
+.rate button.on{border-color:#fff;background:#2a2a33}
+.clock{font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;margin:6px 0}
+.bdgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.bdg{background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:10px 4px;text-align:center;font-size:.72rem;color:var(--mu)}
+.bdg span{display:block;font-size:1.6rem}
+.bdg.on{color:var(--tx);border-color:#7a5a00;background:#2a2000}
+.bdg:not(.on) span{filter:grayscale(1);opacity:.4}
+/* feuilles */
+#sheet,#ov{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.72)}
+#sheet{z-index:40}#ov{z-index:50}
+#sheet.on,#ov.on{display:flex}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:20px 20px 0 0;width:100%;max-width:640px;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;animation:up .18s ease-out;margin:0}
+@keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+.ph{display:flex;align-items:flex-start;gap:8px;padding:14px 14px 10px;border-bottom:1px solid var(--bd)}
+.pb{overflow:auto;padding:6px 14px 14px;-webkit-overflow-scrolling:touch;flex:1}
+.pf{display:flex;gap:10px;padding:12px 14px calc(12px + var(--safe));border-top:1px solid var(--bd)}.pf .btn{flex:1}
+@media(min-width:700px){#sheet,#ov{align-items:center}.panel{border-radius:20px}}
+.lvs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.lvb{background:var(--card2);border:2px solid var(--bd);border-radius:12px;min-height:62px;padding:6px 2px;font-size:.7rem;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.lvb span{font-size:1.4rem;line-height:1}
+.lvb.on{color:#fff;background:#2a2a33;border-color:#fff}
+details.g{border-top:1px solid var(--bd)}
+details.g>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:50px;font-weight:700;cursor:pointer;gap:8px}
+details.g>summary::after{content:"▾";color:var(--mu)}
+details.g[open]>summary::after{content:"▴"}
+.ul{margin:0 0 12px;padding-left:20px}.ul li{margin:5px 0}
+.lc{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;border-top:1px solid #23232a}
+.lc:first-of-type{border-top:0}
+.lc input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--red);margin-top:2px}
+.lc small{display:block;color:var(--mu);font-size:.85rem}
+.lc.done b{color:#8ff0b5}
+#toast{position:fixed;left:50%;bottom:calc(84px + var(--safe));transform:translateX(-50%);background:#fff;color:#000;padding:10px 12px 10px 16px;border-radius:24px;font-weight:600;z-index:60;display:none;align-items:center;gap:12px;max-width:92%}
+#toast button{background:#000;color:#fff;border:0;border-radius:16px;min-height:36px;padding:0 14px;font-weight:700}
+.checks{max-height:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><h1>🥋 Taekwondo Progress</h1><button class="sv" id="sv" data-tab="data" aria-label="État de la sauvegarde"></button></header>
+<div id="banner" role="status"></div>
+<main id="view"></main>
+<button class="fab" id="fab" data-a="newSes" hidden>➕ Séance</button>
+<nav class="tabbar" aria-label="Navigation principale">
+<button data-tab="home"><span>🏠</span>Accueil</button>
+<button data-tab="learn"><span>📚</span>Apprendre</button>
+<button data-tab="journal"><span>📓</span>Carnet</button>
+<button data-tab="prog"><span>📋</span>Programme</button>
+<button data-tab="data"><span>💾</span>Données</button>
+</nav>
+<div id="sheet" role="dialog" aria-modal="true"></div>
+<div id="ov" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* =====================================================================
+   Taekwondo Progress v2
+   - Même clé de stockage que la v1 : vos données existantes sont reprises
+     automatiquement (et rattachées aux fiches pédagogiques par leur nom).
+   - Le champ "version" reste à 1 (compatibilité), "schema" vaut 2.
+   ===================================================================== */
+const KEY='taekwondo_progress_v1',PREV=KEY+'_prev',BAD=KEY+'_corrupt',SCHEMA=2,REMIND_DAYS=14;
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>[].slice.call((r||document).querySelectorAll(s));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const fdate=s=>{const d=pd(s);return d?d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long',year:'numeric'}):'—'};
+const daysSince=s=>{const d=pd(s);return d?Math.round((pd(today())-d)/864e5):null};
+const fmtMin=m=>m>=60?Math.floor(m/60)+' h '+pad(m%60):m+' min';
+const nk=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const S=(v,d)=>typeof v==='string'?v:(d||'');
+const L=v=>{v=parseInt(v,10);return v>=0&&v<=3?v:0};
+const LV=[
+ {e:'🔴',s:'À découvrir',t:'Non travaillé'},
+ {e:'🟠',s:'En cours',t:'En apprentissage'},
+ {e:'🟡',s:'À polir',t:'À perfectionner'},
+ {e:'🟢',s:'Maîtrisé',t:'Maîtrisé'}];
+
+/* =====================================================================
+   CONTENU PÉDAGOGIQUE (fiches indicatives — votre professeur reste la référence)
+   ===================================================================== */
+const POO_COMMON={
+ key:[
+  'Regard : tournez la tête vers la nouvelle direction avant que le corps ne suive.',
+  'Rythme : respectez les temps rapides, lents et enchaînés, sans précipiter.',
+  'Stabilité : gardez la hauteur de hanches constante, pas de « montagnes russes ».',
+  'Chaque technique se termine nette (arrêt contrôlé) avant que la suivante démarre.',
+  'Respiration : expirez sur la technique ; le kihap se place aux moments indiqués par votre professeur.',
+  'Commencez et finissez sur le même point, en lignes bien droites.'],
+ err:[
+  'Oublier une direction ou une ligne (apprenez la forme ligne par ligne).',
+  'Positions trop hautes ou trop courtes.',
+  'Blocage ou frappe qui s’arrête avant la position finale.',
+  'Regard au sol, hésitations entre deux mouvements.'],
+ drill:[
+  'Apprenez par lignes (trois lignes), puis reliez-les.',
+  'Récitez à voix basse le nom des techniques dans l’ordre.',
+  'Faites la forme au ralenti (stabilité), puis à la vitesse d’examen.',
+  'Filmez-vous ou travaillez face à un miroir, puis comparez.',
+  'Répétez trois fois d’affilée sans erreur avant de passer à la suite.']
+};
+const POO=[
+{n:1,hg:'태극 1장',kor:'Il Jang',tri:'☰',tn:'Geon',nat:'le Ciel',mv:18,
+ q:'Mouvements hauts et ouverts, comme le ciel : c’est le début, la « création » de l’élève.',
+ learn:[
+  ['Ap seogi (posture de marche)','Pas naturel vers l’avant, jambes presque tendues, hanches de face.'],
+  ['Ap kubi (posture avant)','Jambe avant fléchie, jambe arrière tendue, poids surtout devant.'],
+  ['Arae makki (blocage bas)','Le bras descend en balayant devant le corps, jusqu’au-dessus de la cuisse.'],
+  ['Momtong an makki (blocage milieu intérieur)','Blocage de l’intérieur vers l’extérieur à hauteur du tronc.'],
+  ['Eolgul makki (blocage haut)','Avant-bras au-dessus du front, à environ un poing de distance.'],
+  ['Momtong jireugi (coup de poing au tronc)','Poing droit à hauteur du plexus, l’autre poing revient à la hanche.'],
+  ['Ap chagi (coup de pied frontal)','Genou levé, frappe avec la balle du pied, pose contrôlée en posture avant.']],
+ tip:'Forme de base : soignez avant tout les positions. À chaque demi-tour, on ramène le pied avant vers l’arrière (les trois lignes sont « pleines »).'},
+{n:2,hg:'태극 2장',kor:'Ee Jang',tri:'☱',tn:'Tae',nat:'le Lac',mv:18,
+ q:'Esprit calme et limpide, comme l’eau d’un lac : douceur à l’intérieur, fermeté à l’extérieur.',
+ learn:[
+  ['Révision des bases de Taegeuk 1','Marche, posture avant, blocages bas/milieu/haut, coup de pied frontal : tout est repris.'],
+  ['Eolgul jireugi (coup de poing au visage)','Même geste que le coup de poing au tronc, mais à hauteur du visage.'],
+  ['Équilibre sur coup de pied frontal','Après le coup de pied, posez le pied sans perdre la position ni la hauteur des hanches.']],
+ tip:'Même vocabulaire que Taegeuk 1 + le coup de poing haut. Changez de hauteur (visage / tronc) sans changer de stabilité.'},
+{n:3,hg:'태극 3장',kor:'Sam Jang',tri:'☲',tn:'Ri',nat:'le Feu',mv:20,
+ q:'À exécuter avec énergie, comme le feu : les mouvements sont plus vifs et plus francs.',
+ learn:[
+  ['Dwit kubi (posture arrière)','Poids surtout sur la jambe arrière, genoux fléchis, pied avant léger, buste de profil.'],
+  ['Sonnal makki (blocage tranchant extérieur)','Blocage avec le tranchant de la main, doigts serrés et tendus.'],
+  ['Sonnal mok chigi (frappe tranchante au cou)','Frappe du tranchant de la main à hauteur du cou.'],
+  ['Transfert dwit kubi → ap kubi','Glisser le poids d’une posture à l’autre sans se redresser.'],
+  ['Premières combinaisons à trois techniques','Par exemple double coup de poing (dubeon jireugi) avec un coup de pied frontal : gardez la fluidité.']],
+ tip:'Ligne 1 : demi-tour en déplaçant le pied ; ligne 2 : pivot sur place ; ligne 3 : demi-tour en déplaçant le pied.'},
+{n:4,hg:'태극 4장',kor:'Sa Jang',tri:'☳',tn:'Jin',nat:'le Tonnerre',mv:20,
+ q:'Puissance et dignité du tonnerre. Première forme qui enchaîne la ligne 1 directement vers la ligne 3.',
+ learn:[
+  ['Sonnal makki double (blocage tranchant renforcé)','Une main bloque, l’autre soutient : base de toutes les formes suivantes.'],
+  ['Sonnal eolgul makki (blocage tranchant haut)','Tranchant de la main, bras au-dessus du visage.'],
+  ['Batangson makki (blocage paume)','Blocage avec le talon de la main.'],
+  ['Deungjumeok chigi (coup de dos de poing)','Frappe en fouet avec le dos du poing.'],
+  ['Pyeonsonkkeut jireugi (pique-main)','Frappe du bout des doigts, tendus et serrés.'],
+  ['Yeop chagi (coup de pied latéral)','Première apparition du coup de pied de côté : pivot, chambrage, extension.']],
+ tip:'Soignez les transitions : la forme s’enchaîne sans pause entre la première et la troisième ligne.'},
+{n:5,hg:'태극 5장',kor:'Oh Jang',tri:'☴',tn:'Son',nat:'le Vent',mv:20,
+ q:'Comme le vent : alternance de souplesse et de force, mouvements dynamiques.',
+ learn:[
+  ['Kkoa seogi (posture croisée)','Une jambe croise derrière l’autre, genoux serrés : travail de l’équilibre.'],
+  ['Niunja seogi (posture en L)','Pieds à angle droit (en forme de « L »), poids majoritairement sur la jambe arrière.'],
+  ['Bakkat makki (blocage extérieur)','Blocage de l’extérieur vers l’intérieur à hauteur du tronc.'],
+  ['Me jumeok chigi (coup de marteau)','Frappe avec le côté du poing fermé.'],
+  ['Palkup chigi (coup de coude)','Frappe avec le coude, à distance très courte.']],
+ tip:'Alternez gestes secs et transitions : les croisements de jambes demandent de l’équilibre, ralentissez pour les apprendre.'},
+{n:6,hg:'태극 6장',kor:'Yuk Jang',tri:'☵',tn:'Gam',nat:'l’Eau',mv:23,
+ q:'Mouvements fluides, comme l’eau qui contourne l’adversaire pour l’user.',
+ learn:[
+  ['Bituro makki (blocage en torsion)','Blocage avec rotation de l’avant-bras ; il ouvre la forme.'],
+  ['Bakkat palmok makki (blocage avant-bras extérieur)','Blocage avec l’extérieur de l’avant-bras.'],
+  ['Blocage d’ouverture lent (hechyeo makki)','Au centre de la forme, exécuté lentement (8 temps) : travail de la maîtrise et de la force.'],
+  ['Batangson makki (blocage paume)','Blocage avec le talon de la main (revu avec de nouvelles combinaisons).'],
+  ['Dollyeo chagi (coup de pied circulaire)','Premier coup de pied circulaire : pivot du pied d’appui, hanche, frappe, retour.'],
+  ['Pas en arrière','Seule forme Taegeuk avec des reculs, en posture arrière puis avant.']],
+ tip:'Le blocage lent du milieu travaille le contrôle ; les reculs de la fin demandent de garder les hanches basses.'},
+{n:7,hg:'태극 7장',kor:'Chil Jang',tri:'☶',tn:'Gan',nat:'la Montagne',mv:25,
+ q:'Mouvements inébranlables, comme une montagne : très riche en techniques nouvelles.',
+ learn:[
+  ['Beom seogi (posture du tigre)','Presque tout le poids sur la jambe arrière, pied avant sur la pointe : forme commençant la séquence.'],
+  ['Juchum seogi (posture du cavalier)','Pieds parallèles, genoux fléchis, poids au centre.'],
+  ['Sonnal arae makki double (blocage tranchant bas)','Les deux mains travaillent ensemble sur le blocage bas.'],
+  ['Double blocage','Une main bloque, l’autre renforce.'],
+  ['Mureup chigi (coup de genou)','Montée de genou, avec ou sans saisie.'],
+  ['Double uppercut','Deux coups de poing montants enchaînés.'],
+  ['Bandal chagi (coup de pied en croissant)','Coup de pied en arc de cercle avec la plante du pied.']],
+ tip:'Forme avancée : mémorisez-la par blocs. La posture du tigre demande de l’équilibre, travaillez-la séparément.'},
+{n:8,hg:'태극 8장',kor:'Pal Jang',tri:'☷',tn:'Gon',nat:'la Terre',mv:27,
+ q:'La « terre » : fondation de l’entraînement vers la ceinture noire. Elle consolide tout ce qui précède.',
+ learn:[
+  ['Wesanteul makki (blocage « montagne » simple)','Blocage ample, un bras haut, l’autre bas.'],
+  ['Blocages renforcés (milieu et bas)','Une main bloque, l’autre soutient, à deux hauteurs.'],
+  ['Kkoa seogi en transition','Posture croisée utilisée comme déplacement, sur la 3e ligne.'],
+  ['Ttwieo ap chagi (coup de pied frontal sauté)','Élan, saut, frappe en l’air, réception stable. Selon l’école, enchaîné en double coup de pied.']],
+ tip:'Synthèse de tout le programme : travaillez la réception du coup de pied sauté (stabilité) et vérifiez les détails avec votre professeur.'}
+];
+const CATM=[
+{ref:'jambes',name:'🦵 Techniques de jambes',items:[
+ {k:'ap',name:'Ap Chagi',al:[],hg:'앞차기',fr:'Coup de pied frontal',
+  what:'Coup de pied direct vers l’avant : la base de tous les coups de pied. On « claque » la jambe depuis un genou levé, avec la balle du pied.',
+  learn:[
+   ['Chambrage du genou','Monter le genou vers la poitrine, orteils relevés, avant toute extension.'],
+   ['Extension','Détendre la jambe vers la cible, frappe avec la balle du pied (ap chook).'],
+   ['Repli et pose','Replier aussi vite qu’on a frappé, puis poser le pied sous contrôle.'],
+   ['Hauteurs','Tronc, puis visage : monter progressivement sans pencher le buste.'],
+   ['Variantes','Avec la jambe avant (ap bal ap chagi) et sauté (ttwieo ap chagi).']],
+  key:['Le genou monte avant le pied : pas de jambe tendue levée d’un bloc.','Orteils relevés, frappe avec la balle du pied.','Jambe d’appui légèrement fléchie, buste droit.','Mains en garde, regard sur la cible.'],
+  err:['Frapper avec les orteils.','Se pencher en arrière pour monter plus haut.','Ne pas replier la jambe après la frappe.'],
+  drill:['Chambrage lent, 10 répétitions par jambe, en tenant 3 s genou levé.','Coup de pied sur paos ou sac, en comptant le repli.','Équilibre : tenir le genou chambré 10 s sans bouger.']},
+ {k:'dollyeo',name:'Dollyeo Chagi',al:['dollyochagi'],hg:'돌려차기',fr:'Coup de pied circulaire',
+  what:'Coup de pied en arc de cercle. La hanche tourne, le pied d’appui pivote, et le dessus du pied (ou la balle du pied en poomsae) frappe de côté.',
+  learn:[
+   ['Pivot du pied d’appui','Talon tourné vers la cible : protège le genou et libère la hanche.'],
+   ['Rotation de hanche','La hanche guide le mouvement, pas seulement la jambe.'],
+   ['Chambrage et extension','Genou levé vers la cible, puis jambe qui fouette.'],
+   ['Retour en garde','Ramener la jambe et se replacer sans perdre l’équilibre.']],
+  key:['Pivoter le pied d’appui d’environ 180°.','Genou chambré vers la cible avant l’extension.','Garder le buste vertical, bras en équilibre.'],
+  err:['Pied d’appui qui ne pivote pas (risque pour le genou).','Pousser la jambe sans rotation de hanche.','Baisser la garde pendant la frappe.'],
+  drill:['Pivots seuls (sans coup de pied), 20 par côté.','Chambrage + pivot, tenu 3 s.','Frappes sur paos, hauteur progressive.']},
+ {k:'yeop',name:'Yeop Chagi',al:['yopchagi'],hg:'옆차기',fr:'Coup de pied latéral',
+  what:'Coup de pied de côté, très puissant : on tourne le corps de profil et on pousse la jambe vers la cible avec le tranchant du pied.',
+  learn:[
+   ['Position de profil','Pivot du pied d’appui, dos presque vers la cible.'],
+   ['Chambrage','Genou levé, pied près de la fesse opposée.'],
+   ['Extension en ligne','Jambe tendue, tranchant du pied (balnal) vers la cible, hanche ouverte.'],
+   ['Regard par-dessus l’épaule','Toujours garder la cible dans l’œil.']],
+  key:['Hanche ouverte, pied d’appui qui pivote.','Frappe en ligne droite, talon légèrement plus haut que les orteils.','Tête qui regarde la cible.'],
+  err:['Pied d’appui qui ne pivote pas.','Tourner le dos à la cible sans la regarder.','Pencher le buste vers le sol.'],
+  drill:['Chambrage-pivot seul contre un mur.','Yeop chagi sur paos, lent puis rapide.','Tenir la jambe tendue 5 s à hauteur de ceinture.']},
+ {k:'dwit',name:'Dwit Chagi',al:['dwitchagi'],hg:'뒷차기',fr:'Coup de pied arrière',
+  what:'Coup de pied vers l’arrière, talon en avant. On regarde la cible par-dessus l’épaule, puis la jambe part tout droit derrière.',
+  learn:[
+   ['Regard d’abord','Regarder la cible par-dessus l’épaule avant de bouger les hanches.'],
+   ['Rotation du corps','Tourner autour du pied d’appui, le dos vers la cible.'],
+   ['Extension du talon','Frappe avec le talon (dwichuk), jambe alignée sur la cible.'],
+   ['Retour et face','Se retourner pour retrouver la garde, face à l’adversaire.']],
+  key:['Tourner la tête en premier.','Hanche dans l’axe de la cible.','Talon dirigé vers l’arrière, orteils vers le bas.'],
+  err:['Perdre la cible des yeux.','Tomber vers l’avant après la frappe.','Se pencher trop et perdre le contrôle.'],
+  drill:['Rotation-regard seuls, 20 par côté.','Frappe sur un sac fixe, à bout portant.','Frappe avec partenaire qui tient un paos derrière vous.']},
+ {k:'naeryeo',name:'Naeryeo Chagi',al:['naeryochagi'],hg:'내려차기',fr:'Coup de pied en hache',
+  what:'La jambe monte tendue puis descend en frappant du talon, comme une hache. Il demande de la souplesse et un bon contrôle.',
+  learn:[
+   ['Montée (ollyeo)','Lever la jambe tendue, devant ou sur le côté, sans casser le dos.'],
+   ['Descente (naeryeo)','Faire retomber le talon sur la cible en contrôle.'],
+   ['Souplesse des ischio-jambiers','Condition nécessaire : étirements réguliers.']],
+  key:['Buste droit, jambe qui monte sans à-coups.','Frappe du talon, pas du pied entier.','Contrôler l’arrivée au sol.'],
+  err:['Dos arrondi pour compenser le manque de souplesse.','Frapper sans contrôle de la descente.','Oublier l’échauffement des hanches.'],
+  drill:['Montées contrôlées, 10 par jambe, sans descendre.','Frappe sur cible haute tenue par un partenaire.','Étirement des ischio-jambiers après la séance.']}
+]},
+{ref:'bras',name:'🥊 Bras et blocages',items:[
+ {k:'blocages',name:'Blocages',al:[],hg:'막기',fr:'Blocages (makki)',
+  what:'Les blocages (makki) protègent trois niveaux : bas (arae), milieu (momtong) et haut (eolgul). Un bon blocage utilise la hanche, pas seulement le bras.',
+  learn:[
+   ['Arae makki','Blocage bas, protège le bas du tronc et le bassin.'],
+   ['Momtong an makki','Blocage milieu de l’intérieur vers l’extérieur.'],
+   ['Momtong bakkat makki','Blocage milieu de l’extérieur vers l’intérieur.'],
+   ['Eolgul makki','Blocage haut, protège le visage.'],
+   ['Sonnal makki','Blocage avec le tranchant de la main.'],
+   ['Batangson makki','Blocage avec la paume (talon de la main).'],
+   ['Hechyeo makki','Blocage d’ouverture, bras qui s’écartent.']],
+  key:['Le bras bloquant arrive en même temps que la position finale.','L’autre poing revient à la hanche (hikite).','Le blocage s’arrête net, pas de rebond.'],
+  err:['Bloquer trop loin du corps.','Coude qui s’écarte.','Blocage sans rotation de hanche.'],
+  drill:['Blocages en miroir, lents puis vifs.','Partenaire qui attaque lentement : bloquer et contrôler.','Combiner blocage + riposte.']},
+ {k:'poings',name:'Coups de poing',al:[],hg:'지르기',fr:'Coups de poing (jireugi)',
+  what:'Frappe directe avec le poing. La puissance vient de la rotation de la hanche et de l’expiration, pas du seul bras.',
+  learn:[
+   ['Fermer le poing','Pouce par-dessus les doigts, poignet aligné.'],
+   ['Momtong jireugi','Coup de poing au tronc.'],
+   ['Eolgul jireugi','Coup de poing au visage.'],
+   ['Baro jireugi','Poing opposé à la jambe avant (coup « de contre »).'],
+   ['Dubeon jireugi','Double coup de poing enchaîné.']],
+  key:['Hanche qui tourne avec le poing.','Poing serré seulement à l’impact.','L’autre poing revient à la hanche.','Expirer en frappant.'],
+  err:['Poignet cassé.','Épaule haussée.','Poing serré trop tôt, bras raide.'],
+  drill:['Coups de poing lents devant un miroir.','Sur sac ou paos, séries de 10.','Alterner posture avant et posture arrière.']},
+ {k:'positions',name:'Positions',al:[],hg:'서기',fr:'Postures (seogi)',
+  what:'Les postures (seogi) donnent la base de toutes les techniques. Une bonne posture est stable, à hauteur constante.',
+  learn:[
+   ['Naranhi seogi','Pieds parallèles, posture de départ.'],
+   ['Ap seogi','Posture de marche, pas naturel.'],
+   ['Ap kubi','Posture avant, jambe avant fléchie, arrière tendue.'],
+   ['Dwit kubi','Posture arrière, poids surtout sur la jambe arrière.'],
+   ['Juchum seogi','Posture du cavalier, pieds parallèles et écartés.'],
+   ['Beom seogi','Posture du tigre, tout le poids derrière.'],
+   ['Kkoa seogi','Posture croisée.'],
+   ['Niunja seogi','Posture en L.']],
+  key:['Hauteur de hanches constante dans le déplacement.','Pieds orientés dans la bonne direction.','Genoux au-dessus des orteils.'],
+  err:['La tête monte et descend à chaque pas.','Pieds qui tournent vers l’extérieur.','Largeur de pas irrégulière.'],
+  drill:['Tenir chaque posture 30 s.','Marcher sur une ligne, posture après posture.','S’observer dans un miroir ou sur vidéo.']},
+ {k:'enchainements',name:'Enchaînements',al:[],hg:'연결',fr:'Enchaînements (bras)',
+  what:'Relier plusieurs techniques de bras et de posture sans perdre l’équilibre ni le rythme.',
+  learn:[
+   ['Blocage + contre-attaque','Bloquer, puis frapper dans la foulée.'],
+   ['Double coup de poing','Deux frappes rapides sans repli intermédiaire.'],
+   ['Blocage + frappe + coup de pied','Trois techniques sur un même élan (formes Taegeuk 3 et suivantes).'],
+   ['Changements de direction','Demi-tours (dwiro dora) avec pose précise des pieds.']],
+  key:['Chaque technique finit avant que l’autre ne commence (sauf double).','Garder les hanches basses.','Expirer à chaque frappe.'],
+  err:['Précipiter, sauter une technique.','Perdre l’équilibre entre deux postures.','Regarder vers le sol.'],
+  drill:['Enchaînements lents, puis rapides.','Compter à voix haute le rythme.','Les répéter 5 fois d’affilée sans erreur.']}
+]},
+{ref:'combat',name:'⚔️ Combat',items:[
+ {k:'deplacements',name:'Déplacements',al:[],hg:'이동',fr:'Jeu de jambes',
+  what:'Se déplacer pour attaquer, éviter et contrôler la distance. Le bon jeu de jambes est léger et toujours prêt à frapper.',
+  learn:[
+   ['Garde de combat','Pieds décalés, genoux souples, mains hautes.'],
+   ['Pas glissés avant / arrière','Pieds qui glissent, pas de croisement.'],
+   ['Pas chassés latéraux','Déplacement de côté, un pied après l’autre.'],
+   ['Pivots','Tourner autour de l’adversaire.'],
+   ['Changement de garde','Passer de la garde gauche à droite et inversement.']],
+  key:['Poids sur l’avant des pieds, talons légers.','Garder les mains hautes.','Rester mobile, jamais statique.'],
+  err:['Pieds trop écartés ou alignés.','Croiser les pieds.','Rester les talons au sol.'],
+  drill:['Corde à sauter, 3 × 2 min.','Déplacements en miroir avec un partenaire.','Échelle de rythme ou plots.']},
+ {k:'attaques',name:'Attaques',al:[],hg:'공격',fr:'Attaques',
+  what:'Frapper au bon moment, par surprise, puis revenir en garde. Une bonne attaque est rapide, précise et protégée.',
+  learn:[
+   ['Attaque directe','Coup de pied avec la jambe avant (ap bal), rapide et sans préparation visible.'],
+   ['Coup de pied circulaire','Au tronc puis au visage (dollyeo chagi).'],
+   ['Feintes','Tromper l’adversaire avant de frapper.'],
+   ['Attaque en avançant','Se rapprocher et frapper dans le même mouvement.'],
+   ['Retour en garde','Toujours finir en position de défense.']],
+  key:['Surprendre : pas de signe annonciateur.','Frapper puis revenir immédiatement en garde.','Garder les mains hautes.'],
+  err:['Attaque trop lente, visible.','Tomber vers l’avant.','Lâcher la garde en frappant.'],
+  drill:['Paos : séries de 10 attaques par jambe.','Attaque sur signal (couleur, mot).','Attaque avec feinte devant un miroir.']},
+ {k:'contre',name:'Contre-attaques',al:[],hg:'반격',fr:'Contre-attaques',
+  what:'Répondre à l’attaque adverse : esquiver, bloquer ou frapper en premier, puis riposter.',
+  learn:[
+   ['Esquive + riposte','Reculer ou sortir sur le côté, puis frapper.'],
+   ['Blocage + riposte','Bloquer la jambe adverse et répondre aussitôt.'],
+   ['Attaque dans l’attaque','Frapper pendant que l’adversaire arrive (timing).'],
+   ['Sortie','Après la riposte, quitter la zone de danger.']],
+  key:['Observer le rythme de l’adversaire.','Riposter tout de suite après l’esquive.','Sortir de l’axe d’attaque.'],
+  err:['Réagir trop tard.','Fixer le pied et non le corps.','Rester dans l’axe après la riposte.'],
+  drill:['Partenaire qui attaque lentement : esquive + riposte.','Réaction à un signal visuel.','Combats à thème : seulement des contres.']},
+ {k:'distance',name:'Gestion de la distance',al:[],hg:'거리',fr:'Distance de combat',
+  what:'Choisir la distance qui permet de frapper sans être touché : entrer, sortir, maintenir l’écart.',
+  learn:[
+   ['Hors de portée','Rester hors de portée de la jambe adverse.'],
+   ['Distance de frappe','Distance où votre jambe atteint, mais pas celle de l’adversaire.'],
+   ['Corps à corps','Gérer la proximité : clinch, sortie propre.'],
+   ['Entrées et sorties','Entrer pour frapper, sortir immédiatement.']],
+  key:['Regarder le torse de l’adversaire.','Utiliser les pas, pas seulement le buste.','Rester en mouvement.'],
+  err:['Rester à une distance fixe.','S’approcher en ligne droite sans feinte.','Reculer en ligne droite.'],
+  drill:['Exercice du miroir : suivre la distance d’un partenaire.','Toucher d’une jambe sans être touché.','Combat ligne : avancer / reculer sur une ligne.']},
+ {k:'enchainements',name:'Enchaînements',al:[],hg:'연타',fr:'Enchaînements (combat)',
+  what:'Combiner plusieurs coups de pied et déplacements pour garder l’initiative.',
+  learn:[
+   ['Deux coups de pied successifs','Même jambe ou jambes différentes.'],
+   ['Jambe avant + jambe arrière','Un coup rapide pour ouvrir, un puissant pour finir.'],
+   ['Feinte + attaque','Tromper puis frapper.'],
+   ['Attaque + sortie','Frapper puis quitter la zone.']],
+  key:['Revenir en garde entre deux techniques.','Rythme varié, jamais prévisible.','Mains hautes.'],
+  err:['Enchaîner sans équilibre.','Rythme répétitif.','Oublier de sortir.'],
+  drill:['Combinaisons sur paos : 3 séries de 5.','Les yeux fermés puis ouverts : équilibre.','Combat léger, un enchaînement à thème.']}
+]},
+{ref:'autres',name:'📚 Autres modules',items:[
+ {k:'defense',name:'Self-défense',al:['selfdefense'],hg:'호신술',fr:'Self-défense (hosinsul)',
+  what:'Techniques de protection : se dégager d’une saisie, esquiver, riposter puis s’éloigner. Elles se travaillent lentement, avec un partenaire et sous contrôle du professeur.',
+  learn:[
+   ['Dégagements de poignet','Se libérer d’une saisie, en utilisant le point faible du pouce.'],
+   ['Saisie du col ou du vêtement','Dégager, frapper, s’éloigner.'],
+   ['Saisie par derrière','Se dégager par rotation ou frappe.'],
+   ['Esquive et contrôle','Détourner l’attaque et contrôler sans blesser.']],
+  key:['Esquiver d’abord, frapper ensuite.','Toujours chercher à s’éloigner.','Travailler lentement, avec un partenaire attentif.'],
+  err:['Utiliser la seule force.','Oublier de fuir.','Aller trop vite : risque de blessure.'],
+  drill:['Rôles alternés attaquant / défenseur, au ralenti.','Répéter une défense 10 fois avant d’accélérer.','Toujours sous la supervision du professeur.']},
+ {k:'termes',name:'Terminologie coréenne',al:[],hg:'용어',fr:'Vocabulaire coréen',
+  what:'Le vocabulaire permet de suivre les cours, les commandements et les noms des techniques. Voir aussi l’onglet « Lexique ».',
+  learn:[
+   ['Commandements','Charyeot, gyeongnye, junbi, sijak, geuman, baro.'],
+   ['Compter de 1 à 10','Hana, dul, set, net, daseot, yeoseot, ilgop, yeodeol, ahop, yeol.'],
+   ['Numéros sino-coréens','Il, i, sam, sa, o, yuk, chil, pal, gu, sip : numéros des Taegeuk et des grades.'],
+   ['Noms des coups de pied','Ap, dollyeo, yeop, dwit, naeryeo chagi.'],
+   ['Noms des blocages et postures','Arae, momtong, eolgul makki ; ap seogi, ap kubi, dwit kubi.'],
+   ['Étiquette du dojang','Salut, vouvoiement du professeur, respect du lieu.']],
+  key:['Apprenez le vocabulaire par petits groupes.','Associez chaque mot à un geste.','Prononcez à voix haute.'],
+  err:['Mélanger les nombres natifs et sino-coréens.','Apprendre sans pratiquer.','Confondre « an » (intérieur) et « bakkat » (extérieur).'],
+  drill:['Cartes mémoire : coréen d’un côté, français de l’autre.','Compter en coréen à chaque séance.','Nommer la technique avant de l’exécuter.']},
+ {k:'theorie',name:'Théorie',al:[],hg:'이론',fr:'Théorie et culture',
+  what:'Connaissances générales sur le Taekwondo : histoire, valeurs, règles, système de grades.',
+  learn:[
+   ['Les cinq principes de l’esprit','Courtoisie (ye-ui), intégrité (yeom-chi), persévérance (in-nae), maîtrise de soi (guk-gi), esprit indomptable (baekjeol-bulgul).'],
+   ['Symbolisme des Taegeuk','Les huit trigrammes : ciel, lac, feu, tonnerre, vent, eau, montagne, terre.'],
+   ['Histoire du Taekwondo','Origines, fondation, Kukkiwon, fédération mondiale.'],
+   ['Système de grades','Grades (gup) puis ceintures noires (dan).'],
+   ['Règles de base du combat','Zones de frappe, points, sécurité (à valider avec votre club).']],
+  key:['Relisez la liste avant l’examen.','Reliez chaque principe à un exemple concret.','Votre professeur précise ce qui est demandé.'],
+  err:['Apprendre par cœur sans comprendre.','Mélanger les principes.','Ignorer les règles propres à votre fédération.'],
+  drill:['Fiches de révision.','S’expliquer à voix haute.','Poser des questions au professeur.']},
+ {k:'physique',name:'Préparation physique',al:['preparationphysique'],hg:'체력',fr:'Condition physique',
+  what:'Une bonne condition physique rend la technique plus facile : souplesse, force, équilibre et cardio.',
+  learn:[
+   ['Échauffement','Articulations, cardio léger, mobilité des hanches.'],
+   ['Souplesse','Ischio-jambiers, hanches, adducteurs, progressivement.'],
+   ['Gainage et équilibre','Gainage, équilibre sur une jambe.'],
+   ['Renforcement des jambes','Squats, fentes, montées de genou.'],
+   ['Cardio','Corde à sauter, intervalles courts.'],
+   ['Récupération','Étirements doux, hydratation, sommeil.']],
+  key:['S’échauffer toujours avant de s’étirer.','Progresser par petites étapes.','Écouter son corps : une douleur n’est pas normale.'],
+  err:['S’étirer à froid.','Forcer la souplesse.','Négliger la récupération.'],
+  drill:['10 min de mobilité avant chaque séance.','Équilibre unipodal 30 s par jambe.','2 séances de renforcement par semaine, selon votre niveau.']}
+]}
+];
+const LEX=[
+['Dojang','도장','Salle d’entraînement','Étiquette et commandements'],
+['Dobok','도복','Tenue de taekwondo','Étiquette et commandements'],
+['Ti','띠','Ceinture','Étiquette et commandements'],
+['Sabeomnim','사범님','Professeur (maître)','Étiquette et commandements'],
+['Charyeot','차렷','Garde-à-vous, attention','Étiquette et commandements'],
+['Gyeongnye','경례','Salut','Étiquette et commandements'],
+['Junbi','준비','Préparation, position de départ','Étiquette et commandements'],
+['Sijak','시작','Commencez','Étiquette et commandements'],
+['Geuman','그만','Arrêtez','Étiquette et commandements'],
+['Baro','바로','Retour à la position initiale','Étiquette et commandements'],
+['Kihap','기합','Cri d’énergie','Étiquette et commandements'],
+['Gamsahamnida','감사합니다','Merci','Étiquette et commandements'],
+['Taekwondo','태권도','La voie du pied et du poing','Disciplines et notions'],
+['Poomsae','품새','Forme (enchaînement codifié)','Disciplines et notions'],
+['Gyeorugi','겨루기','Combat','Disciplines et notions'],
+['Hosinsul','호신술','Self-défense','Disciplines et notions'],
+['Gyeokpa','격파','Casse (planches)','Disciplines et notions'],
+['Taegeuk','태극','Grand pôle, unité des opposés','Disciplines et notions'],
+['Jang','장','Chapitre, partie (Taegeuk 1 Jang…)','Disciplines et notions'],
+['Gup / Geup','급','Grade de ceinture de couleur','Disciplines et notions'],
+['Dan','단','Grade de ceinture noire','Disciplines et notions'],
+['Kukkiwon','국기원','Siège mondial du Taekwondo','Disciplines et notions'],
+['Hana, Dul, Set, Net, Daseot','하나 둘 셋 넷 다섯','1 à 5 (comptage natif)','Nombres'],
+['Yeoseot, Ilgop, Yeodeol, Ahop, Yeol','여섯 일곱 여덟 아홉 열','6 à 10 (comptage natif)','Nombres'],
+['Il, I, Sam, Sa, O','일 이 삼 사 오','1 à 5 (sino-coréen, numéros des Jang)','Nombres'],
+['Yuk, Chil, Pal, Gu, Sip','육 칠 팔 구 십','6 à 10 (sino-coréen)','Nombres'],
+['Seogi','서기','Posture','Postures'],
+['Naranhi seogi','나란히서기','Pieds parallèles','Postures'],
+['Ap seogi','앞서기','Posture de marche','Postures'],
+['Ap kubi','앞굽이','Posture avant','Postures'],
+['Dwit kubi','뒷굽이','Posture arrière','Postures'],
+['Juchum seogi','주춤서기','Posture du cavalier','Postures'],
+['Beom seogi','범서기','Posture du tigre','Postures'],
+['Kkoa seogi','꼬아서기','Posture croisée','Postures'],
+['Niunja seogi','니은자서기','Posture en L','Postures'],
+['Makki','막기','Blocage','Blocages et frappes'],
+['Arae makki','아래막기','Blocage bas','Blocages et frappes'],
+['Momtong makki','몸통막기','Blocage au tronc (milieu)','Blocages et frappes'],
+['Eolgul makki','얼굴막기','Blocage haut (visage)','Blocages et frappes'],
+['Sonnal makki','손날막기','Blocage tranchant de la main','Blocages et frappes'],
+['Batangson makki','바탕손막기','Blocage avec la paume','Blocages et frappes'],
+['Jireugi','지르기','Coup de poing direct','Blocages et frappes'],
+['Baro jireugi','바로지르기','Coup de poing de contre','Blocages et frappes'],
+['Dubeon jireugi','두번지르기','Double coup de poing','Blocages et frappes'],
+['Chigi','치기','Frappe','Blocages et frappes'],
+['Jumeok','주먹','Poing','Blocages et frappes'],
+['Sonnal','손날','Tranchant de la main','Blocages et frappes'],
+['Pyeonsonkkeut','편손끝','Bout des doigts (pique-main)','Blocages et frappes'],
+['Palkup','팔굽','Coude','Blocages et frappes'],
+['Mureup','무릎','Genou','Blocages et frappes'],
+['Chagi','차기','Coup de pied','Coups de pied'],
+['Ap chagi','앞차기','Coup de pied frontal','Coups de pied'],
+['Dollyeo chagi','돌려차기','Coup de pied circulaire','Coups de pied'],
+['Yeop chagi','옆차기','Coup de pied latéral','Coups de pied'],
+['Dwit chagi','뒷차기','Coup de pied arrière','Coups de pied'],
+['Naeryeo chagi','내려차기','Coup de pied en hache','Coups de pied'],
+['Bandal chagi','반달차기','Coup de pied en croissant','Coups de pied'],
+['Ttwieo ap chagi','뛰어앞차기','Coup de pied frontal sauté','Coups de pied'],
+['Ap chook','앞축','Balle du pied','Coups de pied'],
+['Baldeung','발등','Dessus du pied','Coups de pied'],
+['Balnal','발날','Tranchant du pied','Coups de pied'],
+['Dwichuk','뒤축','Talon','Coups de pied'],
+['Eolgul','얼굴','Visage, niveau haut','Zones et directions'],
+['Momtong','몸통','Tronc, niveau milieu','Zones et directions'],
+['Arae','아래','Bas','Zones et directions'],
+['An','안','Intérieur','Zones et directions'],
+['Bakkat','바깥','Extérieur','Zones et directions'],
+['Ap','앞','Avant','Zones et directions'],
+['Dwit / Dwi','뒤','Arrière','Zones et directions'],
+['Yeop','옆','Côté','Zones et directions'],
+['Dollyeo','돌려','En tournant','Zones et directions'],
+['Naeryeo','내려','Vers le bas','Zones et directions'],
+['Ollyeo','올려','Vers le haut','Zones et directions']
+];
+const DOC={},CATM_BY={};
+POO.forEach(p=>{DOC['poo'+p.n]=p;p.poo=true;p.fr=p.hg+' · '+p.tn+' '+p.tri});
+CATM.forEach(m=>{CATM_BY[m.ref]=m;m.items.forEach(i=>{i.ref=m.ref+'.'+i.k;DOC[i.ref]=i})});
+const MODKEY={jambes:/jambe/,bras:/bras/,combat:/combat/,autres:/autres/};
+const guessMod=name=>{const n=nk(name);for(const k in MODKEY)if(MODKEY[k].test(n))return k;return ''};
+
+/* =====================================================================
+   DONNÉES : défaut, validation, migration
+   ===================================================================== */
+function mkItem(n,ref){return{id:uid(),ref:ref||'',name:n,level:0,inProgram:false,ready:false,comment:'',last:'',done:'',chk:[]}}
+function defaults(){
+  return{app:'taekwondo-progress',version:1,schema:SCHEMA,
+    profile:{grade:'Ceinture rouge, 1 barrette noire',objectif:'Ceinture rouge, 2 barrettes noires',examDate:''},
+    poomsae:POO.map(p=>mkItem('Taegeuk '+p.n+' Jang','poo'+p.n)),
+    modules:CATM.map(m=>({id:uid(),ref:m.ref,name:m.name,mandatory:false,items:m.items.map(i=>mkItem(i.name,i.ref))})),
+    sessions:[],settings:{weeklyGoal:2},cards:{},quizzes:[],tests:[],
+    meta:{created:new Date().toISOString(),updated:'',lastExport:''}};
+}
+function norm(d){
+  if(!d||typeof d!=='object'||Array.isArray(d))throw new Error("Le fichier n'est pas un objet JSON valide.");
+  if(d.app!=='taekwondo-progress')throw new Error("Ce fichier n'a pas été créé par Taekwondo Progress.");
+  if(typeof d.version!=='number'||d.version>1||(d.schema!=null&&d.schema>SCHEMA))throw new Error('Version de sauvegarde inconnue (créée par une version plus récente ?).');
+  if(!d.profile||typeof d.profile!=='object')throw new Error('Profil manquant.');
+  if(!Array.isArray(d.poomsae)||!Array.isArray(d.modules)||!Array.isArray(d.sessions))throw new Error('Structure invalide (poomsae, modules ou séances manquants).');
+  const seen=new Set();
+  const nid=v=>{v=S(v);if(!v||seen.has(v))v=uid();seen.add(v);return v};
+  const dt=v=>pd(S(v))?v:'';
+  const it=i=>{if(!i||typeof i!=='object')throw new Error('Élément invalide.');
+    return{id:nid(i.id),ref:S(i.ref),name:S(i.name)||'Sans nom',level:L(i.level),inProgram:i.inProgram===true,ready:i.ready===true,comment:S(i.comment),last:dt(i.last),done:dt(i.done),chk:Array.isArray(i.chk)?i.chk.filter(x=>typeof x==='string'):[]}};
+  const m=d.meta&&typeof d.meta==='object'?d.meta:{};
+  const cc={};
+  if(d.cards&&typeof d.cards==='object'&&!Array.isArray(d.cards))Object.keys(d.cards).slice(0,3000).forEach(k=>{const c=d.cards[k];if(c&&typeof c==='object'){const b=parseInt(c.b,10);cc[k]={b:b>=0&&b<=4?b:0,d:dt(c.d)}}});
+  const qq=Array.isArray(d.quizzes)?d.quizzes.slice(-30).map(x=>({d:dt(x&&x.d),s:Math.max(0,parseInt(x&&x.s,10)||0),t:Math.max(0,parseInt(x&&x.t,10)||0)})):[];
+  const n5=v=>Math.min(5,Math.max(0,Number(v)||0));
+  const tt=Array.isArray(d.tests)?d.tests.slice(-20).map(x=>({d:dt(x&&x.d),avg:n5(x&&x.avg),items:Array.isArray(x&&x.items)?x.items.slice(0,20).map(y=>({id:S(y&&y.id),name:S(y&&y.name),avg:n5(y&&y.avg),ms:Math.max(0,parseInt(y&&y.ms,10)||0)})):[]})):[];
+  const wg=d.settings&&typeof d.settings==='object'?parseInt(d.settings.weeklyGoal,10):NaN;
+  const st={app:'taekwondo-progress',version:1,schema:SCHEMA,
+    profile:{grade:S(d.profile.grade),objectif:S(d.profile.objectif),examDate:dt(d.profile.examDate)},
+    poomsae:d.poomsae.map(it),
+    modules:d.modules.map(mo=>{if(!mo||typeof mo!=='object'||!Array.isArray(mo.items))throw new Error('Module invalide.');
+      return{id:nid(mo.id),ref:S(mo.ref),name:S(mo.name)||'Module',mandatory:mo.mandatory===true,items:mo.items.map(it)}}),
+    sessions:d.sessions.map(s=>{if(!s||typeof s!=='object')throw new Error('Séance invalide.');
+      const r=parseInt(s.rating,10);
+      return{id:nid(s.id),date:dt(s.date)||today(),duration:Math.max(0,parseInt(s.duration,10)||0),
+        modules:Array.isArray(s.modules)?s.modules.filter(x=>typeof x==='string'):[],
+        items:Array.isArray(s.items)?s.items.filter(x=>typeof x==='string'):[],
+        techniques:S(s.techniques),difficulties:S(s.difficulties),advice:S(s.advice),next:S(s.next),
+        rating:r>=1&&r<=5?r:3}}),
+    settings:{weeklyGoal:wg>=1&&wg<=14?wg:2},cards:cc,quizzes:qq,tests:tt,
+    meta:{created:S(m.created),updated:S(m.updated),lastExport:S(m.lastExport)}};
+  link(st);
+  return st;
+}
+/* rattache chaque élément à sa fiche pédagogique (par référence, sinon par nom) */
+function link(st){
+  st.poomsae.forEach(p=>{
+    if(!/^poo\d$/.test(p.ref)||!DOC[p.ref]){const x=/^taegeuk(\d)jang$/.exec(nk(p.name));p.ref=x&&DOC['poo'+x[1]]?'poo'+x[1]:''}
+  });
+  st.modules.forEach(mo=>{
+    if(!CATM_BY[mo.ref])mo.ref=guessMod(mo.name);
+    const cat=CATM_BY[mo.ref];
+    mo.items.forEach(i=>{
+      if(cat&&i.ref&&DOC[i.ref]&&i.ref.indexOf(mo.ref+'.')===0)return;
+      i.ref='';
+      if(!cat)return;
+      const n=nk(i.name);
+      const f=cat.items.find(c=>nk(c.name)===n||c.al.indexOf(n)>=0);
+      if(f)i.ref=f.ref;
+    });
+  });
+}
+
+/* =====================================================================
+   STOCKAGE
+   ===================================================================== */
+let storageOK=false,persisted=null;
+try{localStorage.setItem('__t','1');localStorage.removeItem('__t');storageOK=true}catch(e){storageOK=false}
+let loadMsg='';
+function load(){
+  if(storageOK){
+    let raw=null;
+    try{raw=localStorage.getItem(KEY)}catch(e){}
+    if(raw){
+      try{return norm(JSON.parse(raw))}
+      catch(e){loadMsg="Données enregistrées illisibles : une copie brute a été conservée, valeurs par défaut chargées.";
+        try{localStorage.setItem(BAD,raw)}catch(x){}}
+    }
+  }
+  return defaults();
+}
+let state=load();
+let tab='home',seg='poo',flt='all',lexQ='',sheetId=null,dOpen=new Set(['learn']);
+let open=new Set(state.modules.map(m=>m.id));
+let lastSave=null;
+function save(){
+  state.meta.updated=new Date().toISOString();
+  if(storageOK){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){storageOK=false}}
+  lastSave=new Date();
+  status();
+}
+function status(){
+  const b=$('#sv');
+  b.className='sv'+(storageOK?'':' bad');
+  b.textContent=storageOK?('💾 Enregistré '+(lastSave?pad(lastSave.getHours())+':'+pad(lastSave.getMinutes()):'')):'⚠️ Non enregistré';
+  const bn=$('#banner');let m='';
+  if(!storageOK)m="⚠️ Le stockage local est indisponible dans ce lecteur HTML : vos données seront perdues à la fermeture. Utilisez régulièrement « Exporter » (onglet 💾).";
+  else if(loadMsg)m='⚠️ '+loadMsg;
+  bn.style.display=m?'block':'none';bn.textContent=m;
+}
+function backupPrev(){try{localStorage.setItem(PREV,JSON.stringify({at:new Date().toISOString(),data:state}))}catch(e){}}
+function getPrev(){try{const r=localStorage.getItem(PREV);if(!r)return null;const o=JSON.parse(r);return{at:S(o.at),data:norm(o.data)}}catch(e){return null}}
+const snap=()=>JSON.stringify(state);
+function restoreSnap(s){state=norm(JSON.parse(s));open=new Set(state.modules.map(m=>m.id));save();render()}
+function backupAge(){const t=Date.parse(state.meta.lastExport);return isNaN(t)?null:Math.floor((Date.now()-t)/864e5)}
+const hasData=()=>state.sessions.length>0||allItems().some(i=>i.level>0||i.inProgram||i.comment);
+const needBackup=()=>hasData()&&(backupAge()===null||backupAge()>=REMIND_DAYS);
+try{if(navigator.storage&&navigator.storage.persisted){navigator.storage.persisted().then(p=>{persisted=p;if(!p&&navigator.storage.persist)navigator.storage.persist().then(r=>{persisted=r;if(tab==='data')render()}).catch(()=>{})}).catch(()=>{})}}catch(e){}
+
+/* =====================================================================
+   CALCULS
+   ===================================================================== */
+const allItems=()=>state.poomsae.concat(...state.modules.map(m=>m.items));
+function pct(items){const s=items.filter(i=>i.inProgram);if(!s.length)return null;return Math.round(s.reduce((a,i)=>a+i.level,0)/(s.length*3)*100)}
+const pctTxt=p=>p===null?'—':p+' %';
+const bar=(p,ok)=>'<div class="bar'+(ok?' ok':'')+'"><i style="width:'+(p||0)+'%"></i></div>';
+function daysLeft(){const d=pd(state.profile.examDate);if(!d)return null;return Math.round((d-pd(today()))/864e5)}
+const isItem=o=>o&&typeof o==='object'&&'level' in o;
+function find(id){
+  return state.poomsae.find(x=>x.id===id)||state.modules.find(x=>x.id===id)||
+    state.modules.reduce((a,m)=>a||m.items.find(x=>x.id===id),null)||state.sessions.find(x=>x.id===id);
+}
+function modOf(id){return state.modules.find(m=>m.items.some(i=>i.id===id))||null}
+function groupName(id){return state.poomsae.some(i=>i.id===id)?'🥋 Poomsae':(modOf(id)||{}).name||''}
+function learnProg(it){const d=DOC[it.ref];if(!d||!d.learn)return null;const c=new Set(it.chk);return{done:d.learn.filter(x=>c.has(x[0])).length,total:d.learn.length}}
+/* ---------- révisions espacées, plan, objectifs, jalons ---------- */
+const INTV=[1,3,6,12];
+const fmtD=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dateAdd=(s,n)=>{const d=pd(s)||pd(today());d.setDate(d.getDate()+n);return fmtD(d)};
+function dueItems(sel){
+  return sel.map(i=>{const ds=daysSince(i.last);
+    return{i:i,ds:ds,sc:ds===null?(i.level===3?0:50-i.level*10):ds-INTV[i.level]}})
+    .filter(x=>x.sc>=0).sort((a,b)=>b.sc-a.sc||a.i.level-b.i.level).slice(0,5);
+}
+const wkKey=s=>{const d=pd(s);if(!d)return '';d.setDate(d.getDate()-((d.getDay()+6)%7));return fmtD(d)};
+function weekInfo(){
+  const goal=state.settings.weeklyGoal,cnt={};
+  state.sessions.forEach(s=>{const k=wkKey(s.date);if(k)cnt[k]=(cnt[k]||0)+1});
+  let w=wkKey(today());const cur=cnt[w]||0;let streak=cur>=goal?1:0;
+  for(let n=0;n<520;n++){w=dateAdd(w,-7);if((cnt[w]||0)>=goal)streak++;else break}
+  return{goal:goal,cur:cur,streak:streak};
+}
+function planInfo(sel){
+  const dl=daysLeft();if(dl===null||dl<0||!sel.length)return null;
+  const rem=sel.filter(i=>i.level<3).length,since=dateAdd(today(),-6);
+  return{dl:dl,rem:rem,per:rem?Math.ceil(rem/Math.max(dl/7,1)):0,v:sel.filter(i=>i.level===3&&i.done&&i.done>=since).length};
+}
+function badgesHtml(p,wi,cs){
+  const ns=state.sessions.length,sp=state.poomsae.filter(i=>i.inProgram);
+  const B=[['🥋','1re séance',ns>=1],['🔟','10 séances',ns>=10],['🏆','25 séances',ns>=25],['🟢','1er élément maîtrisé',allItems().some(i=>i.level===3)],
+    ['📈','50 % du programme',p!==null&&p>=50],['🌟','Programme à 100 %',p===100],['🥇','Poomsae du programme maîtrisés',sp.length>0&&sp.every(i=>i.level===3)],
+    ['🔥','4 semaines d’affilée',wi.streak>=4],['🧠','25 cartes maîtrisées',cs.mastered>=25]];
+  return '<div class="card"><h2>🏅 Jalons <span class="pill">'+B.filter(b=>b[2]).length+'/'+B.length+'</span></h2><div class="bdgs">'+
+    B.map(b=>'<div class="bdg'+(b[2]?' on':'')+'"><span aria-hidden="true">'+b[0]+'</span>'+esc(b[1])+(b[2]?'':'<br>(à débloquer)')+'</div>').join('')+'</div></div>';
+}
+/* ---------- cartes mémoire et quiz ---------- */
+let qz=null;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a};
+const lbl=x=>x[0].split(' (')[0];
+const TECH=/(makki|chagi|seogi|kubi|jireugi|chigi)/i;
+const CARD_INTV=[1,3,7,14,30];
+function deck(){
+  const c=[];
+  LEX.forEach(e=>c.push({k:'lex:'+e[0],g:'Lexique',q:'Que signifie « '+e[0]+' » ?',h:e[1],a:e[2],r:''}));
+  POO.forEach(p=>{
+    c.push({k:'poo:'+p.n+':meta',g:'Taegeuk '+p.n,q:'Taegeuk '+p.n+' Jang : quel trigramme, quel élément, combien de mouvements ?',h:'',a:p.tri+' '+p.tn+' — '+p.nat+' · '+p.mv+' mouvements',r:'poo'+p.n});
+    p.learn.forEach(l=>c.push({k:'poo:'+p.n+':'+l[0],g:'Taegeuk '+p.n,q:'Taegeuk '+p.n+' : « '+l[0]+' », comment l’exécuter ?',h:'',a:l[1],r:'poo'+p.n}));
+  });
+  CATM.forEach(m=>m.items.forEach(i=>{
+    c.push({k:i.ref+':what',g:i.name,q:i.name+' ('+i.fr+') : de quoi s’agit-il ?',h:i.hg,a:i.what,r:i.ref});
+    i.learn.forEach(l=>c.push({k:i.ref+':'+l[0],g:i.name,q:i.name+' : '+l[0]+', en quoi cela consiste-t-il ?',h:'',a:l[1],r:i.ref}));
+  }));
+  return c;
+}
+function cardState(){
+  const t=today(),D=deck(),pr=new Set(allItems().filter(i=>i.inProgram&&i.ref).map(i=>i.ref)),due=[],fresh=[];let mastered=0;
+  D.forEach(c=>{const s=state.cards[c.k];if(s){if(s.b>=3)mastered++;if(!s.d||s.d<=t)due.push(c)}else fresh.push(c)});
+  due.sort((a,b)=>(state.cards[a.k].d||'')<(state.cards[b.k].d||'')?-1:1);
+  const rank=c=>c.r?(pr.has(c.r)?0:2):1;
+  fresh.sort((a,b)=>rank(a)-rank(b));
+  return{total:D.length,due:due,fresh:fresh,mastered:mastered};
+}
+function buildMcq(){
+  const qs=[],pool=LEX.filter(e=>e[3]!=='Nombres'&&e[0].indexOf(',')<0&&e[0].indexOf('/')<0);
+  const mk=(q,ok,wrong,why,sub)=>{wrong=shuf(wrong.filter((x,i)=>x!==ok&&wrong.indexOf(x)===i)).slice(0,3);const o=shuf([ok].concat(wrong));qs.push({q:q,sub:sub||'',o:o,ok:o.indexOf(ok),why:why})};
+  shuf(pool).slice(0,5).forEach((e,n)=>{
+    if(n%2===0)mk('Que signifie « '+e[0]+' » ?',e[2],pool.filter(x=>x[2]!==e[2]).map(x=>x[2]),e[0]+' ('+e[1]+') = '+e[2]+'.',e[1]);
+    else mk('Comment dit-on « '+e[2]+' » en coréen ?',e[0],pool.filter(x=>x[2]!==e[2]).map(x=>x[0]),e[0]+' ('+e[1]+') = '+e[2]+'.');
+  });
+  const p1=POO[Math.floor(Math.random()*8)];
+  mk('Quel élément correspond au trigramme de Taegeuk '+p1.n+' Jang ?',p1.nat,POO.filter(x=>x!==p1).map(x=>x.nat),p1.tri+' '+p1.tn+' — '+p1.nat+' · '+p1.mv+' mouvements. '+p1.q);
+  const p2=POO[Math.floor(Math.random()*8)];
+  mk('Combien de mouvements compte Taegeuk '+p2.n+' Jang ?',p2.mv+' mouvements',[18,20,23,25,27].map(v=>v+' mouvements'),'Taegeuk '+p2.n+' Jang compte '+p2.mv+' mouvements.');
+  for(let n=0;n<3;n++){
+    const k=1+Math.floor(Math.random()*6),p=POO[k-1],early=new Set(),later=[];
+    POO.slice(0,k).forEach(x=>x.learn.forEach(l=>early.add(lbl(l))));
+    POO.slice(k).forEach(x=>x.learn.forEach(l=>{const b=lbl(l);if(TECH.test(b)&&!early.has(b)&&later.indexOf(b)<0)later.push(b)}));
+    const own=p.learn.filter(l=>TECH.test(l[0]));
+    if(!own.length||later.length<3)continue;
+    const c=own[Math.floor(Math.random()*own.length)];
+    mk('Laquelle de ces techniques est travaillée dans Taegeuk '+p.n+' Jang ?',lbl(c),later,lbl(c)+' : '+c[1]);
+  }
+  return shuf(qs);
+}
+/* ---------- test blanc ---------- */
+let tb=null,tbTimer=null;
+const fmtClock=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+pad(s%60)};
+const tbMs=()=>tb.base+(tb.run?Date.now()-tb.t0:0);
+const CRIT=[['m','Mémoire','aucun oubli, aucune hésitation'],['p','Précision','postures, blocages et frappes bien terminés'],['r','Puissance et rythme','tempo, énergie, regard']];
+function drawTest(){
+  const isP=i=>state.poomsae.indexOf(i)>=0,sel=allItems().filter(i=>i.inProgram),pool=sel.length?sel:allItems().filter(i=>i.level>0);
+  const poo=shuf(pool.filter(isP)),oth=shuf(pool.filter(i=>!isP(i)));
+  const pk=poo.slice(0,2).concat(oth.slice(0,3)),rest=poo.slice(2).concat(oth.slice(3));
+  while(pk.length<5&&rest.length)pk.push(rest.shift());
+  return shuf(pk);
+}
+function testsHtml(){
+  const t=state.tests;if(!t.length)return '';
+  const l=t[t.length-1];
+  return '<div class="card"><h2>🥋 Tests blancs</h2><p class="mu small" style="margin:0 0 6px">'+t.length+' test'+(t.length>1?'s':'')+' · dernier : <b>'+l.avg.toFixed(1)+'/5</b> ('+esc(fdate(l.d))+')</p><div class="small">Évolution : '+t.slice(-6).map(x=>x.avg.toFixed(1)).join(' → ')+'</div></div>';
+}
+function vTest(){
+  const n=tb.items.length,top='<div class="row mu small" style="margin:0 2px 6px"><span class="grow">'+(tb.i<n?'Épreuve '+(tb.i+1)+'/'+n:'Résultats')+'</span><button class="chip" data-a="tbEnd">Quitter</button></div>'+bar(Math.round(Math.min(tb.i,n)/n*100));
+  if(tb.i>=n){
+    const avg=tb.res.reduce((a,x)=>a+x.avg,0)/tb.res.length,weak=tb.res.filter(x=>x.avg<3.5).sort((a,b)=>a.avg-b.avg);
+    return top+'<div class="card" style="text-align:center"><h2 style="justify-content:center">🏁 Test terminé</h2><div class="big">'+avg.toFixed(1)+'/5</div><p class="mu" style="margin:0">'+(avg>=4.2?'Très solide : continuez à entretenir.':avg>=3.3?'Bien, quelques points à consolider.':'À retravailler avant l’examen.')+'</p><p class="mu small">Auto-évaluation : soyez exigeant, ou demandez à votre professeur de vous noter.</p></div>'+
+      '<div class="card"><h2>Détail</h2>'+tb.res.map(x=>'<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><span class="grow"><b>'+esc(x.name)+'</b>'+(x.ms?'<small class="mu" style="display:block">⏱️ '+fmtClock(x.ms)+'</small>':'')+'</span><span class="pill'+(x.avg>=3.5?' ok':' red')+'">'+x.avg.toFixed(1)+'/5</span></div>').join('')+'</div>'+
+      (weak.length?'<div class="card"><h2>🎯 À retravailler</h2>'+weak.map(x=>'<button class="li" data-a="open" data-id="'+esc(x.id)+'"><span class="grow"><b>'+esc(x.name)+'</b><small>Note '+x.avg.toFixed(1)+'/5 : ouvrir la fiche</small></span><span class="chev">›</span></button>').join('')+'</div>':'')+
+      '<button class="btn full" data-a="startTest">🔁 Nouveau test blanc</button><button class="btn ghost full" data-a="tbEnd">Retour</button>';
+  }
+  const it=tb.items[tb.i],d=DOC[it.ref],poo=!!(d&&d.poo),pts=(poo?POO_COMMON.key:(d&&d.key)||[]).slice(0,3),ok=tb.r.m&&tb.r.p&&tb.r.r;
+  return top+'<div class="qcard"><span class="pill">'+esc(groupName(it.id))+'</span><div class="q" style="font-size:1.4rem">'+esc(it.name)+'</div>'+(d?'<div class="hgq">'+esc(d.hg)+'</div>':'')+
+    '<p style="margin:6px 0">'+(poo?'Exécutez la forme en entier, sans vous arrêter, comme devant le jury.':'Montrez la technique (quelques répétitions) et nommez-la en coréen.')+'</p>'+
+    (pts.length?'<div class="small mu">À contrôler : '+pts.map(esc).join(' · ')+'</div>':'')+'</div>'+
+    '<div class="card"><div class="clock" id="tbt" aria-live="off">'+fmtClock(tbMs())+'</div><button class="btn '+(tb.run?'danger':'ghost')+' full" data-a="tbClock">'+(tb.run?'⏸️ Arrêter le chrono':'⏱️ Lancer le chrono')+'</button></div>'+
+    '<div class="card"><h2>Mon auto-évaluation</h2>'+CRIT.map(c=>'<div class="fl" style="margin-top:6px"><b style="color:var(--tx)">'+c[1]+'</b> · '+c[2]+'</div><div class="rate">'+[1,2,3,4,5].map(v=>'<button data-a="tbRate" data-k="'+c[0]+'" data-v="'+v+'" class="'+(tb.r[c[0]]===v?'on':'')+'" aria-label="'+c[1]+' '+v+' sur 5">'+v+'</button>').join('')+'</div>').join('')+
+    '<button class="btn full" data-a="tbNext"'+(ok?'':' disabled style="opacity:.5"')+'>'+(tb.i+1>=n?'Voir les résultats':'Épreuve suivante')+'</button></div>';
+}
+function vQuiz(){
+  if(tb)return vTest();
+  if(!qz){
+    const cs=cardState(),lq=state.quizzes[state.quizzes.length-1];
+    const best=state.quizzes.reduce((a,x)=>Math.max(a,x.t?Math.round(x.s/x.t*100):0),0);
+    return '<div class="card"><h2>🧠 Réviser</h2><p class="mu small" style="margin:0 0 10px">Les cartes reviennent à intervalles croissants (1, 3, 7, 14 puis 30 jours) tant que vous les connaissez. Les éléments de votre programme passent en premier.</p>'+
+      '<div class="grid3"><div class="stat"><b>'+cs.due.length+'</b>à réviser</div><div class="stat"><b>'+cs.fresh.length+'</b>nouvelles</div><div class="stat"><b>'+cs.mastered+'/'+cs.total+'</b>maîtrisées</div></div>'+
+      '<button class="btn full" style="margin-top:12px" data-a="startCards">🃏 Cartes du jour (10 max)</button><button class="btn ghost full" data-a="startMcq">❓ Quiz de 10 questions</button><button class="btn ghost full" data-a="startTest">🥋 Test blanc (conditions d’examen)</button>'+
+      (lq?'<p class="mu small" style="margin:8px 0 0">Dernier quiz : '+lq.s+'/'+lq.t+' · meilleur score '+best+' % · '+state.quizzes.length+' quiz</p>':'')+'</div>'+testsHtml();
+  }
+  const n=qz.q.length,top='<div class="row mu small" style="margin:0 2px 6px"><span class="grow">'+(qz.i<n?(qz.mode==='cards'?'Carte ':'Question ')+(qz.i+1)+'/'+n:'Terminé')+'</span><button class="chip" data-a="qEnd">Quitter</button></div>'+bar(Math.round(Math.min(qz.i,n)/n*100));
+  if(qz.mode==='cards'){
+    if(qz.i>=n)return top+'<div class="card" style="text-align:center"><h2 style="justify-content:center">🎉 Session terminée</h2><div class="big">'+qz.know+'/'+qz.tot+'</div><p class="mu">sues du premier coup. Les autres reviendront bientôt.</p><button class="btn full" data-a="qEnd">Terminer</button></div>';
+    const c=qz.q[qz.i];
+    return top+'<div class="qcard"><span class="pill">'+esc(c.g)+'</span><div class="q">'+esc(c.q)+'</div>'+(c.h?'<div class="hgq">'+esc(c.h)+'</div>':'')+(qz.rev?'<div class="tip">'+esc(c.a)+'</div>':'')+'</div>'+
+      (qz.rev?'<div class="grid2"><button class="btn danger" data-a="qKnow" data-v="0">🔁 À revoir</button><button class="btn" data-a="qKnow" data-v="1">✅ Je savais</button></div>':'<button class="btn full" data-a="qReveal">Afficher la réponse</button>');
+  }
+  if(qz.i>=n){const r=qz.score/n;
+    return top+'<div class="card" style="text-align:center"><h2 style="justify-content:center">🏁 Quiz terminé</h2><div class="big">'+qz.score+'/'+n+'</div><p class="mu">'+(r>=.8?'Excellent !':r>=.5?'Bien, continuez à réviser.':'À retravailler : refaites les cartes du jour.')+'</p><button class="btn full" data-a="startMcq">Rejouer</button><button class="btn ghost full" data-a="qEnd">Retour</button></div>'}
+  const x=qz.q[qz.i],a=qz.sel!==null;
+  return top+'<div class="qcard"><div class="q">'+esc(x.q)+'</div>'+(x.sub?'<div class="hgq">'+esc(x.sub)+'</div>':'')+'</div>'+
+    x.o.map((o,j)=>'<button class="opt'+(a?(j===x.ok?' ok':j===qz.sel?' ko':''):'')+'" data-a="qAns" data-v="'+j+'"'+(a?' disabled':'')+'>'+esc(o)+'</button>').join('')+
+    (a?'<div class="tip">'+(qz.sel===x.ok?'✅ Bravo ! ':'❌ Ce n’était pas ça. ')+esc(x.why)+'</div><button class="btn full" data-a="qNext">'+(qz.i+1>=n?'Terminer':'Question suivante')+'</button>':'');
+}
+function fltOk(i){return flt==='all'||(flt==='prog'&&i.inProgram)||(flt==='todo'&&i.level<3)}
+function toast(msg,undo){
+  const t=$('#toast');t.innerHTML='';
+  const s=document.createElement('span');s.textContent=msg;t.appendChild(s);
+  if(undo){const b=document.createElement('button');b.textContent='Annuler';b.onclick=()=>{t.style.display='none';undo()};t.appendChild(b)}
+  t.style.display='flex';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',undo?7000:2600);
+}
+
+/* =====================================================================
+   DIALOGUES
+   ===================================================================== */
+function fieldHtml(f,v){
+  const n=esc(f.k);
+  const l='<label class="fl" for="f_'+n+'">'+esc(f.label)+'</label>';
+  if(v==null)v=f.def!=null?f.def:'';
+  if(f.type==='textarea')return l+'<textarea id="f_'+n+'" name="'+n+'" rows="3">'+esc(v)+'</textarea>';
+  return l+'<input id="f_'+n+'" name="'+n+'" type="'+(f.type||'text')+'" value="'+esc(v)+'"'+(f.req?' required':'')+'>';
+}
+function ask(title,fields,init,okLabel){
+  init=init||{};
+  return new Promise(res=>{
+    const ov=$('#ov');
+    ov.innerHTML='<form class="panel" id="dform"><div class="ph"><h3 class="grow">'+esc(title)+'</h3></div><div class="pb">'+fields.map(f=>fieldHtml(f,init[f.k])).join('')+
+      '</div><div class="pf"><button type="button" class="btn ghost" id="dno">Annuler</button><button type="submit" class="btn">'+esc(okLabel||'Enregistrer')+'</button></div></form>';
+    ov.classList.add('on');
+    const close=v=>{ov.classList.remove('on');ov.innerHTML='';res(v)};
+    $('#dno').onclick=()=>close(null);
+    $('#dform').onsubmit=e=>{e.preventDefault();const o={};
+      fields.forEach(f=>{o[f.k]=ov.querySelector('[name="'+f.k+'"]').value.trim()});close(o)};
+    const first=ov.querySelector('input,textarea');if(first)setTimeout(()=>first.focus(),50);
+  });
+}
+function confirmBox(msg,okLabel,danger){
+  return new Promise(res=>{
+    const ov=$('#ov');
+    ov.innerHTML='<div class="panel"><div class="pb" style="padding-top:16px"><p style="margin:0">'+esc(msg).replace(/\n/g,'<br>')+'</p></div><div class="pf"><button class="btn ghost" id="dno">Annuler</button><button class="btn'+(danger?' danger':'')+'" id="dyes">'+esc(okLabel||'Confirmer')+'</button></div></div>';
+    ov.classList.add('on');
+    const close=v=>{ov.classList.remove('on');ov.innerHTML='';res(v)};
+    $('#dno').onclick=()=>close(false);$('#dyes').onclick=()=>close(true);
+  });
+}
+function sessionDialog(init,title){
+  return new Promise(res=>{
+    const s=Object.assign({date:today(),duration:60,items:[],techniques:'',difficulties:'',advice:'',next:'',rating:3},init||{});
+    let rating=s.rating;const chosen=new Set(s.items||[]);
+    const groups=[{name:'🥋 Poomsae',items:state.poomsae}].concat(state.modules.map(m=>({name:m.name,items:m.items})));
+    const stars=()=>[1,2,3,4,5].map(n=>'<button type="button" class="'+(n<=rating?'on':'')+'" data-star="'+n+'" aria-label="'+n+' sur 5">★</button>').join('');
+    const ov=$('#ov');
+    ov.innerHTML='<form class="panel" id="dform"><div class="ph"><h3 class="grow">'+esc(title)+'</h3></div><div class="pb">'+
+      '<label class="fl" for="s_date">Date</label><input id="s_date" type="date" required value="'+esc(s.date)+'">'+
+      '<label class="fl" for="s_dur">Durée (minutes)</label><input id="s_dur" type="number" min="0" inputmode="numeric" required value="'+esc(s.duration)+'">'+
+      '<div class="chips" style="margin-top:8px">'+[30,45,60,90,120].map(m=>'<button type="button" class="chip" data-dur="'+m+'">'+m+' min</button>').join('')+'</div>'+
+      '<label class="fl">Éléments travaillés (cochez, cela met à jour « dernier entraînement »)</label>'+
+      groups.map(g=>{const n=g.items.filter(i=>chosen.has(i.id)).length;
+        return '<details class="g"'+(n?' open':'')+'><summary><span>'+esc(g.name)+'</span><span class="pill" data-cnt>'+n+'</span></summary>'+
+        g.items.map(i=>'<label class="chk"><input type="checkbox" name="it" value="'+esc(i.id)+'"'+(chosen.has(i.id)?' checked':'')+'><span>'+esc(i.name)+(i.inProgram?' ★':'')+'</span></label>').join('')+'</details>'}).join('')+
+      '<label class="fl" for="s_tech">Notes sur ce que j’ai pratiqué</label><textarea id="s_tech" rows="3">'+esc(s.techniques)+'</textarea>'+
+      '<label class="fl" for="s_dif">Mes difficultés</label><textarea id="s_dif" rows="2">'+esc(s.difficulties)+'</textarea>'+
+      '<label class="fl" for="s_adv">Conseils de mon professeur</label><textarea id="s_adv" rows="2">'+esc(s.advice)+'</textarea>'+
+      '<label class="fl" for="s_next">Objectifs pour la prochaine séance</label><textarea id="s_next" rows="2">'+esc(s.next)+'</textarea>'+
+      '<label class="fl">Note personnelle</label><div class="stars" id="stars">'+stars()+'</div>'+
+      '</div><div class="pf"><button type="button" class="btn ghost" id="dno">Annuler</button><button type="submit" class="btn">Enregistrer</button></div></form>';
+    ov.classList.add('on');
+    const close=v=>{ov.classList.remove('on');ov.innerHTML='';res(v)};
+    $('#dno').onclick=()=>close(null);
+    ov.onclick=e=>{
+      const st=e.target.closest('[data-star]');if(st){rating=+st.dataset.star;$('#stars').innerHTML=stars();return}
+      const du=e.target.closest('[data-dur]');if(du){$('#s_dur').value=du.dataset.dur}
+    };
+    ov.onchange=e=>{
+      if(e.target.name==='it'){const d=e.target.closest('details');const c=$$('input[name=it]:checked',d).length;$('[data-cnt]',d).textContent=c}
+    };
+    $('#dform').onsubmit=e=>{e.preventDefault();
+      close({date:$('#s_date').value,duration:parseInt($('#s_dur').value,10)||0,
+        items:$$('input[name=it]:checked',ov).map(x=>x.value),
+        techniques:$('#s_tech').value.trim(),difficulties:$('#s_dif').value.trim(),advice:$('#s_adv').value.trim(),next:$('#s_next').value.trim(),rating:rating})};
+  });
+}
+
+/* =====================================================================
+   VUES
+   ===================================================================== */
+const ring=p=>'<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Préparation globale '+pctTxt(p)+'"><circle cx="50" cy="50" r="42" fill="none" stroke="#2a2a31" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="#ff4057" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+((p||0)*2.639).toFixed(1)+' 263.9" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">'+(p===null?'—':p+'%')+'</text></svg>';
+function itemRow(it){
+  const d=DOC[it.ref],lp=learnProg(it),ds=daysSince(it.last);
+  const sub=[d&&d.fr,lp?lp.done+'/'+lp.total+' acquis':'',it.last?(ds===0?'vu aujourd’hui':'vu il y a '+ds+' j'):''].filter(Boolean).join(' · ');
+  return '<button class="li'+(it.inProgram?'':' dim')+'" data-a="open" data-id="'+esc(it.id)+'"><span class="dot" aria-hidden="true">'+LV[it.level].e+'</span>'+
+    '<span class="grow"><b>'+esc(it.name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+
+    '<span class="pills"><span class="pill">'+LV[it.level].t+'</span>'+(it.inProgram?'<span class="pill red">Au programme</span>':'')+(it.ready?'<span class="pill ok">✅ Prêt</span>':'')+'</span></span><span class="chev">›</span></button>';
+}
+function vHome(){
+  const all=allItems(),sel=all.filter(i=>i.inProgram),p=pct(all);
+  const done=sel.filter(i=>i.level===3).length,dl=daysLeft();
+  let dtxt='Date d’examen non définie';
+  if(dl!==null)dtxt=dl>0?'Examen dans '+dl+' jour'+(dl>1?'s':''):dl===0?'Examen aujourd’hui !':'Date d’examen dépassée';
+  const missing=state.modules.filter(m=>m.mandatory&&!m.items.some(i=>i.inProgram));
+  const nx=dueItems(sel),plan=planInfo(sel),wi=weekInfo(),cs=cardState();
+  const d0=pd(today()),dow=(d0.getDay()+6)%7,start=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()-dow);
+  const wk=state.sessions.filter(s=>{const d=pd(s.date);return d&&d>=start});
+  const wkMin=wk.reduce((a,s)=>a+s.duration,0);
+  const lastS=state.sessions.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0)[0];
+  const pp=pct(state.poomsae);
+  let h='<div class="card"><div class="hero">'+ring(p)+'<div class="grow"><h2 style="margin:0 0 2px">🎯 Mon parcours</h2>'+
+    '<div class="small">'+esc(state.profile.grade||'Grade non renseigné')+'</div><div class="small mu">→ '+esc(state.profile.objectif||'Objectif non renseigné')+'</div>'+
+    '<div class="pills" style="margin-top:8px"><span class="pill'+(dl!==null&&dl<=14&&dl>=0?' red':'')+'">📅 '+dtxt+'</span></div></div>'+
+    '<button class="ic" data-a="editProfile" aria-label="Modifier mon parcours">✏️</button></div>'+
+    '<div class="grid3" style="margin-top:12px"><div class="stat"><b style="color:var(--ok)">'+done+'</b>maîtrisé(s)</div><div class="stat"><b>'+(sel.length-done)+'</b>à travailler</div><div class="stat"><b>'+sel.length+'</b>au programme</div></div></div>';
+  if(needBackup())h+='<div class="warn">💾 '+(backupAge()===null?'Vous n’avez encore jamais sauvegardé vos données.':'Dernière sauvegarde il y a '+backupAge()+' jours.')+' <button class="btn sm" style="margin-left:6px" data-a="export">Sauvegarder</button></div>';
+  if(missing.length)h+='<div class="warn">⭐ Module(s) obligatoire(s) sans élément au programme : '+missing.map(m=>esc(m.name)).join(', ')+'</div>';
+  if(!sel.length){
+    h+='<div class="card"><h2>🚀 Pour démarrer</h2><ol class="ul" style="margin-top:6px"><li><b>Choisissez votre programme</b> : cochez ce que votre professeur exige.</li><li><b>Apprenez</b> : chaque élément a une fiche avec ce qu’il faut savoir.</li><li><b>Notez vos séances</b> et mettez à jour votre niveau.</li></ol>'+
+      '<button class="btn full" data-tab="prog">📋 Choisir mon programme</button><button class="btn ghost full" data-tab="learn">📚 Découvrir les fiches</button></div>';
+  }else{
+    if(plan){
+      const pw=plan.per?Math.min(100,Math.round(plan.v/plan.per*100)):100;
+      h+='<div class="card"><h2>🏁 Plan jusqu’à l’examen</h2>'+(plan.dl===0?'<p style="margin:0">C’est le jour J : bonne chance !</p>':plan.rem===0?'<p style="margin:0">🎉 Tout votre programme est au vert. Gardez le rythme en révisant.</p>':
+        '<p style="margin:0 0 4px">Il reste <b>'+plan.rem+'</b> élément'+(plan.rem>1?'s':'')+' à faire passer au vert en <b>'+plan.dl+'</b> jour'+(plan.dl>1?'s':'')+', soit environ <b>'+plan.per+' par semaine</b>.</p>'+bar(pw,pw>=100)+
+        '<div class="small">'+(plan.v>=plan.per?'✅ Dans les temps':'⏳ Encore '+(plan.per-plan.v)+' à valider cette semaine')+' · '+plan.v+' validé(s) ces 7 derniers jours</div>')+'</div>';
+    }else h+='<div class="card"><h2>🏁 Plan jusqu’à l’examen</h2><p class="mu small" style="margin:0 0 8px">Indiquez la date de votre prochain passage de barrette pour obtenir un rythme de travail par semaine.</p><button class="btn sm" data-a="editProfile">📅 Définir la date</button></div>';
+    h+='<div class="card"><h2>📅 À réviser aujourd’hui</h2>'+(nx.length?nx.map(x=>{const i=x.i;
+      return '<button class="li" data-a="open" data-id="'+esc(i.id)+'"><span class="dot">'+LV[i.level].e+'</span><span class="grow"><b>'+esc(i.name)+'</b><small>'+(x.ds===null?'Jamais noté en séance':'Vu il y a '+x.ds+' j')+' · '+LV[i.level].t+' · '+esc(groupName(i.id))+'</small></span><span class="chev">›</span></button>'}).join(''):'<p class="mu" style="margin:0">✅ Rien d’urgent : votre programme est à jour.</p>')+
+      '<p class="mu small" style="margin:6px 0 0">Révision conseillée tous les 1 / 3 / 6 / 12 jours selon le niveau (de 🔴 à 🟢).</p></div>';
+    h+='<div class="card"><h2>🧠 Cartes du jour</h2><p class="mu small" style="margin:0 0 8px">'+(cs.due.length?cs.due.length+' carte'+(cs.due.length>1?'s':'')+' à réviser':'Aucune révision en attente')+(cs.fresh.length?' · '+cs.fresh.length+' nouvelle(s) disponible(s)':'')+'</p><button class="btn full" data-a="goQuiz">🃏 Réviser (≈ 3 min)</button><button class="btn ghost full" data-a="goTest">🥋 Test blanc</button></div>';
+  }
+  h+='<div class="card"><h2>🗓️ Cette semaine</h2><div class="small" style="margin-bottom:2px">Objectif : '+wi.cur+'/'+wi.goal+' séance'+(wi.goal>1?'s':'')+(wi.cur>=wi.goal?' ✅':'')+(wi.streak?' · 🔥 '+wi.streak+' semaine'+(wi.streak>1?'s':'')+' d’affilée':'')+'</div>'+bar(Math.min(100,Math.round(wi.cur/wi.goal*100)),wi.cur>=wi.goal)+'<div class="grid2"><div class="stat"><b>'+wk.length+'</b>séance(s)</div><div class="stat"><b>'+fmtMin(wkMin)+'</b>d’entraînement</div></div>'+
+    (lastS?'<p class="mu small" style="margin:10px 0 0">Dernière séance : '+esc(fdate(lastS.date))+' ('+lastS.duration+' min)</p>':'<p class="mu small" style="margin:10px 0 0">Aucune séance enregistrée pour l’instant.</p>')+'</div>';
+  h+=badgesHtml(p,wi,cs);
+  h+='<div class="card"><h2>📈 Par rubrique</h2><button class="li" style="min-height:52px" data-a="goLearn" data-id="poo"><span class="grow"><b>🥋 Poomsae</b></span><span class="pc">'+pctTxt(pp)+'</span></button>'+bar(pp)+
+    state.modules.map(m=>{const q=pct(m.items);return '<button class="li" style="min-height:52px" data-a="goLearn" data-id="'+esc(m.id)+'"><span class="grow"><b>'+esc(m.name)+(m.mandatory?' ⭐':'')+'</b></span><span class="pc">'+pctTxt(q)+'</span></button>'+bar(q)}).join('')+
+    '<p class="mu small">« — » = aucun élément sélectionné dans cette rubrique. Seuls les éléments au programme sont comptés.</p></div>';
+  return h;
+}
+const chipsHtml=()=>'<div class="chips">'+[['all','Tous'],['prog','Au programme'],['todo','À travailler']].map(c=>'<button class="chip'+(flt===c[0]?' on':'')+'" data-a="flt" data-id="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>';
+function lexHtml(){
+  const q=nk(lexQ),g={};
+  LEX.forEach(e=>{if(q&&nk(e[0]+e[2]).indexOf(q)<0&&e[1].indexOf(lexQ.trim())<0)return;(g[e[3]]=g[e[3]]||[]).push(e)});
+  const names=Object.keys(g);
+  if(!names.length)return '<p class="mu">Aucun terme trouvé.</p>';
+  return names.map(n=>'<h3 class="gh">'+esc(n)+'</h3>'+g[n].map(e=>'<div class="lex"><div><b>'+esc(e[0])+'</b><span class="hg">'+esc(e[1])+'</span></div><div class="mu small">'+esc(e[2])+'</div></div>').join('')).join('');
+}
+function vLearn(){
+  let h='<div class="seg" role="tablist">'+[['poo','🥋 Poomsae'],['tech','🦵 Techniques'],['quiz','🧠 Réviser'],['lex','🇰🇷 Lexique']].map(s=>'<button class="'+(seg===s[0]?'on':'')+'" data-a="seg" data-id="'+s[0]+'">'+s[1]+'</button>').join('')+'</div>';
+  if(seg==='quiz')return h+vQuiz();
+  if(seg==='lex'){
+    return h+'<p class="mu small" style="margin:0 2px 10px">Les orthographes varient selon les clubs (makki / makgi, kubi / gubi…).</p><input id="lexq" type="search" placeholder="Rechercher un terme (ex. chagi, bas, 하나)" value="'+esc(lexQ)+'" aria-label="Rechercher dans le lexique"><div id="lexlist">'+lexHtml()+'</div>';
+  }
+  if(seg==='poo'){
+    const list=state.poomsae.filter(fltOk);
+    h+='<div class="card"><h2>🥋 Les 8 Taegeuk</h2><p class="mu small" style="margin:0">Chaque forme (poomsae) est un enchaînement codifié. Les 8 Taegeuk correspondent aux 8 trigrammes. Touchez une forme pour voir ce qu’elle apprend.</p>'+
+      '<details class="g" style="margin-top:8px"><summary>Comment progresser sur un poomsae ?</summary><ul class="ul">'+POO_COMMON.drill.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details></div>'+chipsHtml();
+    h+=list.length?list.map(itemRow).join(''):'<p class="mu" style="text-align:center">Aucun poomsae dans ce filtre.</p>';
+    return h+'<button class="btn full" data-a="addPoo">➕ Ajouter un Poomsae</button>';
+  }
+  h+='<p class="mu small" style="margin:0 2px 10px">Fiches indicatives : votre professeur reste la référence pour le programme d’examen.</p>'+chipsHtml();
+  h+=state.modules.map(m=>{const p=pct(m.items),its=m.items.filter(fltOk);
+    return '<details class="card mod" data-mid="'+esc(m.id)+'"'+(open.has(m.id)?' open':'')+'><summary><span>'+esc(m.name)+(m.mandatory?' ⭐':'')+'</span><span class="pc">'+pctTxt(p)+'</span></summary>'+bar(p)+
+      (its.length?its.map(itemRow).join(''):'<p class="mu small">'+(m.items.length?'Aucun élément dans ce filtre.':'Aucune technique dans ce module.')+'</p>')+
+      '<div class="row wrap" style="margin-top:6px"><button class="btn sm" data-a="addItem" data-id="'+esc(m.id)+'">➕ Technique</button><button class="btn sm ghost" data-a="editMod" data-id="'+esc(m.id)+'">✏️ Renommer</button><button class="btn sm danger" data-a="delMod" data-id="'+esc(m.id)+'">🗑️ Module</button></div></details>'}).join('');
+  return h+'<button class="btn full" data-a="addMod">➕ Nouveau module</button>';
+}
+function vJournal(){
+  const ss=state.sessions.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.id.localeCompare(a.id));
+  const tot=state.sessions.reduce((a,s)=>a+s.duration,0);
+  const avg=ss.length?(ss.reduce((a,s)=>a+s.rating,0)/ss.length).toFixed(1):'—';
+  let h='<div class="card"><div class="grid3"><div class="stat"><b>'+ss.length+'</b>séance(s)</div><div class="stat"><b>'+Math.floor(tot/60)+'h'+pad(tot%60)+'</b>au total</div><div class="stat"><b>'+avg+'</b>note moy.</div></div></div>';
+  if(!ss.length)return h+'<div class="card" style="text-align:center"><p class="mu">Aucune séance enregistrée.</p><button class="btn" data-a="newSes">➕ Enregistrer ma première séance</button></div>';
+  return h+ss.map(s=>{
+    const names=s.items.map(id=>find(id)).filter(isItem).map(i=>i.name);
+    return '<div class="card"><div class="row"><b class="grow">'+esc(fdate(s.date))+'</b><span class="gold" aria-label="Note '+s.rating+' sur 5">'+'★'.repeat(s.rating)+'<span style="color:#555">'+'★'.repeat(5-s.rating)+'</span></span></div>'+
+      '<div class="mu small">⏱️ '+s.duration+' min</div>'+
+      (s.modules.length?'<div class="pills">'+s.modules.map(x=>'<span class="pill">'+esc(x)+'</span>').join('')+'</div>':'')+
+      (names.length?'<p class="small" style="margin:8px 0 0"><b>Travaillé :</b> '+esc(names.join(', '))+'</p>':'')+
+      (s.techniques?'<p class="small" style="margin:8px 0 0"><b>Notes :</b> '+esc(s.techniques).replace(/\n/g,'<br>')+'</p>':'')+
+      (s.difficulties?'<p class="small" style="margin:8px 0 0"><b>Difficultés :</b> '+esc(s.difficulties).replace(/\n/g,'<br>')+'</p>':'')+
+      (s.advice?'<p class="small" style="margin:8px 0 0"><b>Conseils du professeur :</b> '+esc(s.advice).replace(/\n/g,'<br>')+'</p>':'')+
+      (s.next?'<p class="small" style="margin:8px 0 0"><b>Prochaine séance :</b> '+esc(s.next).replace(/\n/g,'<br>')+'</p>':'')+
+      '<div class="row" style="margin-top:10px"><button class="btn sm ghost grow" data-a="editSes" data-id="'+esc(s.id)+'">✏️ Modifier</button><button class="btn sm danger grow" data-a="delSes" data-id="'+esc(s.id)+'">🗑️ Supprimer</button></div></div>'}).join('');
+}
+function vProg(){
+  const all=allItems(),n=all.filter(i=>i.inProgram).length,r=all.filter(i=>i.inProgram&&i.ready).length;
+  const row=it=>'<div class="pr"><label class="chk grow"><input type="checkbox" data-id="'+esc(it.id)+'" data-f="inProgram" data-r="1"'+(it.inProgram?' checked':'')+'><span>'+esc(it.name)+'</span></label>'+
+    (it.inProgram?'<label class="chk mini"><input type="checkbox" data-id="'+esc(it.id)+'" data-f="ready" data-r="1"'+(it.ready?' checked':'')+'><span>Prêt</span></label>':'')+
+    '<button class="ic" data-a="open" data-id="'+esc(it.id)+'" aria-label="Ouvrir la fiche de '+esc(it.name)+'">›</button></div>';
+  const head=(title,gid,extra)=>'<div class="row"><h2 class="grow" style="margin:0">'+title+'</h2>'+(extra||'')+'</div><div class="row wrap" style="margin:6px 0"><button class="btn sm ghost" data-a="progAll" data-id="'+gid+'" data-v="1">Tout cocher</button><button class="btn sm ghost" data-a="progAll" data-id="'+gid+'" data-v="0">Tout décocher</button></div>';
+  return '<div class="card"><h2>📋 Mon programme d’examen</h2><p class="mu small" style="margin:0 0 8px">Aucun programme officiel n’est pré-rempli : cochez ce que votre club ou votre professeur exige. Seuls ces éléments comptent dans votre progression.</p>'+
+    '<div class="grid2"><div class="stat"><b>'+n+'</b>au programme</div><div class="stat"><b>'+r+'</b>jugé(s) prêt(s)</div></div></div>'+
+    '<div class="card">'+head('🥋 Poomsae ('+state.poomsae.filter(i=>i.inProgram).length+'/'+state.poomsae.length+')','poo')+state.poomsae.map(row).join('')+'<button class="btn sm ghost full" data-a="addPoo" data-p="1">➕ Ajouter un Poomsae demandé</button></div>'+
+    state.modules.map(m=>'<div class="card">'+head(esc(m.name)+' ('+m.items.filter(i=>i.inProgram).length+'/'+m.items.length+')',esc(m.id),'<button class="ic" data-a="editMod" data-id="'+esc(m.id)+'" aria-label="Renommer le module">✏️</button>')+
+      '<label class="chk"><input type="checkbox" data-id="'+esc(m.id)+'" data-f="mandatory" data-r="1"'+(m.mandatory?' checked':'')+'><span>⭐ Module obligatoire pour l’examen</span></label>'+
+      m.items.map(row).join('')+'<button class="btn sm ghost full" data-a="addItem" data-id="'+esc(m.id)+'" data-p="1">➕ Ajouter une technique exigée</button></div>').join('')+
+    '<button class="btn full" data-a="addMod">➕ Nouveau module</button>';
+}
+function vData(){
+  const le=state.meta.lastExport?new Date(state.meta.lastExport).toLocaleString('fr-FR'):'jamais';
+  const age=backupAge(),kb=(new Blob([JSON.stringify(state)]).size/1024).toFixed(1);
+  const prev=getPrev();
+  return '<div class="card"><h2>💾 Stockage sur cet appareil</h2>'+
+    '<p style="margin:0 0 8px">'+(storageOK?'✅ Vos données sont enregistrées automatiquement dans ce navigateur à chaque modification.':'⚠️ Stockage local indisponible dans ce lecteur : exportez vos données pour ne rien perdre.')+'</p>'+
+    '<div class="grid2"><div class="stat"><b>'+kb+' Ko</b>de données</div><div class="stat"><b>'+state.sessions.length+'</b>séance(s)</div></div>'+
+    '<p class="mu small" style="margin:10px 0 0">Dernière sauvegarde (export) : '+esc(le)+(age!==null?' ('+age+' j)':'')+'</p>'+
+    (persisted===true?'<p class="mu small" style="margin:4px 0 0">🔒 Le navigateur protège ces données contre l’effacement automatique.</p>':persisted===false?'<p class="mu small" style="margin:4px 0 0">ℹ️ Le navigateur peut effacer ces données s’il manque de place. Faites des exports réguliers.</p>':'')+
+    '<p class="mu small" style="margin:4px 0 0">Les données ne quittent pas votre appareil. Elles sont liées à ce navigateur et à l’emplacement de ce fichier : si vous changez d’appareil ou de lecteur, utilisez l’export puis l’import.</p></div>'+
+    '<div class="card"><h2>📤 Sauvegarder (exporter)</h2><button class="btn full" data-a="export">⬇️ Exporter mes données (JSON)</button><button class="btn ghost full" data-a="copy">📋 Copier le JSON</button><p class="mu small" style="margin:6px 0 0">Enregistrez ensuite le fichier dans Google Drive. Un rappel apparaît après '+REMIND_DAYS+' jours.</p></div>'+
+    '<div class="card"><h2>📥 Restaurer (importer)</h2><button class="btn ghost full" data-a="importFile">📂 Importer un fichier JSON</button><input type="file" id="file" accept=".json,application/json,text/plain" style="display:none">'+
+    '<details class="g"><summary>Ou coller le JSON</summary><textarea id="paste" rows="3" placeholder="{ ... }"></textarea><button class="btn ghost full" data-a="importPaste">Importer le texte collé</button></details>'+
+    '<p class="mu small" style="margin:6px 0 0">Les sauvegardes de l’ancienne version sont acceptées. Avant tout import, une copie de vos données actuelles est gardée.</p></div>'+
+    (prev?'<div class="card"><h2>↩️ Version précédente</h2><p class="mu small" style="margin:0 0 8px">Copie gardée automatiquement avant le dernier import ou la dernière réinitialisation ('+esc(new Date(prev.at).toLocaleString('fr-FR'))+', '+prev.data.sessions.length+' séance(s)).</p><button class="btn ghost full" data-a="restorePrev">Revenir à cette version</button></div>':'')+
+    '<div class="card"><h2>🗑️ Réinitialiser</h2><button class="btn danger full" data-a="reset">Réinitialiser toutes les données</button></div>'+
+    '<p class="mu small" style="text-align:center">Fiches pédagogiques indicatives. Le programme officiel de votre examen dépend de votre club et de votre fédération.</p>';
+}
+const views={home:vHome,learn:vLearn,journal:vJournal,prog:vProg,data:vData};
+function render(){
+  const y=window.scrollY;
+  $('#view').innerHTML=views[tab]();
+  $$('.tabbar button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);const bd=$('.badge',b);if(bd)bd.remove()});
+  if(needBackup()){const b=$('.tabbar [data-tab=data]');const i=document.createElement('i');i.className='badge';i.setAttribute('aria-label','Sauvegarde conseillée');b.appendChild(i)}
+  $('#fab').hidden=!(tab==='home'||tab==='journal');
+  renderSheet();
+  window.scrollTo(0,y);
+}
+
+/* ---------- fiche détaillée (feuille) ---------- */
+function sheetHtml(it){
+  const d=DOC[it.ref]||null,mo=modOf(it.id),lp=learnProg(it);
+  const sec=(k,t,arr)=>arr&&arr.length?'<details class="g" data-dk="'+k+'"'+(dOpen.has(k)?' open':'')+'><summary>'+t+'</summary><ul class="ul">'+arr.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'';
+  let h='<div class="panel"><div class="ph"><div class="grow"><div class="mu small">'+esc(groupName(it.id))+'</div><h3 style="font-size:1.25rem">'+esc(it.name)+'</h3>'+
+    (d?'<div class="mu small">'+esc(d.poo?d.hg+' · '+d.kor:d.hg+' · '+d.fr)+'</div>':'')+'</div>'+
+    '<button class="ic" data-a="closeSheet" aria-label="Fermer">✕</button></div><div class="pb">';
+  h+='<div class="fl" style="margin-top:12px">Mon niveau</div><div class="lvs" role="group" aria-label="Niveau">'+LV.map((l,i)=>'<button class="lvb'+(it.level===i?' on':'')+'" data-a="lvl" data-id="'+esc(it.id)+'" data-v="'+i+'" aria-pressed="'+(it.level===i)+'"><span>'+l.e+'</span>'+l.s+'</button>').join('')+'</div>'+
+    '<div class="mu small" style="margin-bottom:4px">'+LV[it.level].e+' '+it.level+' : '+LV[it.level].t+'</div>'+
+    '<label class="chk"><input type="checkbox" data-id="'+esc(it.id)+'" data-f="inProgram" data-r="1"'+(it.inProgram?' checked':'')+'><span>Fait partie de mon programme d’examen</span></label>'+
+    '<label class="chk"><input type="checkbox" data-id="'+esc(it.id)+'" data-f="ready" data-r="1"'+(it.ready?' checked':'')+'><span>Je me sens prêt pour l’examen</span></label>';
+  if(d){
+    if(d.poo)h+='<div class="note"><b>'+d.tri+' '+esc(d.tn)+' — '+esc(d.nat)+'</b> · '+d.mv+' mouvements<br>'+esc(d.q)+'</div>';
+    else h+='<div class="note">'+esc(d.what)+'</div>';
+    if(d.tip)h+='<div class="tip">💡 '+esc(d.tip)+'</div>';
+    const c=new Set(it.chk);
+    h+='<details class="g" data-dk="learn"'+(dOpen.has('learn')?' open':'')+'><summary><span>🎓 Ce qu’il faut apprendre</span><span class="pill'+(lp.done===lp.total?' ok':'')+'">'+lp.done+'/'+lp.total+'</span></summary>'+
+      d.learn.map(x=>'<label class="lc'+(c.has(x[0])?' done':'')+'"><input type="checkbox" data-chk="'+esc(it.id)+'" data-k="'+esc(x[0])+'"'+(c.has(x[0])?' checked':'')+'><span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span></label>').join('')+'</details>';
+    if(d.poo){h+=sec('key','✅ Points clés',POO_COMMON.key)+sec('err','⚠️ Erreurs fréquentes',POO_COMMON.err)+sec('drill','🏋️ Comment s’entraîner',POO_COMMON.drill)}
+    else h+=sec('key','✅ Points clés',d.key)+sec('err','⚠️ Erreurs fréquentes',d.err)+sec('drill','🏋️ Comment s’entraîner',d.drill);
+  }else{
+    h+='<div class="note">Élément personnalisé : il n’a pas de fiche pédagogique intégrée. Utilisez le champ « Mes notes » pour y consigner ce que votre professeur vous apprend.</div>';
+  }
+  const ds=daysSince(it.last);
+  h+='<label class="fl" for="sh_last">Dernier entraînement'+(it.last?' ('+(ds===0?'aujourd’hui':'il y a '+ds+' j')+')':'')+'</label><div class="row"><input id="sh_last" type="date" data-id="'+esc(it.id)+'" data-f="last" value="'+esc(it.last)+'"><button class="btn sm ghost" data-a="today" data-id="'+esc(it.id)+'" style="white-space:nowrap">Aujourd’hui</button></div>'+
+    '<label class="fl" for="sh_c">Mes notes</label><textarea id="sh_c" rows="3" data-id="'+esc(it.id)+'" data-f="comment" placeholder="Points à retenir, conseils du professeur…">'+esc(it.comment)+'</textarea>'+
+    '<div class="row" style="margin-top:14px"><button class="btn sm ghost grow" data-a="editItem" data-id="'+esc(it.id)+'">✏️ Renommer</button><button class="btn sm danger grow" data-a="delItem" data-id="'+esc(it.id)+'">🗑️ Supprimer</button></div></div></div>';
+  return h;
+}
+function renderSheet(){
+  const sh=$('#sheet');
+  const it=sheetId?find(sheetId):null;
+  if(!it||!isItem(it)){sheetId=null;sh.classList.remove('on');sh.innerHTML='';document.body.classList.remove('lock');return}
+  const old=$('.pb',sh),st=old?old.scrollTop:0,was=sh.classList.contains('on');
+  sh.innerHTML=sheetHtml(it);sh.classList.add('on');document.body.classList.add('lock');
+  const nb=$('.pb',sh);if(nb)nb.scrollTop=st;
+  if(!was){const c=$('[data-a=closeSheet]',sh);if(c)c.focus()}
+}
+
+/* =====================================================================
+   IMPORT / EXPORT
+   ===================================================================== */
+async function importText(text){
+  let d;
+  try{d=norm(JSON.parse(text))}catch(e){toast('❌ Import refusé');await confirmBox('Fichier invalide : '+(e instanceof SyntaxError?"ce n'est pas du JSON lisible.":e.message),'OK');return}
+  const nb=d.modules.reduce((a,m)=>a+m.items.length,0);
+  const ok=await confirmBox('Remplacer TOUTES vos données actuelles par cette sauvegarde ?\n\n'+d.poomsae.length+' Poomsae, '+d.modules.length+' modules, '+nb+' techniques, '+d.sessions.length+' séance(s).\n(Une copie de vos données actuelles sera conservée.)','Remplacer',true);
+  if(!ok)return;
+  backupPrev();state=d;open=new Set(state.modules.map(m=>m.id));sheetId=null;loadMsg='';save();render();toast('✅ Données restaurées');
+}
+function exportJSON(){
+  state.meta.lastExport=new Date().toISOString();save();
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='taekwondo-progress-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  toast('Export lancé — sinon utilisez « Copier le JSON »');render();
+}
+function copyJSON(){
+  const txt=JSON.stringify(state,null,2);
+  const done=ok=>{if(ok){state.meta.lastExport=new Date().toISOString();save();render()}toast(ok?'📋 JSON copié':'❌ Copie impossible')};
+  const fallback=()=>{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();done(ok)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>done(true),fallback);else fallback();
+}
+
+/* =====================================================================
+   ACTIONS
+   ===================================================================== */
+function sesMods(ids,old){const n=[];ids.forEach(id=>{const g=groupName(id);if(g&&n.indexOf(g)<0)n.push(g)});return n.length?n:(old||[])}
+function stamp(ids,date){ids.forEach(id=>{const o=find(id);if(isItem(o)&&date&&(!o.last||o.last<date))o.last=date})}
+const A={
+  seg(id){seg=id;render();window.scrollTo(0,0)},
+  flt(id){flt=id;render()},
+  open(id){sheetId=id;dOpen=new Set(['learn']);renderSheet()},
+  closeSheet(){sheetId=null;render()},
+  lvl(id,t){const o=find(id),v=+t.dataset.v;if(v===3&&o.level!==3)o.done=today();else if(v<3)o.done='';o.level=v;save();render()},
+  goQuiz(){tab='learn';seg='quiz';window.scrollTo(0,0);render()},
+  startCards(){const cs=cardState(),q=cs.due.slice(0,10);for(const c of cs.fresh){if(q.length>=10)break;q.push(c)}
+    if(!q.length){toast('Aucune carte à réviser 🎉');return}
+    qz={mode:'cards',q:q,i:0,rev:false,know:0,tot:q.length,again:{}};window.scrollTo(0,0);render()},
+  startMcq(){qz={mode:'mcq',q:buildMcq(),i:0,sel:null,score:0};window.scrollTo(0,0);render()},
+  qReveal(){if(qz){qz.rev=true;render()}},
+  qKnow(id,t){if(!qz)return;const know=t.dataset.v==='1',c=qz.q[qz.i],ex=state.cards[c.k],s=ex||{b:0,d:''};
+    if(know){s.b=ex?Math.min(4,s.b+1):1;s.d=dateAdd(today(),CARD_INTV[s.b]);if(!qz.again[c.k])qz.know++}
+    else{s.b=0;s.d=today();if(!qz.again[c.k]){qz.again[c.k]=1;qz.q.push(c)}}
+    state.cards[c.k]=s;save();qz.i++;qz.rev=false;render()},
+  qAns(id,t){if(!qz||qz.sel!==null)return;qz.sel=+t.dataset.v;if(qz.sel===qz.q[qz.i].ok)qz.score++;render()},
+  qNext(){if(!qz)return;qz.i++;qz.sel=null;
+    if(qz.i>=qz.q.length){state.quizzes.push({d:today(),s:qz.score,t:qz.q.length});state.quizzes=state.quizzes.slice(-30);save()}render()},
+  qEnd(){qz=null;render()},
+  startTest(){const pk=drawTest();if(!pk.length){toast('Choisissez d’abord votre programme (onglet 📋)');return}
+    clearInterval(tbTimer);qz=null;tb={items:pk,i:0,res:[],base:0,t0:0,run:false,r:{m:0,p:0,r:0}};window.scrollTo(0,0);render()},
+  goTest(){tab='learn';seg='quiz';A.startTest()},
+  tbClock(){if(!tb)return;clearInterval(tbTimer);
+    if(tb.run){tb.base+=Date.now()-tb.t0;tb.run=false}
+    else{tb.t0=Date.now();tb.run=true;tbTimer=setInterval(()=>{const e=$('#tbt');if(e&&tb&&tb.run)e.textContent=fmtClock(tbMs())},250)}
+    render()},
+  tbRate(id,t){if(tb){tb.r[t.dataset.k]=+t.dataset.v;render()}},
+  tbNext(){if(!tb||!(tb.r.m&&tb.r.p&&tb.r.r))return;
+    const ms=tbMs(),it=tb.items[tb.i];clearInterval(tbTimer);tb.run=false;
+    tb.res.push({id:it.id,name:it.name,avg:(tb.r.m+tb.r.p+tb.r.r)/3,ms:ms});
+    tb.i++;tb.base=0;tb.r={m:0,p:0,r:0};
+    if(tb.i>=tb.items.length){const avg=tb.res.reduce((a,x)=>a+x.avg,0)/tb.res.length;
+      state.tests.push({d:today(),avg:avg,items:tb.res.map(x=>({id:x.id,name:x.name,avg:x.avg,ms:x.ms}))});state.tests=state.tests.slice(-20);
+      stamp(tb.items.map(x=>x.id),today());save()}
+    window.scrollTo(0,0);render()},
+  tbEnd(){clearInterval(tbTimer);tb=null;render()},
+  today(id){find(id).last=today();save();render()},
+  goLearn(id){tab='learn';flt='all';if(id==='poo')seg='poo';else{seg='tech';open.add(id)}window.scrollTo(0,0);render()},
+  async editProfile(){const r=await ask('Mon parcours',[{k:'grade',label:'Grade actuel'},{k:'objectif',label:'Objectif'},{k:'examDate',label:'Date prévisionnelle de l’examen (prochaine barrette)',type:'date'},{k:'weeklyGoal',label:'Objectif : séances par semaine',type:'number'}],Object.assign({},state.profile,{weeklyGoal:state.settings.weeklyGoal}));if(!r)return;
+    state.profile.grade=r.grade;state.profile.objectif=r.objectif;state.profile.examDate=pd(r.examDate)?r.examDate:'';
+    state.settings.weeklyGoal=Math.min(14,Math.max(1,parseInt(r.weeklyGoal,10)||2));save();render()},
+  async addPoo(id,t){const r=await ask('Nouveau Poomsae',[{k:'name',label:'Nom',req:1}]);if(!r)return;
+    const x=mkItem(r.name);x.inProgram=t.dataset.p==='1';state.poomsae.push(x);link(state);save();render()},
+  async addItem(id,t){const m=find(id);const r=await ask('Nouvelle technique',[{k:'name',label:'Intitulé',req:1},{k:'comment',label:'Notes',type:'textarea'}]);if(!r)return;
+    const x=mkItem(r.name);x.comment=r.comment;x.inProgram=t.dataset.p==='1';m.items.push(x);link(state);open.add(m.id);save();render()},
+  async editItem(id){const o=find(id);const r=await ask('Renommer',[{k:'name',label:'Intitulé',req:1}],o);if(!r)return;
+    o.name=r.name;link(state);save();render()},
+  delItem(id){const o=find(id);const before=snap();
+    state.poomsae=state.poomsae.filter(x=>x.id!==id);state.modules.forEach(m=>m.items=m.items.filter(x=>x.id!==id));
+    sheetId=null;save();render();toast('« '+o.name+' » supprimé',()=>restoreSnap(before))},
+  async addMod(){const r=await ask('Nouveau module',[{k:'name',label:'Nom (vous pouvez ajouter un emoji)',req:1}]);if(!r)return;
+    const m={id:uid(),ref:'',name:r.name,mandatory:false,items:[]};state.modules.push(m);open.add(m.id);save();render()},
+  async editMod(id){const m=find(id);const r=await ask('Renommer le module',[{k:'name',label:'Nom',req:1}],m);if(!r)return;m.name=r.name;save();render()},
+  async delMod(id){const m=find(id);if(!await confirmBox('Supprimer le module « '+m.name+' » et ses '+m.items.length+' élément(s) ?','Supprimer',true))return;
+    const before=snap();state.modules=state.modules.filter(x=>x.id!==id);save();render();toast('Module supprimé',()=>restoreSnap(before))},
+  progAll(id,t){const v=t.dataset.v==='1';const items=id==='poo'?state.poomsae:(find(id)||{items:[]}).items;items.forEach(i=>{i.inProgram=v;if(!v)i.ready=false});save();render()},
+  async newSes(){const r=await sessionDialog({date:today(),duration:60,rating:3},'Nouvelle séance');if(!r)return;
+    state.sessions.push({id:uid(),date:pd(r.date)?r.date:today(),duration:r.duration,modules:sesMods(r.items,[]),items:r.items,techniques:r.techniques,difficulties:r.difficulties,advice:r.advice,next:r.next,rating:r.rating});
+    stamp(r.items,r.date);save();render();toast('✅ Séance enregistrée')},
+  async editSes(id){const s=find(id);const r=await sessionDialog(s,'Modifier la séance');if(!r)return;
+    Object.assign(s,{date:pd(r.date)?r.date:s.date,duration:r.duration,modules:sesMods(r.items,s.modules),items:r.items,techniques:r.techniques,difficulties:r.difficulties,advice:r.advice,next:r.next,rating:r.rating});
+    stamp(r.items,s.date);save();render()},
+  delSes(id){const before=snap();state.sessions=state.sessions.filter(x=>x.id!==id);save();render();toast('Séance supprimée',()=>restoreSnap(before))},
+  export(){exportJSON()},
+  copy(){copyJSON()},
+  importFile(){const f=$('#file');f.value='';f.click()},
+  importPaste(){const v=$('#paste').value.trim();if(!v){toast('Collez d’abord le JSON');return}importText(v)},
+  async restorePrev(){const p=getPrev();if(!p){toast('Aucune version précédente');return}
+    if(!await confirmBox('Revenir à la version précédente de vos données ?\nVos données actuelles seront gardées comme « version précédente ».','Revenir',true))return;
+    backupPrev();state=p.data;open=new Set(state.modules.map(m=>m.id));sheetId=null;save();render();toast('✅ Version précédente restaurée')},
+  async reset(){if(!await confirmBox('Effacer TOUTES vos données et revenir aux valeurs par défaut ?\nUne copie reste récupérable dans « Version précédente ». Pensez aussi à exporter.','Réinitialiser',true))return;
+    backupPrev();state=defaults();open=new Set(state.modules.map(m=>m.id));sheetId=null;loadMsg='';save();render();toast('Données réinitialisées')}
+};
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet'){A.closeSheet();return}
+  const t=e.target.closest('[data-a],[data-tab]');if(!t)return;
+  if(t.dataset.tab){tab=t.dataset.tab;sheetId=null;window.scrollTo(0,0);render();return}
+  const fn=A[t.dataset.a];if(fn)fn(t.dataset.id,t);
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='file'){const f=t.files&&t.files[0];if(!f)return;const rd=new FileReader();
+    rd.onload=()=>importText(String(rd.result));rd.onerror=()=>toast('❌ Lecture du fichier impossible');rd.readAsText(f);return}
+  if(t.dataset&&t.dataset.chk){
+    const o=find(t.dataset.chk);if(!isItem(o))return;const k=t.dataset.k;
+    o.chk=o.chk.filter(x=>x!==k);if(t.checked)o.chk.push(k);
+    save();render();return}
+  if(!t.dataset||!t.dataset.f)return;
+  const o=find(t.dataset.id);if(!o)return;
+  o[t.dataset.f]=t.type==='checkbox'?t.checked:t.value;
+  if(t.dataset.f==='inProgram'&&!t.checked)o.ready=false;
+  save();if(t.dataset.r)render();
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='lexq'){lexQ=e.target.value;$('#lexlist').innerHTML=lexHtml()}
+});
+document.addEventListener('toggle',e=>{
+  const d=e.target;if(!d.dataset)return;
+  if(d.dataset.mid){d.open?open.add(d.dataset.mid):open.delete(d.dataset.mid)}
+  if(d.dataset.dk){d.open?dOpen.add(d.dataset.dk):dOpen.delete(d.dataset.dk)}
+},true);
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  const no=$('#dno');if(no&&$('#ov').classList.contains('on')){no.click();return}
+  if(sheetId)A.closeSheet();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+
+save();render();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+})();
+</script>
+</body>
+</html>
