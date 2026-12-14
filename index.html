@@ -6,10 +6,6 @@
 <meta name="theme-color" content="#0c0c0e">
 <meta name="color-scheme" content="dark">
 <title>🥋 Taekwondo Progress</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#0c0c0e;--card:#16161a;--card2:#1f1f25;--bd:#2d2d36;--red:#d9001b;--red2:#ff4057;--tx:#f4f4f5;--mu:#a1a1ad;--ok:#2ecc71;--safe:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -44,6 +40,8 @@ main{max-width:720px;margin:0 auto;padding:12px}
 .btn.ghost{background:var(--card2);border:1px solid var(--bd);color:var(--tx)}
 .btn.danger{background:#3a0b10;color:#ff8c98;border:1px solid #6b1a24}
 .btn.full{width:100%;margin:6px 0}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.sub{display:block;color:var(--mu);font-size:.8rem}
 .ic{background:var(--card2);border:1px solid var(--bd);border-radius:10px;min-width:44px;min-height:44px;font-size:1.05rem}
 input,textarea,select{width:100%;background:#0f0f13;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:12px;font:inherit;min-height:46px}
 textarea{resize:vertical}
@@ -143,6 +141,10 @@ details.g[open]>summary::after{content:"▴"}
 .checks{max-height:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
 <header class="top"><h1>🥋 Taekwondo Progress</h1><button class="sv" id="sv" data-tab="data" aria-label="État de la sauvegarde"></button></header>
@@ -169,7 +171,7 @@ details.g[open]>summary::after{content:"▴"}
      automatiquement (et rattachées aux fiches pédagogiques par leur nom).
    - Le champ "version" reste à 1 (compatibilité), "schema" vaut 2.
    ===================================================================== */
-const KEY='taekwondo_progress_v1',PREV=KEY+'_prev',BAD=KEY+'_corrupt',SCHEMA=2,REMIND_DAYS=14;
+const KEY='taekwondo_progress_v1',PREV=KEY+'_prev',BAD=KEY+'_corrupt',SCHEMA=3,REMIND_DAYS=14;
 const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>[].slice.call((r||document).querySelectorAll(s));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -517,8 +519,8 @@ const LEX=[
 ['Gup / Geup','급','Grade de ceinture de couleur','Disciplines et notions'],
 ['Dan','단','Grade de ceinture noire','Disciplines et notions'],
 ['Kukkiwon','국기원','Siège mondial du Taekwondo','Disciplines et notions'],
-['Hana, Dul, Set, Net, Daseot','하나 둘 셋 넷 다섯','1 à 5 (comptage natif)','Nombres'],
-['Yeoseot, Ilgop, Yeodeol, Ahop, Yeol','여섯 일곱 여덟 아홉 열','6 à 10 (comptage natif)','Nombres'],
+['Hanna, Doul, Set, Net, Das(eut)','하나 둘 셋 넷 다섯','1 à 5 (comptage natif, orthographe du club)','Nombres'],
+['Yas(eut), Hilgop, Yadeul, Ahop, Yeul','여섯 일곱 여덟 아홉 열','6 à 10 (comptage natif, orthographe du club)','Nombres'],
 ['Il, I, Sam, Sa, O','일 이 삼 사 오','1 à 5 (sino-coréen, numéros des Jang)','Nombres'],
 ['Yuk, Chil, Pal, Gu, Sip','육 칠 팔 구 십','6 à 10 (sino-coréen)','Nombres'],
 ['Seogi','서기','Posture','Postures'],
@@ -567,11 +569,48 @@ const LEX=[
 ['Yeop','옆','Côté','Zones et directions'],
 ['Dollyeo','돌려','En tournant','Zones et directions'],
 ['Naeryeo','내려','Vers le bas','Zones et directions'],
-['Ollyeo','올려','Vers le haut','Zones et directions']
+['Ollyeo','올려','Vers le haut','Zones et directions'],
+['Seugui','서기','Position (posture)','Vocabulaire du club'],
+['Ap koubi seugui','앞굽이서기','Position longue, jambe avant pliée','Vocabulaire du club'],
+['Joumbi seugui','준비서기','Position de départ des poomsae','Vocabulaire du club'],
+['Joutchoum seugui','주춤서기','Position du cavalier','Vocabulaire du club'],
+['Maki','막기','Blocage','Vocabulaire du club'],
+['Tchagui','차기','Coup de pied','Vocabulaire du club'],
+['Tchigui','치기','Frappe, coup','Vocabulaire du club'],
+['Jileugui','지르기','Coup de poing','Vocabulaire du club'],
+['Tio','뛰어','Sauter (devant le nom d’un coup de pied)','Vocabulaire du club'],
+['Appal','앞발','Jambe avant (devant le nom d’un coup de pied)','Vocabulaire du club'],
+['Tippal','뒷발','Jambe arrière (devant le nom d’un coup de pied)','Vocabulaire du club'],
+['Montong','몸통','Niveau moyen (tronc)','Vocabulaire du club'],
+['Olgul','얼굴','Niveau haut (visage)','Vocabulaire du club'],
+['Ale','아래','Niveau bas','Vocabulaire du club'],
+['Bande','','Côté jambe avant (ex. montong bande jileugui)','Vocabulaire du club'],
+['Baro','','Côté jambe arrière (ex. montong baro jileugui)','Vocabulaire du club'],
+['Chong-Hong','청홍','Appel des combattants bleu et rouge','Arbitrage'],
+['Tchaliott - Kyonyé','차렷 경례','Faire saluer les combattants','Arbitrage'],
+['Jumbi','준비','Mettre les combattants en position de combat','Arbitrage'],
+['Sijhak','시작','Démarrer le combat','Arbitrage'],
+['Kalyo','갈려','Interrompre le combat','Arbitrage'],
+['Kesso','계속','Reprendre le combat','Arbitrage'],
+['Keuman','그만','Terminer le round ou le combat','Arbitrage'],
+['Gam Jeom','감점','Pénalité (1 point à l’adversaire)','Arbitrage']
 ];
 const DOC={},CATM_BY={};
 POO.forEach(p=>{DOC['poo'+p.n]=p;p.poo=true;p.fr=p.hg+' · '+p.tn+' '+p.tri});
 CATM.forEach(m=>{CATM_BY[m.ref]=m;m.items.forEach(i=>{i.ref=m.ref+'.'+i.k;DOC[i.ref]=i})});
+/* =====================================================================
+   PROGRAMME DU CLUB (PDF « Programme passage de grade : ceinture rouge 1 barrette noire, 2° keup »)
+   ===================================================================== */
+const CLUB=[{"ref": "a-pos", "grp": "A", "name": "A · Kibon : positions", "items": [{"k": "apkoubiseugui", "name": "Ap koubi seugui", "what": "Position longue les pieds écartés d’un pas et demi. Jambe de derrière tendue jambe de devant pliée. Pied avant droit, pied arrière ouvert à 30°", "vid": "https://www.youtube.com/watch?v=sBuEzIageTw", "gen": "bras.positions"}, {"k": "apseugui", "name": "Ap seugui", "what": "Position de marche talons sur la même ligne, pieds distants d'un pas. Pied avant droit, pied arrière ouvert à 30°.", "vid": "https://www.youtube.com/watch?v=gWHg6MtKmMI", "gen": "bras.positions"}, {"k": "tchaliottseugui", "name": "Tchaliott seugui", "what": "Pieds en V", "vid": "https://www.youtube.com/watch?v=Qbcm9faEDuE", "gen": "bras.positions"}, {"k": "joumbiseugui", "name": "Joumbi seugui", "what": "Position de départ des poumsés. Pieds parallèles distants d'un pied. 3sec pour monter les mains ouvertes, 3sec pour descendre les points fermés juste devant la ceinture.", "vid": "https://www.youtube.com/watch?v=E1bxLsXCGqA", "gen": "bras.positions"}, {"k": "dwittkoubiseugui", "name": "Dwitt koubi seugui", "what": "Pieds perpendiculaires, distants de deux pieds. Les deux jambes sont pliées et le poids du corps à 2/3 sur l’arrière", "vid": "https://www.youtube.com/watch?v=6p0Uk6Tb3O8", "gen": "bras.positions"}, {"k": "wenseugui", "name": "Wen seugui", "what": "Pieds perpendiculaires distants d’un pied, jambes tendues jambe gauche devant", "vid": "https://www.youtube.com/watch?v=Y5w600jtV8k", "gen": "bras.positions"}, {"k": "orunseugui", "name": "Orun seugui", "what": "Pieds perpendiculaires distants d’un pied, jambes tendues jambe droite devant", "vid": "https://www.youtube.com/watch?v=PHHfenz3bos", "gen": "bras.positions"}, {"k": "dwittkoaseugui", "name": "Dwitt koa seugui", "what": "Jambes croisées, pied avant ouvert à 30° (intérieur), talon du pied arrière levé, tibia sur le mollet de la jambe avant (tronc de profil) dans un déplacement vers l'avant", "vid": "https://www.youtube.com/watch?v=BuLmZOnDVlA", "gen": "bras.positions"}, {"k": "narahniseugui", "name": "Narahni seugui", "what": "Pieds parallèles distants d’un pied, jambes tendues", "gen": "bras.positions"}, {"k": "moaseugui", "name": "Moa seugui", "what": "Pieds serrés jambes tendues", "vid": "https://www.youtube.com/watch?v=B5DjBkZDrPc", "gen": "bras.positions"}, {"k": "beumseugui", "name": "Beum seugui", "what": "Pied arrière ouvert à 30°, pied avant sur la pointe (talon levé à un poing du sol, à hauteur des orteils de la jambe arrière), genoux fléchis (transférer nettement le poids du corps sur la jambe arrière)", "vid": "https://www.youtube.com/watch?v=rwnEHnOgQj8", "gen": "bras.positions"}, {"k": "joutchoumseugui", "name": "Joutchoum seugui", "what": "Position du cavalier, pieds parallèles distant d'un pas et demi", "vid": "https://www.youtube.com/watch?v=7p3JaUKYX8U", "gen": "bras.positions"}]}, {"ref": "a-blo", "grp": "A", "name": "A · Kibon : blocages", "items": [{"k": "alemaki", "name": "Ale maki", "what": "Blocage niveau bas armement au niveau de l'épaule opposée jusqu'à devant la ceinture l'autre bras ramené la ceinture. Attention, ce blocage se fait uniquement du même côté que la jambe avant", "vid": "https://www.youtube.com/watch?v=-AFnsw687So", "gen": "bras.blocages"}, {"k": "montongannmaki", "name": "Montong ann maki", "what": "Blocage niveau moyen de l'extérieur vers l'intérieur bras plié à 120° côté jambe arrière.", "vid": "https://www.youtube.com/watch?v=EVbagc1NEkQ", "gen": "bras.blocages"}, {"k": "olgulmaki", "name": "Olgul maki", "what": "Blocage niveau au-dessus de la tête l'autre bras ramené à la ceinture. Attention ce blocage se fait uniquement côté jambe avant.", "vid": "https://www.youtube.com/watch?v=erTbaJ2ECz0", "gen": "bras.blocages"}, {"k": "montongmaki", "name": "Montong maki", "what": "Blocage niveau moyen de l'extérieur vers l'intérieur bras plié à 120° côté jambe avant", "vid": "https://www.youtube.com/watch?v=Y2twKq3HpRs", "gen": "bras.blocages"}, {"k": "hansonnalmontongbakkatmaki", "name": "Han sonnal montong bakkat maki", "what": "Blocage vers l’extérieur niveau moyen, main ouverte. L’autre main, poing fermé, ramenée à la ceinture", "vid": "https://www.youtube.com/watch?v=_FT88pFZHo4", "gen": "bras.blocages"}, {"k": "sonnalmontongbakkatmaki", "name": "Sonnal montong bakkat maki", "what": "Blocage main ouverte vers l’extérieur, l’autre main ouverte en renfort au plexus", "vid": "https://www.youtube.com/watch?v=sT1TiSD4tmM", "gen": "bras.blocages"}, {"k": "batangsonnoulomaki", "name": "Batangson noulo maki", "what": "Blocage avec la paume de la main vers le bas", "vid": "https://www.youtube.com/watch?v=D3_QK1zc4-s", "gen": "bras.blocages"}, {"k": "montongbakatmaki", "name": "Montong bakat maki", "what": "Blocage niveau moyen poing fermé vers l'extérieur. L'autre bras ramené à la ceinture", "vid": "https://www.youtube.com/watch?v=Q1uPiQpwJIc", "gen": "bras.blocages"}, {"k": "hansonnalolgulbitromaki", "name": "Han sonnal olgul bitro maki", "what": "Blocage de l’intérieur vers l’extérieur, main ouverte niveau tête côté jambe arrière, l’autre bras ramené à la ceinture", "vid": "https://www.youtube.com/watch?v=YSe2ph7fAMc", "gen": "bras.blocages"}, {"k": "olgulbakkatmaki", "name": "Olgul bakkat maki", "what": "Blocage vers l’extérieur poing fermé, côté jambe avant, niveau tête, l’autre bras ramené à la ceinture", "vid": "https://www.youtube.com/watch?v=0nGVapMWdiI", "gen": "bras.blocages"}, {"k": "aleetcheumaki", "name": "Ale etcheu maki", "what": "Ale maki simultanément avec les deux bras", "vid": "https://www.youtube.com/watch?v=muM7Ru7q48Q", "gen": "bras.blocages"}, {"k": "batangsonmontongmaki", "name": "Batangson montong maki", "what": "Blocage vers l’intérieur, niveau moyen, avec la paume de la main côté jambe avant", "vid": "https://www.youtube.com/watch?v=yDqI7Y7U6tQ", "gen": "bras.blocages"}, {"k": "batangsonnmontonganmaki", "name": "Batangsonn montong an maki", "what": "Blocage niveau moyen vers l’intérieur avec la paume de la main côté jambe arrière", "vid": "https://www.youtube.com/watch?v=PiTmuUasuf8", "gen": "bras.blocages"}, {"k": "sonnalalemaki", "name": "Sonnal ale maki", "what": "Ale maki main ouverte, l’autre main ouverte paume vers le haut en renfort au plexus", "vid": "https://www.youtube.com/watch?v=cDSIuUhTM24", "gen": "bras.blocages"}, {"k": "keudeurobatangsonnmontonganmaki", "name": "Keudeuro batangsonn montong an maki", "what": "Blocage niveau moyen vers l’intérieur avec la paume de la main côté jambe arrière. L’autre main poing fermé en renfort sous le coude", "vid": "https://www.youtube.com/watch?v=89tb3HiCiek", "gen": "bras.blocages"}, {"k": "kawimaki", "name": "Kawi maki", "what": "Double blocage simultané de face (en ciseau), vers l’extérieur avec le tranchant des avants bras, niveau moyen (coté radius) et niveau bas (coté cubitus)", "vid": "https://www.youtube.com/watch?v=OvbQ3jq4nt4", "gen": "bras.blocages"}, {"k": "doubonkawimaki", "name": "Dou bon kawi maki", "what": "Deux kawi maki enchaînés", "vid": "https://www.youtube.com/watch?v=OvbQ3jq4nt4", "gen": "bras.blocages"}, {"k": "montonghetcheumaki", "name": "Montong hetcheu maki", "what": "Blocage double de dégagement, niveau moyen, tranchant externe des avant-bras (coté cubitus) vers l'extérieur", "vid": "https://www.youtube.com/watch?v=Yw5SNXZwKdo", "gen": "bras.blocages"}, {"k": "eutkeuroalemaki", "name": "Eut keuro ale maki", "what": "Blocage niveau bas avec le tranchant externe de l'avant-bras (coté cubitus), l'autre bas se positionne sur le tranchant interne en renfort", "vid": "https://www.youtube.com/watch?v=NKe9xVhYDWA", "gen": "bras.blocages"}, {"k": "hansonnalmontongyopmaki", "name": "Han sonnal montong yop maki", "what": "Blocage vers l'extérieur avec le tranchant de main (coté cubitus) de profil, niveau moyen, l'autre bras plié à la ceinture", "vid": "https://www.youtube.com/watch?v=aRlpx-5L5iY", "gen": "bras.blocages"}]}, {"ref": "a-jam", "grp": "A", "name": "A · Attaques membres inférieurs", "items": [{"k": "dolyotchagui", "name": "Dolyo tchagui", "what": "Coup de pied circulaire avec une trajectoire parallèle au sol. Pied du sol pivoté à 180°", "vid": "https://www.youtube.com/watch?v=-swhEpaACac", "gen": "jambes.dollyeo"}, {"k": "bandaltchagui", "name": "Bandal tchagui", "what": "Coup de pied semi-circulaire trajectoire en diagonale. Pied du sol tourné à 90°.", "vid": "https://www.youtube.com/watch?v=Q-ii5eu-Ji8"}, {"k": "korobandaltchagui", "name": "Koro bandal tchagui", "what": "Bandal tchagui jambe avant précédé d’un pas chassé. On ne pose pas la jambe entre le pas chassé et le coup de pied", "vid": "https://www.youtube.com/watch?v=q7zbLk9Xipw"}, {"k": "tio", "name": "Tio", "what": "Terme qui précède le nom d'un coup de pied et veut dire sauter. Par exemple tio ap tchagui est un ap tchagui sauté", "vid": "https://www.youtube.com/watch?v=gfRemnx6gLw"}, {"k": "appal", "name": "Appal", "what": "Terme qui précède le nom d'un coup de pied et veut dire jambe avant", "vid": "https://www.youtube.com/watch?v=XW75M6mH3xQ"}, {"k": "tippal", "name": "Tippal", "what": "Terme qui précède le nom d'un coup de pied et veut dire jambe arrière", "vid": "https://www.youtube.com/watch?v=P_N41f6QCXQ"}, {"k": "aptchagui", "name": "Ap tchagui", "what": "Coup de pied ascendant, frappe avec le bol du pied (ap tchouk)", "vid": "https://www.youtube.com/watch?v=_f3V6pkgiiM", "gen": "jambes.ap"}, {"k": "yoptchagui", "name": "Yop tchagui", "what": "Coup de pied poussé de profil, pied du sol ouvert à 180°", "vid": "https://www.youtube.com/watch?v=eBd5n45qxsU", "gen": "jambes.yeop"}, {"k": "mirotchagui", "name": "Miro tchagui", "what": "Coup de pied poussé de face, on frappe avec le dessous du pied.", "vid": "https://www.youtube.com/watch?v=OmK_QZ6TVn8"}, {"k": "nelyotchagui", "name": "Nelyo tchagui", "what": "Coup de pied marteau", "vid": "https://www.youtube.com/watch?v=njAB1HkM6SY", "gen": "jambes.naeryeo"}, {"k": "bakkatnelyotchagui", "name": "Bakkat nelyo tchagui", "what": "Coup de pied marteau de l’intérieur vers l’extérieur", "vid": "https://www.youtube.com/watch?v=Z3gFZdMx3cw"}, {"k": "annnelyotchagui", "name": "Ann nelyo tchagui", "what": "Coup de pied marteau de l’extérieur vers l’intérieur", "vid": "https://www.youtube.com/watch?v=kfwNdXR8f2A"}, {"k": "foulyotchagui", "name": "Foulyo tchagui", "what": "Coup de pied fouetté avec le talon ou le dessous du pied", "vid": "https://www.youtube.com/watch?v=wBkD7qsqpY4"}, {"k": "duidorayoptchagui", "name": "Dui dora yop tchagui", "what": "Yop tchagui précédé d’un demi-tour par l’arrière", "vid": "https://www.youtube.com/watch?v=I0aerDXE1RY"}, {"k": "duittchagui", "name": "Duit tchagui", "what": "Coup de pied retourné, frappe avec le talon, orteils vers le bas.", "vid": "https://www.youtube.com/watch?v=1Xje6Icp2RY", "gen": "jambes.dwit"}, {"k": "mondolyofoulyotchagui", "name": "Mondolyo foulyo tchagui", "what": "Foulyo tchagui avec une rotation de 360°", "vid": "https://www.youtube.com/watch?v=fv3uls7Cs58"}, {"k": "bakkattchagui", "name": "Bakkat tchagui", "what": "Coup de pied en demi-lune, vers l'extérieur, frappe avec le tranchant externe du pied", "vid": "https://www.youtube.com/watch?v=1ALTxoY_rQI"}, {"k": "moureuptchigui", "name": "Moureup tchigui", "what": "Coup de genou vers le haut", "vid": "https://www.youtube.com/watch?v=oOkHTRo7t-E"}, {"k": "pyojeuktchagui", "name": "Pyojeuk tchagui", "what": "Coup de pied ciblé dans la paume de la main opposée, frappe avec l'intérieur du pied", "vid": "https://www.youtube.com/watch?v=JHOlLci7Dw8"}, {"k": "anntchagui", "name": "Ann tchagui", "what": "Coup de pied en demi lune, vers l'intérieur, frappe avec le tranchant interne du pied", "vid": "https://www.youtube.com/watch?v=SdRjCHLV7Po"}]}, {"ref": "a-bra", "grp": "A", "name": "A · Attaques membres supérieurs", "items": [{"k": "montongbandejileugui", "name": "Montong bande jileugui", "what": "Coup de poing niveau moyen côté jambe avant", "vid": "https://www.youtube.com/watch?v=rTKy2MMAeFo", "gen": "bras.poings"}, {"k": "montongbarojileugui", "name": "Montong baro jileugui", "what": "Coup de poing niveau moyen côté jambe arrière", "vid": "https://www.youtube.com/watch?v=-uP1cVygWIU", "gen": "bras.poings"}, {"k": "olgulbandejileugui", "name": "Olgul bande jileugui", "what": "Coup de poing niveau haut côté jambe avant. Le poing se situe entre le menton et le nez.", "vid": "https://www.youtube.com/watch?v=erj481e93TA", "gen": "bras.poings"}, {"k": "olgulbarojileugui", "name": "Olgul baro jileugui", "what": "Coup de poing niveau haut côté jambe arrière. Le poing se situe entre le menton et le nez.", "vid": "https://www.youtube.com/watch?v=SODRzsF6IvY", "gen": "bras.poings"}, {"k": "montongdoubonjileugui", "name": "Montong dou bon jileugui", "what": "Double coup de poing niveau moyen (un poing après l’autre)", "vid": "https://www.youtube.com/watch?v=k5ahVBYaO2I", "gen": "bras.poings"}, {"k": "hansonnaljebipoummoktchigui", "name": "Han sonnal jebipoum mok tchigui", "what": "Attaque main ouverte avec le tranchant externe de la main au niveau du coup, bras tendu. Bras côté jambe arrière", "vid": "https://www.youtube.com/watch?v=GhdNWZbEsG4"}, {"k": "jebipoummoktchigui", "name": "Jebipoum mok tchigui", "what": "Simultanément : han sonnal jebipoum mok tchigui. Avec l’autre bras, faire han sonnal olgul maki (olgul maki main ouverte)", "vid": "https://www.youtube.com/watch?v=Chl8rztj2XM"}, {"k": "pyonsonnkeutseojileugui", "name": "Pyon sonn keut seo jileugui", "what": "Attaque du bout des doigts niveau plexus, côté pouce vers le haut. L’autre main en soutien sous le coude.", "vid": "https://www.youtube.com/watch?v=rbg6ZQgvRvg", "gen": "bras.poings"}, {"k": "deungjoumokolgulaptchigui", "name": "Deung joumok olgul ap tchigui", "what": "Attaque du revers du poing au niveau du maxillaire supérieur (entre la bouche et le nez).", "vid": "https://www.youtube.com/watch?v=lWpIUHMLCjs"}, {"k": "mejoumoknelyotchigui", "name": "Me joumok nelyo tchigui", "what": "Attaque descendante avec le marteau du poing", "vid": "https://www.youtube.com/watch?v=dJ4x41oAxaw"}, {"k": "palkoupdolyotchigui", "name": "Palkoup dolyo tchigui", "what": "Coup de coude circulaire", "vid": "https://www.youtube.com/watch?v=pJ8f9XNrx1I"}, {"k": "palkouppyojeuktchigui", "name": "Palkoup pyojeuk tchigui", "what": "Coup de coude à l’intérieur de l’autre main", "vid": "https://www.youtube.com/watch?v=Sgo5xXQmVCI"}, {"k": "jakeundoltchogui", "name": "Jakeundol tchogui", "what": "Préparation du keun dol tchogui, les deux poings l’un au dessus de l’autre à la ceinture", "vid": "https://www.youtube.com/watch?v=LJmPlO8pnc4"}, {"k": "keundoltchogui", "name": "Keun dol tchogui", "what": "Coup vers l’extérieur avec le revers du poing", "vid": "https://www.youtube.com/watch?v=1egw2GL4A7Q"}, {"k": "keudeurodeungjoumokolgulaptchigui", "name": "Keudeuro deung joumok olgul ap tchigui", "what": "Revers de poing de face, en appui sur l'autre bras ramené à la poitrine", "vid": "https://www.youtube.com/watch?v=uIHEGImr7uY"}, {"k": "bojoumok", "name": "Bo joumok", "what": "Poing droit entouré de la main gauche sans le toucher", "vid": "https://www.youtube.com/watch?v=Q2XrGkxwULw"}, {"k": "doujoumokjetchojileugui", "name": "Dou joumok jetcho jileugui", "what": "Double coup de poing remontant simultané", "vid": "https://www.youtube.com/watch?v=FuGDjjgax-I", "gen": "bras.poings"}, {"k": "deungjoumokbakkattchigui", "name": "Deung joumok bakkat tchigui", "what": "Revers de poing vers l'extérieur", "vid": "https://www.youtube.com/watch?v=w1q1iJ-mxs8"}, {"k": "montongyopjileugui", "name": "Montong yop jileugui", "what": "Coup de poing de profil, niveau moyen", "vid": "https://www.youtube.com/watch?v=xSy63E9isw0", "gen": "bras.poings"}]}, {"ref": "b-the", "grp": "B", "name": "B · Théorie", "items": [{"k": "theorie", "name": "Théorie FFTDA", "what": "12 questions posées à l’examen, avec les réponses attendues par le club.", "qa": true, "qt": "{t}", "learn": [["1. Quel est le rôle et l’objet de la F.F.T.D.A ?", "La FFTDA a pour objet de permettre l’accès de tous à la pratique du Taekwondo, du Hapkido, du Tang Soo Do, du Soo Bahk Do et des Disciplines Associées au Taekwondo, de réglementer, d’organiser, de diriger, de contrôler et de développer en France (métropole, départements et territoires d’outre-mer) le Taekwondo et les disciplines associées, dans le cadre de la législation en vigueur et notamment des textes réglementant le sport en France, ainsi que l’enseignement du Taekwondo et de toutes les disciplines associées."], ["2. Citez 2 français médaillés olympiques.", "Réponses possibles : Pascal GENTIL, Myriam BAVEREL, Gwladys EPANGUE, Anne Caroline GRAFFE, Marlène HARNOIS, Haby NIARE."], ["3. Que signifie F.F.T.D.A ?", "Fédération Française de Taekwondo et Disciplines Associées."], ["4. Citez et définissez au moins 3 valeurs du Taekwondo", "Fair-play : « C’est accepter loyalement les règles ». Humilité : « C’est reconnaître ses limites et ses capacités en faisant preuve de modestie. » Loyauté : « C’est être fidèle à ses engagements, au respect des règles de l’honneur et de la probité. » Maîtrise de soi : « C’est la qualité d’une personne à se dominer, à contrôler ses émotions. » Persévérance : « C’est la qualité d’une personne qui fait preuve d’opiniâtreté, de constance, de ténacité, d’acharnement. » Respect : « Sentiment qui porte à accorder à quelqu’un de la considération. Sans respect, pas de confiance. »"], ["5. Quels sont les arts martiaux coréens proposés par la FFTDA ?", "Le Taekwondo, le Tang Soo Do, le So Bakh Do et le Hapkido."], ["6. Que signifie Taekwondo ?", "La voie des pieds et des poings."], ["7. Citez 3 français champions du monde", "Réponses possibles : Mickael MELOUL, Mamedy DOUCARA, Gwladys EPANGUE, Anne-Caroline GRAFFE, Haby NIARE."], ["8. Que signifie C.S.D.G.E. ?", "Commission Spécialisée des Dan Grades et Équivalents."], ["9. Quelles sont les conditions pour être membre du Comité Directeur de la FFTDA ?", "Être licencié FFTDA, avoir son passeport sportif à jour, être ceinture noire 1er dan, amateur et majeur."], ["10. Quel est le nom du Président actuel de la FFTDA ?", "Hassan SADOK (réponse du programme du club : à vérifier, elle peut changer)."], ["11. Où se trouve le siège de la FFTDA ?", "Au 25 rue Saint Antoine à Lyon 3ème (réponse du programme du club : à vérifier)."], ["12. Passeport sportif : validité, rôle, comment l’obtenir ?", "Le passeport sportif est valable 8 ans et est délivré par le club dès lors que l’adhérent y est inscrit. Le club fait la demande de passeport auprès de la Ligue régionale correspondante. Il représente la carte d’identité du pratiquant avec à l’intérieur ses licences, certificats médicaux, autorisations parentales pour les mineurs, résultats sportifs, grades, participations aux stages et diplômes de formations."]], "note": "Certaines réponses (président, adresse du siège) peuvent changer : vérifiez-les auprès de votre club."}]}, {"ref": "b-arb", "grp": "B", "name": "B · Arbitrage", "items": [{"k": "gestuelle", "name": "Gestuelle de l’arbitre", "what": "Commandements et gestes de l’arbitre en combat, et comptage en coréen jusqu’à 10.", "vid": "https://www.youtube.com/watch?v=PUGxIz3FGpM", "qt": "En arbitrage, que signifie « {t} » ?", "learn": [["Chong-Hong", "Appel des combattants bleu et rouge"], ["Tchaliott - Kyonyé", "Faire saluer les combattants"], ["Jumbi", "Mettre les combattants en position de combat"], ["Sijhak", "Démarrer le combat"], ["Kalyo", "Interrompre le combat"], ["Kesso", "Reprendre le combat"], ["Keuman", "Terminer le round ou le combat"], ["Gam Jeom", "Mettre une pénalité à l’un des deux combattants"], ["Geste de pousser", "Geste fait après un gam jeom", "Quand fait-on le « geste de pousser » ?"], ["Geste de retenir", "Geste fait après un gam jeom", "Quand fait-on le « geste de retenir » ?"], ["Geste de sortir de l’aire", "Geste fait après un gam jeom", "Quand fait-on le « geste de sortir de l’aire » ?"], ["Geste de fight", "Geste fait après 5 secondes sans combattre", "Quand fait-on le « geste de fight » ?"], ["Compter jusqu’à 8", "1-Hanna / 2-Doul / 3-Set / 4-Net / 5-Das(eut) / 6-Yas(eut) / 7-Hilgop / 8-Yadeul", "Comptez en coréen jusqu’à 8 (arbitrage)"], ["Compter jusqu’à 10", "1-Hanna / 2-Doul / 3-Set / 4-Net / 5-Das(eut) / 6-Yas(eut) / 7-Hilgop / 8-Yadeul / 9-Ahop / 10-Yeul", "Comptez en coréen jusqu’à 10 (arbitrage)"]]}, {"k": "questions", "name": "Arbitrage : questions", "what": "12 questions sur l’arbitrage et la compétition, avec les réponses attendues par le club.", "qa": true, "qt": "{t}", "learn": [["1. Quelles compétitions nationales nécessitent une qualification régionale et comment sont fixés les quotas régionaux ?", "La coupe de France minimes, les championnats de France cadets, juniors et séniors. Les quotas régionaux sont calculés en fonction du nombre de licenciés dans la ligue la saison précédente. En Auvergne-Rhône-Alpes, les 5 premiers de chaque catégorie sont qualifiés."], ["2. En compétition combat avec le matériel électronique, citez l’ensemble des protections.", "Benjamins-minimes : casque non électronique, plastron électronique, mitaines, protège avant-bras, coquille, protège tibia, pitaines électroniques. Cadets et vétérans : casque à bulle, plastron électronique, mitaines, protège avant-bras, coquille, protège tibia, pitaines électroniques. Juniors/séniors : casque électronique, protège-dents, plastron électronique, mitaines, protège avant-bras, coquille, protège tibia, pitaines électroniques."], ["3. Quel est le barème de points validés en combat ?", "Coup de poing : 1 point. Coup de pied direct valide au plastron : 2 points. Coup de pied retourné valide au plastron : 4 points. Coup de pied direct valide au visage : 3 points. Coup de pied retourné valide au visage : 5 points. Gam jeom (sanction) : 1 point attribué à l’adversaire."], ["4. Quelle est la surface et la forme de l’aire de combat ?", "Octogone de 8 x 8 m de diagonale. Un pourtour d’1 m de sécurité autour donne la dimension finale de 10 m x 10 m. Si elle n’est pas octogonale, c’est un carré de 8 x 8 m avec le même pourtour d’1 m (10 m x 10 m)."], ["5. Citez les catégories de poids pour les cadets (masculins et féminines)", "Filles : -29 / -33 / -37 / -41 / -44 / -47 / -51 / -55 / -59 / +59 kg. Garçons : -33 / -37 / -41 / -45 / -49 / -53 / -57 / -61 / -65 / +65 kg."], ["6. En compétition combat, dans quels cas peut-on recourir au visionnage vidéo ?", "Le coach demande la lecture vidéo pour son combattant : toutes sanctions à l’encontre de son propre combattant ; les points additionnels ; oubli par l’arbitre d’invalider le ou les points après un gam jeom ; problème technique ; dans le 4ème round si l’arbitre oublie d’enlever le hit level ; dans le golden round, quand un coup de poing est simultané à un coup de pied adverse sur le PSS (le PSS est enregistré en premier : le coach du combattant qui a frappé du poing peut demander la vidéo si 2 juges ou plus ont validé ; si la vidéo confirme le coup de poing avant le PSS, l’AC invalide le coup de pied, donne un point puis déclare vainqueur celui qui a porté le coup de poing). Appel vidéo d’un coach contre le combattant adverse : tomber ; franchir la ligne de démarcation des 8x8 ; frapper après « Kal-yeo » ; frapper l’adversaire tombé ; invalider les points fantômes ; tout dysfonctionnement technique ou erreur de gestion du temps."], ["7. En compétition poomsae, quels sont les critères de notation et comment sont attribués les points ?", "Précision (4 points) : connaissance du diagramme ; exécution détaillée de chaque technique/mouvement (techniques de base et équilibre). Réalisation (6 points) : vitesse et puissance (2 points) ; force/vitesse/rythme (2 points) ; expression de l’énergie (2 points)."], ["8. En combat, catégories seniors : modalités de la pesée ?", "Les participants se pèsent en sous-vêtements et doivent peser le poids de la catégorie dans laquelle ils sont inscrits, ou moins, dans la limite de la catégorie inférieure. S’ils excèdent ce poids, ils peuvent se peser une seconde fois. Si la seconde pesée n’est pas au poids, ils sont disqualifiés."], ["9. Citez les catégories de poids olympiques séniors masculines et féminines", "Filles : -49 / -57 / -67 / +67 kg. Garçons : -58 / -68 / -80 / +80 kg."], ["10. En combat juniors, quelle est la durée d’un combat ?", "3 rounds de 2 min avec une pause d’1 min entre chaque reprise. S’il y a un quatrième round, il dure une minute (sauf si Chong ou Hong marque avant). L’organisateur se réserve le droit de modifier ou réduire les durées et le nombre de rounds."], ["11. En combat, catégories benjamins : modalités de la pesée ?", "Les participants se pèsent en sous-vêtements et doivent peser le poids de la catégorie dans laquelle ils sont inscrits, ou moins, dans la limite de la catégorie inférieure. S’ils excèdent ce poids, ils peuvent se peser une seconde fois ou choisir de monter de catégorie. Si la seconde pesée n’est pas au poids, ils montent de catégorie."], ["12. En compétition combat, citez les tenues et accessoires obligatoires pour le coach", "Veste et pantalon de survêtement, tête nue, chaussures de sport, serviette, passeports et accréditations du coach et du combattant, et bouteille d’eau transparente."]]}]}, {"ref": "c-com", "grp": "C", "name": "C · Combat", "items": [{"k": "plastron", "name": "Combat plastron (règles FFTDA)", "what": "Combat avec plastron selon les règles FFTDA : barème des points, protections, aire de combat et durée des combats (détail dans « Arbitrage : questions »).", "nocard": true, "gen": "combat.attaques", "learn": [["Barème des points", "Poing : 1 · pied direct plastron : 2 · pied retourné plastron : 4 · pied direct visage : 3 · pied retourné visage : 5 · gam jeom : 1 point à l’adversaire."], ["Protections", "Voir « Arbitrage : questions » (question 2)."], ["Aire de combat", "Octogone de 8 x 8 m de diagonale, pourtour de sécurité d’1 m : 10 m x 10 m au total."], ["Durée d’un combat (juniors)", "3 rounds de 2 min, pause d’1 min."]]}, {"k": "hbkbras", "name": "Han bon kyorugui : 2 enchaînements de bras", "what": "Deux enchaînements de techniques de bras, à préparer avec votre professeur.", "nocard": true, "gen": "bras.enchainements", "slots": 2, "slotLabel": "Enchaînement"}, {"k": "hbkpieds", "name": "Han bon kyorugui : 2 enchaînements de pieds", "what": "Deux enchaînements de techniques de pieds, à préparer avec votre professeur.", "nocard": true, "gen": "combat.enchainements", "slots": 2, "slotLabel": "Enchaînement"}, {"k": "hbksautes", "name": "Han bon kyorugui : 2 enchaînements de coups de pied sautés", "what": "Deux enchaînements de coups de pied sautés (« tio » + nom du coup de pied), à préparer avec votre professeur.", "nocard": true, "gen": "combat.enchainements", "slots": 2, "slotLabel": "Enchaînement"}]}, {"ref": "c-hos", "grp": "C", "name": "C · Ho shin soul (self-défense)", "items": [{"k": "simplemiroir", "name": "Simple miroir", "what": "Se dégager d’une saisie de poignet : simple miroir.", "nocard": true, "gen": "autres.defense", "slots": 1, "slotLabel": "Mes étapes (à compléter avec le professeur)"}, {"k": "simplecroisee", "name": "Simple croisée", "what": "Se dégager d’une saisie de poignet : simple croisée.", "nocard": true, "gen": "autres.defense", "slots": 1, "slotLabel": "Mes étapes (à compléter avec le professeur)"}, {"k": "double1", "name": "Double sur 1 poignet", "what": "Se dégager d’une saisie de poignet : double sur 1 poignet.", "nocard": true, "gen": "autres.defense", "slots": 1, "slotLabel": "Mes étapes (à compléter avec le professeur)"}, {"k": "double2face", "name": "Double sur 2 poignets de face", "what": "Se dégager d’une saisie de poignet : double sur 2 poignets de face.", "nocard": true, "gen": "autres.defense", "slots": 1, "slotLabel": "Mes étapes (à compléter avec le professeur)"}, {"k": "double2dos", "name": "Double sur 2 poignets de dos", "what": "Se dégager d’une saisie de poignet : double sur 2 poignets de dos.", "nocard": true, "gen": "autres.defense", "slots": 1, "slotLabel": "Mes étapes (à compléter avec le professeur)"}]}];
+const CLUBQ=[["Combien de points vaut un coup de pied direct valide au visage ?", "3 points", ["1 point", "2 points", "5 points"], "Direct visage : 3 points ; retourné visage : 5 points."], ["Combien de points vaut un coup de pied retourné valide au plastron ?", "4 points", ["2 points", "3 points", "5 points"], "Direct plastron : 2 points ; retourné plastron : 4 points."], ["Combien de points vaut un coup de pied retourné valide au visage ?", "5 points", ["3 points", "4 points", "2 points"], "Retourné visage : 5 points."], ["Combien de points vaut un coup de poing valide ?", "1 point", ["2 points", "3 points", "4 points"], "Coup de poing : 1 point."], ["Que donne un gam jeom (sanction) ?", "1 point attribué à l’adversaire", ["2 points attribués à l’adversaire", "1 point retiré au combattant sanctionné", "Aucun point, c’est un simple avertissement"], "Gam jeom : 1 point attribué à l’adversaire."], ["Quelle est la dimension finale de l’aire de combat, pourtour de sécurité compris ?", "10 m x 10 m", ["8 m x 8 m", "12 m x 12 m", "9 m x 9 m"], "Octogone de 8 m de diagonale + 1 m de sécurité tout autour."], ["Quelle est la durée d’un combat juniors ?", "3 rounds de 2 min, pause d’1 min", ["3 rounds de 3 min, pause de 30 s", "2 rounds de 2 min, pause d’1 min", "3 rounds de 1 min, pause de 2 min"], "3 rounds de 2 min avec une pause d’1 min ; un éventuel 4ᵉ round dure 1 minute."], ["Quelle est la validité du passeport sportif ?", "8 ans", ["4 ans", "5 ans", "10 ans"], "Le passeport sportif est valable 8 ans."], ["Que signifie Taekwondo ?", "La voie des pieds et des poings", ["La voie du pied levé", "L’art de la main vide", "La voie de l’esprit et du corps"], "Taekwondo : la voie des pieds et des poings."], ["Que signifie C.S.D.G.E. ?", "Commission Spécialisée des Dan Grades et Équivalents", ["Comité Sportif des Disciplines et Grades Européens", "Commission Sportive des Dirigeants et Gradés d’Élite", "Conseil Supérieur des Dan et Grades Équivalents"], "C.S.D.G.E. : Commission Spécialisée des Dan Grades et Équivalents."], ["Quels sont les arts martiaux coréens proposés par la FFTDA ?", "Taekwondo, Tang Soo Do, So Bakh Do, Hapkido", ["Taekwondo, Judo, Aïkido, Hapkido", "Taekwondo, Karaté, Tang Soo Do, Kendo", "Taekwondo, Hapkido, Kung-fu, Tang Soo Do"], "Le Taekwondo, le Tang Soo Do, le So Bakh Do et le Hapkido."], ["Quelles sont les catégories de poids olympiques séniors masculines ?", "-58 / -68 / -80 / +80 kg", ["-54 / -63 / -74 / +74 kg", "-58 / -67 / -80 / +80 kg", "-57 / -68 / -80 / +87 kg"], "Garçons : -58 / -68 / -80 / +80 kg."], ["Quelles sont les catégories de poids olympiques séniors féminines ?", "-49 / -57 / -67 / +67 kg", ["-46 / -53 / -62 / +62 kg", "-49 / -57 / -68 / +68 kg", "-47 / -55 / -67 / +67 kg"], "Filles : -49 / -57 / -67 / +67 kg."], ["Quel commandement de l’arbitre interrompt le combat ?", "Kalyo", ["Kesso", "Keuman", "Sijhak"], "Kalyo : interrompre le combat. Kesso : reprendre. Keuman : terminer le round ou le combat."], ["Quel commandement de l’arbitre reprend le combat ?", "Kesso", ["Kalyo", "Keuman", "Sijhak"], "Kesso : reprendre le combat."], ["Quel commandement de l’arbitre termine le round ou le combat ?", "Keuman", ["Kalyo", "Kesso", "Sijhak"], "Keuman : terminer le round ou le combat."], ["Que veut dire « Tio » devant le nom d’un coup de pied ?", "Sauter", ["Jambe avant", "Jambe arrière", "Tourner"], "Tio : sauter (tio ap tchagui = ap tchagui sauté). Appal : jambe avant. Tippal : jambe arrière."], ["Comment sont répartis les points en compétition de poomsae ?", "Précision 4 points, réalisation 6 points", ["Précision 6 points, réalisation 4 points", "Précision 5 points, réalisation 5 points", "Précision 3 points, réalisation 7 points"], "Précision (4 pts) : diagramme et exécution. Réalisation (6 pts) : vitesse et puissance, force/vitesse/rythme, expression de l’énergie (2 pts chacun)."]];
+const POO_VID={"1": "https://www.youtube.com/watch?v=tB6YtaTfvso&t=27s", "5": "https://www.youtube.com/watch?v=yr9M0E_IRtg&t=38s", "2": "https://www.youtube.com/watch?v=ya1zWhBqOTI&t=22s", "6": "https://www.youtube.com/watch?v=zqAcfP4Zb9o&t=12s", "3": "https://www.youtube.com/watch?v=VCz_pQqgcxc&t=64s", "7": "https://www.youtube.com/watch?v=Hb1rvtaGXXg&t=21s", "4": "https://www.youtube.com/watch?v=aI80-PYV9Og&t=64s"};
+POO.forEach(p=>{p.vid=POO_VID[p.n]||'';if(p.n===8)p.note='Hors programme du club (Taegeuk 1 à 7 au programme).'});
+const CLUB_BY={};
+CLUB.forEach(m=>{CLUB_BY[m.ref]=m;m.items.forEach(i=>{i.ref=m.ref+'.'+i.k;i.al=[];i.club=true;i.fr=i.fr||'';i.hg=i.hg||'';DOC[i.ref]=i})});
+const grpOf=m=>(CLUB_BY[m.ref]||{}).grp||'';
+const shortTxt=(t,n)=>t.length>n?t.slice(0,n-1).trim()+'…':t;
+const CQ=(d,x)=>x[2]||String(d.qt||'{t}').replace('{t}',x[0]);
+const GRPS=[['A','Module A · Poomsae et kibon'],['B','Module B · Théorie et arbitrage'],['C','Module C · Combat et self-défense']];
 const MODKEY={jambes:/jambe/,bras:/bras/,combat:/combat/,autres:/autres/};
 const guessMod=name=>{const n=nk(name);for(const k in MODKEY)if(MODKEY[k].test(n))return k;return ''};
 
@@ -580,12 +619,58 @@ const guessMod=name=>{const n=nk(name);for(const k in MODKEY)if(MODKEY[k].test(n
    ===================================================================== */
 function mkItem(n,ref){return{id:uid(),ref:ref||'',name:n,level:0,inProgram:false,ready:false,comment:'',last:'',done:'',chk:[]}}
 function defaults(){
-  return{app:'taekwondo-progress',version:1,schema:SCHEMA,
+  const st={app:'taekwondo-progress',version:1,schema:SCHEMA,
     profile:{grade:'Ceinture rouge, 1 barrette noire',objectif:'Ceinture rouge, 2 barrettes noires',examDate:''},
-    poomsae:POO.map(p=>mkItem('Taegeuk '+p.n+' Jang','poo'+p.n)),
-    modules:CATM.map(m=>({id:uid(),ref:m.ref,name:m.name,mandatory:false,items:m.items.map(i=>mkItem(i.name,i.ref))})),
+    poomsae:[],modules:[],
     sessions:[],settings:{weeklyGoal:2},cards:{},quizzes:[],tests:[],
     meta:{created:new Date().toISOString(),updated:'',lastExport:''}};
+  clubSync(st,true);
+  return st;
+}
+const modOrd=m=>{const k=CLUB.findIndex(c=>c.ref===m.ref);return k<0?100:k};
+function sortMods(st){st.modules=st.modules.map((m,i)=>[m,i]).sort((a,b)=>modOrd(a[0])-modOrd(b[0])||a[1]-b[1]).map(x=>x[0])}
+/* ajoute (ou remet « au programme ») tout le programme du club ; ne touche ni aux niveaux, ni aux notes */
+function clubSync(st,force){
+  POO.forEach(p=>{
+    let it=st.poomsae.find(x=>x.ref==='poo'+p.n);
+    if(!it){if(p.n>7)it=mkItem('Taegeuk '+p.n+' Jang','poo'+p.n);else{it=mkItem('Taegeuk '+p.n+' Jang','poo'+p.n)}
+      it.inProgram=p.n<=7;st.poomsae.push(it)}
+    else if(force)it.inProgram=p.n<=7;
+    if(force&&p.n>7)it.ready=false;
+  });
+  st.poomsae.sort((a,b)=>(a.ref||'zz').localeCompare(b.ref||'zz'));
+  CLUB.forEach(cm=>{
+    let mo=st.modules.find(m=>m.ref===cm.ref);
+    if(!mo){mo={id:uid(),ref:cm.ref,name:cm.name,mandatory:false,items:[]};st.modules.push(mo)}
+    cm.items.forEach(ci=>{
+      let it=mo.items.find(i=>i.ref===ci.ref);
+      if(!it){it=mkItem(ci.name,ci.ref);it.inProgram=true;mo.items.push(it)}
+      else if(force)it.inProgram=true;
+    });
+  });
+  sortMods(st);
+}
+/* données d'une version précédente : on remplace les fiches génériques non utilisées par le programme du club */
+function migrate(st){
+  const untouched=m=>m.items.every(i=>i.ref&&i.level===0&&!i.comment&&!i.last&&!i.chk.length&&!i.ready);
+  const legacy=[];
+  st.modules=st.modules.filter(m=>{
+    if(!CATM_BY[m.ref])return true;
+    if(untouched(m))return false;
+    legacy.push(m);m.mandatory=false;
+    if(m.name.indexOf('(fiches génériques)')<0)m.name+=' (fiches génériques)';
+    m.items.forEach(i=>{i.inProgram=false;i.ready=false});
+    return true;
+  });
+  const prev={};legacy.forEach(m=>m.items.forEach(i=>{if(i.ref)prev[i.ref]=i}));
+  clubSync(st,true);
+  CLUB.forEach(cm=>{const mo=st.modules.find(m=>m.ref===cm.ref);
+    cm.items.forEach(ci=>{
+      if(!ci.gen||ci.gen.indexOf('jambes.')!==0)return;
+      const p=prev[ci.gen],it=mo.items.find(i=>i.ref===ci.ref);
+      if(p&&it&&it.level===0&&(p.level>0||p.last||p.comment)){it.level=p.level;it.last=p.last;it.done=p.done;if(p.comment)it.comment=p.comment}
+    });
+  });
 }
 function norm(d){
   if(!d||typeof d!=='object'||Array.isArray(d))throw new Error("Le fichier n'est pas un objet JSON valide.");
@@ -597,7 +682,9 @@ function norm(d){
   const nid=v=>{v=S(v);if(!v||seen.has(v))v=uid();seen.add(v);return v};
   const dt=v=>pd(S(v))?v:'';
   const it=i=>{if(!i||typeof i!=='object')throw new Error('Élément invalide.');
-    return{id:nid(i.id),ref:S(i.ref),name:S(i.name)||'Sans nom',level:L(i.level),inProgram:i.inProgram===true,ready:i.ready===true,comment:S(i.comment),last:dt(i.last),done:dt(i.done),chk:Array.isArray(i.chk)?i.chk.filter(x=>typeof x==='string'):[]}};
+    const o={id:nid(i.id),ref:S(i.ref),name:S(i.name)||'Sans nom',level:L(i.level),inProgram:i.inProgram===true,ready:i.ready===true,comment:S(i.comment),last:dt(i.last),done:dt(i.done),chk:Array.isArray(i.chk)?i.chk.filter(x=>typeof x==='string'):[]};
+    if(Array.isArray(i.slots))o.slots=i.slots.slice(0,10).map(x=>S(x).slice(0,3000));
+    return o};
   const m=d.meta&&typeof d.meta==='object'?d.meta:{};
   const cc={};
   if(d.cards&&typeof d.cards==='object'&&!Array.isArray(d.cards))Object.keys(d.cards).slice(0,3000).forEach(k=>{const c=d.cards[k];if(c&&typeof c==='object'){const b=parseInt(c.b,10);cc[k]={b:b>=0&&b<=4?b:0,d:dt(c.d)}}});
@@ -620,6 +707,7 @@ function norm(d){
     settings:{weeklyGoal:wg>=1&&wg<=14?wg:2},cards:cc,quizzes:qq,tests:tt,
     meta:{created:S(m.created),updated:S(m.updated),lastExport:S(m.lastExport)}};
   link(st);
+  if((d.schema||1)<3)migrate(st);
   return st;
 }
 /* rattache chaque élément à sa fiche pédagogique (par référence, sinon par nom) */
@@ -628,8 +716,8 @@ function link(st){
     if(!/^poo\d$/.test(p.ref)||!DOC[p.ref]){const x=/^taegeuk(\d)jang$/.exec(nk(p.name));p.ref=x&&DOC['poo'+x[1]]?'poo'+x[1]:''}
   });
   st.modules.forEach(mo=>{
-    if(!CATM_BY[mo.ref])mo.ref=guessMod(mo.name);
-    const cat=CATM_BY[mo.ref];
+    if(!CATM_BY[mo.ref]&&!CLUB_BY[mo.ref])mo.ref=guessMod(mo.name);
+    const cat=CATM_BY[mo.ref]||CLUB_BY[mo.ref];
     mo.items.forEach(i=>{
       if(cat&&i.ref&&DOC[i.ref]&&i.ref.indexOf(mo.ref+'.')===0)return;
       i.ref='';
@@ -660,8 +748,8 @@ function load(){
   return defaults();
 }
 let state=load();
-let tab='home',seg='poo',flt='all',lexQ='',sheetId=null,dOpen=new Set(['learn']);
-let open=new Set(state.modules.map(m=>m.id));
+let tab='home',seg='poo',flt='all',lexQ='',techQ='',sheetId=null,dOpen=new Set(['learn']),pOpen=new Set();
+let open=new Set();
 let lastSave=null;
 function save(){
   state.meta.updated=new Date().toISOString();
@@ -681,9 +769,9 @@ function status(){
 function backupPrev(){try{localStorage.setItem(PREV,JSON.stringify({at:new Date().toISOString(),data:state}))}catch(e){}}
 function getPrev(){try{const r=localStorage.getItem(PREV);if(!r)return null;const o=JSON.parse(r);return{at:S(o.at),data:norm(o.data)}}catch(e){return null}}
 const snap=()=>JSON.stringify(state);
-function restoreSnap(s){state=norm(JSON.parse(s));open=new Set(state.modules.map(m=>m.id));save();render()}
+function restoreSnap(s){state=norm(JSON.parse(s));open=new Set();save();render()}
 function backupAge(){const t=Date.parse(state.meta.lastExport);return isNaN(t)?null:Math.floor((Date.now()-t)/864e5)}
-const hasData=()=>state.sessions.length>0||allItems().some(i=>i.level>0||i.inProgram||i.comment);
+const hasData=()=>state.sessions.length>0||allItems().some(i=>i.level>0||i.comment||(i.slots&&i.slots.some(Boolean)));
 const needBackup=()=>hasData()&&(backupAge()===null||backupAge()>=REMIND_DAYS);
 try{if(navigator.storage&&navigator.storage.persisted){navigator.storage.persisted().then(p=>{persisted=p;if(!p&&navigator.storage.persist)navigator.storage.persist().then(r=>{persisted=r;if(tab==='data')render()}).catch(()=>{})}).catch(()=>{})}}catch(e){}
 
@@ -702,7 +790,7 @@ function find(id){
 }
 function modOf(id){return state.modules.find(m=>m.items.some(i=>i.id===id))||null}
 function groupName(id){return state.poomsae.some(i=>i.id===id)?'🥋 Poomsae':(modOf(id)||{}).name||''}
-function learnProg(it){const d=DOC[it.ref];if(!d||!d.learn)return null;const c=new Set(it.chk);return{done:d.learn.filter(x=>c.has(x[0])).length,total:d.learn.length}}
+function learnProg(it){const d=DOC[it.ref];if(!d||!d.learn||!d.learn.length)return null;const c=new Set(it.chk);return{done:d.learn.filter(x=>c.has(x[0])).length,total:d.learn.length}}
 /* ---------- révisions espacées, plan, objectifs, jalons ---------- */
 const INTV=[1,3,6,12];
 const fmtD=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -746,9 +834,10 @@ function deck(){
     c.push({k:'poo:'+p.n+':meta',g:'Taegeuk '+p.n,q:'Taegeuk '+p.n+' Jang : quel trigramme, quel élément, combien de mouvements ?',h:'',a:p.tri+' '+p.tn+' — '+p.nat+' · '+p.mv+' mouvements',r:'poo'+p.n});
     p.learn.forEach(l=>c.push({k:'poo:'+p.n+':'+l[0],g:'Taegeuk '+p.n,q:'Taegeuk '+p.n+' : « '+l[0]+' », comment l’exécuter ?',h:'',a:l[1],r:'poo'+p.n}));
   });
-  CATM.forEach(m=>m.items.forEach(i=>{
-    c.push({k:i.ref+':what',g:i.name,q:i.name+' ('+i.fr+') : de quoi s’agit-il ?',h:i.hg,a:i.what,r:i.ref});
-    i.learn.forEach(l=>c.push({k:i.ref+':'+l[0],g:i.name,q:i.name+' : '+l[0]+', en quoi cela consiste-t-il ?',h:'',a:l[1],r:i.ref}));
+  CLUB.forEach(m=>m.items.forEach(i=>{
+    if(i.nocard)return;
+    if(i.learn)i.learn.forEach(x=>c.push({k:i.ref+':'+x[0],g:i.name,q:CQ(i,x),h:'',a:x[1],r:i.ref}));
+    else c.push({k:i.ref+':what',g:m.name.replace(/^[ABC] · /,''),q:'« '+i.name+' » : quelle est la définition donnée par le club ?',h:'',a:i.what,r:i.ref});
   }));
   return c;
 }
@@ -763,15 +852,16 @@ function cardState(){
 function buildMcq(){
   const qs=[],pool=LEX.filter(e=>e[3]!=='Nombres'&&e[0].indexOf(',')<0&&e[0].indexOf('/')<0);
   const mk=(q,ok,wrong,why,sub)=>{wrong=shuf(wrong.filter((x,i)=>x!==ok&&wrong.indexOf(x)===i)).slice(0,3);const o=shuf([ok].concat(wrong));qs.push({q:q,sub:sub||'',o:o,ok:o.indexOf(ok),why:why})};
-  shuf(pool).slice(0,5).forEach((e,n)=>{
+  shuf(pool).slice(0,3).forEach((e,n)=>{
     if(n%2===0)mk('Que signifie « '+e[0]+' » ?',e[2],pool.filter(x=>x[2]!==e[2]).map(x=>x[2]),e[0]+' ('+e[1]+') = '+e[2]+'.',e[1]);
     else mk('Comment dit-on « '+e[2]+' » en coréen ?',e[0],pool.filter(x=>x[2]!==e[2]).map(x=>x[0]),e[0]+' ('+e[1]+') = '+e[2]+'.');
   });
+  shuf(CLUBQ).slice(0,4).forEach(x=>mk(x[0],x[1],x[2],x[3]));
   const p1=POO[Math.floor(Math.random()*8)];
   mk('Quel élément correspond au trigramme de Taegeuk '+p1.n+' Jang ?',p1.nat,POO.filter(x=>x!==p1).map(x=>x.nat),p1.tri+' '+p1.tn+' — '+p1.nat+' · '+p1.mv+' mouvements. '+p1.q);
   const p2=POO[Math.floor(Math.random()*8)];
   mk('Combien de mouvements compte Taegeuk '+p2.n+' Jang ?',p2.mv+' mouvements',[18,20,23,25,27].map(v=>v+' mouvements'),'Taegeuk '+p2.n+' Jang compte '+p2.mv+' mouvements.');
-  for(let n=0;n<3;n++){
+  for(let n=0;n<2;n++){
     const k=1+Math.floor(Math.random()*6),p=POO[k-1],early=new Set(),later=[];
     POO.slice(0,k).forEach(x=>x.learn.forEach(l=>early.add(lbl(l))));
     POO.slice(k).forEach(x=>x.learn.forEach(l=>{const b=lbl(l);if(TECH.test(b)&&!early.has(b)&&later.indexOf(b)<0)later.push(b)}));
@@ -787,6 +877,7 @@ let tb=null,tbTimer=null;
 const fmtClock=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+pad(s%60)};
 const tbMs=()=>tb.base+(tb.run?Date.now()-tb.t0:0);
 const CRIT=[['m','Mémoire','aucun oubli, aucune hésitation'],['p','Précision','postures, blocages et frappes bien terminés'],['r','Puissance et rythme','tempo, énergie, regard']];
+const CRITQ=[['m','Ma réponse','complète, exacte, sans hésitation']];
 function drawTest(){
   const isP=i=>state.poomsae.indexOf(i)>=0,sel=allItems().filter(i=>i.inProgram),pool=sel.length?sel:allItems().filter(i=>i.level>0);
   const poo=shuf(pool.filter(isP)),oth=shuf(pool.filter(i=>!isP(i)));
@@ -794,24 +885,78 @@ function drawTest(){
   while(pk.length<5&&rest.length)pk.push(rest.shift());
   return shuf(pk);
 }
+const byRef=r=>allItems().find(i=>i.ref===r);
+function pickN(ref,n){const mo=state.modules.find(m=>m.ref===ref);if(!mo)return[];const a=mo.items.filter(i=>i.inProgram);return shuf(a.length?a:mo.items).slice(0,n)}
+function qaPool(ref,key,g){const d=DOC[ref+'.'+key];if(!d||!d.learn)return[];return d.learn.map(x=>({k:'qa',id:'',name:shortTxt(CQ(d,x),80),q:CQ(d,x),a:x[1],g:g,rf:d.ref}))}
+/* épreuves au format du jury du club (modules A, B, C) */
+function drawJury(mode){
+  const E=(arr,mod)=>arr.map(it=>({k:'item',it:it,mod:mod}));
+  const Q=(arr,mod)=>arr.map(x=>Object.assign({mod:mod},x));
+  let out=[];
+  if(mode==='A'||mode==='full'){
+    const pp=state.poomsae.filter(i=>i.inProgram),pool=pp.length?pp:state.poomsae;
+    out=out.concat(E(shuf(pool).slice(0,1),'A'),E(pickN('a-pos',2),'A'),E(pickN('a-blo',2),'A'),E(pickN('a-jam',2),'A'),E(pickN('a-bra',1),'A'));
+  }
+  if(mode==='B'||mode==='full'){
+    out=out.concat(Q(shuf(qaPool('b-the','theorie','Théorie')).slice(0,3),'B'),Q(shuf(qaPool('b-arb','questions','Arbitrage')).slice(0,2),'B'),Q(shuf(qaPool('b-arb','gestuelle','Arbitrage')).slice(0,2),'B'));
+  }
+  if(mode==='C'||mode==='full'){
+    const pl=byRef('c-com.plastron'),hb=shuf(['c-com.hbkbras','c-com.hbkpieds','c-com.hbksautes'].map(byRef).filter(Boolean)).slice(0,1);
+    out=out.concat(E((pl?[pl]:[]).concat(hb,pickN('c-hos',2)),'C'));
+  }
+  return out;
+}
+function tbPrompt(it,d){
+  const r=it.ref||'';
+  if(d&&d.poo)return 'Exécutez la forme en entier, sans vous arrêter, comme devant le jury.';
+  if(r.indexOf('a-pos.')===0)return 'Nommez et montrez cette position, puis décrivez-la au jury.';
+  if(r.indexOf('a-blo.')===0)return 'Montrez ce blocage dans une position adaptée, puis expliquez-le.';
+  if(r.indexOf('a-jam.')===0)return /^(tio|appal|tippal)$/.test(nk(it.name))?'Expliquez ce terme et donnez un exemple de coup de pied.':'Montrez ce coup de pied (jambe avant puis arrière) et décrivez-le.';
+  if(r.indexOf('a-bra.')===0)return 'Montrez cette technique de bras et décrivez-la.';
+  if(r==='c-com.plastron')return 'Un round de combat plastron selon les règles FFTDA : restez actif, précis et en garde.';
+  if(r.indexOf('c-com.hbk')===0)return 'Présentez vos 2 enchaînements demandés (fluides, avec déplacements).';
+  if(r.indexOf('c-hos.')===0)return 'Dégagez-vous de cette saisie : d’abord lentement, puis à vitesse réelle.';
+  return 'Montrez la technique (quelques répétitions) et nommez-la en coréen.';
+}
 function testsHtml(){
   const t=state.tests;if(!t.length)return '';
   const l=t[t.length-1];
   return '<div class="card"><h2>🥋 Tests blancs</h2><p class="mu small" style="margin:0 0 6px">'+t.length+' test'+(t.length>1?'s':'')+' · dernier : <b>'+l.avg.toFixed(1)+'/5</b> ('+esc(fdate(l.d))+')</p><div class="small">Évolution : '+t.slice(-6).map(x=>x.avg.toFixed(1)).join(' → ')+'</div></div>';
 }
+function chooserHtml(){
+  return '<div class="card"><h2>🥋 Test blanc</h2><p class="mu small" style="margin:0 0 8px">Mêmes épreuves que devant le jury du club : des éléments de votre programme sont tirés au sort, puis vous vous notez.</p>'+
+    '<button class="btn full" data-a="startTest" data-id="full">🏅 Examen complet (A + B + C, ≈ 19 épreuves)</button>'+
+    '<button class="btn ghost full" data-a="startTest" data-id="A">Module A · Poomsae et kibon (8)</button>'+
+    '<button class="btn ghost full" data-a="startTest" data-id="B">Module B · Théorie et arbitrage, à l’oral (7)</button>'+
+    '<button class="btn ghost full" data-a="startTest" data-id="C">Module C · Combat et self-défense (4)</button>'+
+    '<button class="btn ghost full" data-a="startTest" data-id="quick">⚡ Test rapide (5 épreuves au hasard)</button></div>';
+}
 function vTest(){
   const n=tb.items.length,top='<div class="row mu small" style="margin:0 2px 6px"><span class="grow">'+(tb.i<n?'Épreuve '+(tb.i+1)+'/'+n:'Résultats')+'</span><button class="chip" data-a="tbEnd">Quitter</button></div>'+bar(Math.round(Math.min(tb.i,n)/n*100));
   if(tb.i>=n){
     const avg=tb.res.reduce((a,x)=>a+x.avg,0)/tb.res.length,weak=tb.res.filter(x=>x.avg<3.5).sort((a,b)=>a.avg-b.avg);
-    return top+'<div class="card" style="text-align:center"><h2 style="justify-content:center">🏁 Test terminé</h2><div class="big">'+avg.toFixed(1)+'/5</div><p class="mu" style="margin:0">'+(avg>=4.2?'Très solide : continuez à entretenir.':avg>=3.3?'Bien, quelques points à consolider.':'À retravailler avant l’examen.')+'</p><p class="mu small">Auto-évaluation : soyez exigeant, ou demandez à votre professeur de vous noter.</p></div>'+
+    const mods=['A','B','C'].map(m=>{const r=tb.res.filter(x=>x.mod===m);return r.length?[m,r.reduce((a,x)=>a+x.avg,0)/r.length]:null}).filter(Boolean);
+    return top+'<div class="card" style="text-align:center"><h2 style="justify-content:center">🏁 Test terminé</h2><div class="big">'+avg.toFixed(1)+'/5</div><p class="mu" style="margin:0">'+(avg>=4.2?'Très solide : continuez à entretenir.':avg>=3.3?'Bien, quelques points à consolider.':'À retravailler avant l’examen.')+'</p>'+
+      (mods.length>1?'<div class="pills" style="justify-content:center;margin-top:8px">'+mods.map(m=>'<span class="pill'+(m[1]>=3.5?' ok':' red')+'">Module '+m[0]+' : '+m[1].toFixed(1)+'/5</span>').join('')+'</div>':'')+
+      '<p class="mu small">Auto-évaluation : soyez exigeant, ou demandez à votre professeur de vous noter.</p></div>'+
       '<div class="card"><h2>Détail</h2>'+tb.res.map(x=>'<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><span class="grow"><b>'+esc(x.name)+'</b>'+(x.ms?'<small class="mu" style="display:block">⏱️ '+fmtClock(x.ms)+'</small>':'')+'</span><span class="pill'+(x.avg>=3.5?' ok':' red')+'">'+x.avg.toFixed(1)+'/5</span></div>').join('')+'</div>'+
-      (weak.length?'<div class="card"><h2>🎯 À retravailler</h2>'+weak.map(x=>'<button class="li" data-a="open" data-id="'+esc(x.id)+'"><span class="grow"><b>'+esc(x.name)+'</b><small>Note '+x.avg.toFixed(1)+'/5 : ouvrir la fiche</small></span><span class="chev">›</span></button>').join('')+'</div>':'')+
-      '<button class="btn full" data-a="startTest">🔁 Nouveau test blanc</button><button class="btn ghost full" data-a="tbEnd">Retour</button>';
+      (weak.length?'<div class="card"><h2>🎯 À retravailler</h2>'+weak.map(x=>x.id?'<button class="li" data-a="open" data-id="'+esc(x.id)+'"><span class="grow"><b>'+esc(x.name)+'</b><small>Note '+x.avg.toFixed(1)+'/5 : ouvrir la fiche</small></span><span class="chev">›</span></button>':'<div class="li" style="min-height:0"><span class="grow"><b>'+esc(x.name)+'</b><small>Note '+x.avg.toFixed(1)+'/5 : à revoir dans les cartes (🧠 Réviser)</small></span></div>').join('')+'</div>':'')+
+      '<button class="btn full" data-a="startTest" data-id="'+esc(tb.mode||'quick')+'">🔁 Refaire un test</button><button class="btn ghost full" data-a="tbEnd">Retour</button>';
   }
-  const it=tb.items[tb.i],d=DOC[it.ref],poo=!!(d&&d.poo),pts=(poo?POO_COMMON.key:(d&&d.key)||[]).slice(0,3),ok=tb.r.m&&tb.r.p&&tb.r.r;
-  return top+'<div class="qcard"><span class="pill">'+esc(groupName(it.id))+'</span><div class="q" style="font-size:1.4rem">'+esc(it.name)+'</div>'+(d?'<div class="hgq">'+esc(d.hg)+'</div>':'')+
-    '<p style="margin:6px 0">'+(poo?'Exécutez la forme en entier, sans vous arrêter, comme devant le jury.':'Montrez la technique (quelques répétitions) et nommez-la en coréen.')+'</p>'+
-    (pts.length?'<div class="small mu">À contrôler : '+pts.map(esc).join(' · ')+'</div>':'')+'</div>'+
+  const e=tb.items[tb.i],tag=e.mod?' · Module '+e.mod:'';
+  if(e.k==='qa'){
+    const ok=!!tb.r.m;
+    return top+'<div class="qcard"><span class="pill">'+esc(e.g)+tag+'</span><div class="q" style="font-size:1.15rem">'+esc(e.q)+'</div>'+(tb.rev?'<div class="tip">'+esc(e.a)+'</div>':'<p class="mu small" style="margin:8px 0 0">Répondez d’abord à voix haute, comme devant le jury.</p>')+'</div>'+
+      (tb.rev?'<div class="card"><h2>Mon auto-évaluation</h2>'+CRITQ.map(c=>'<div class="fl" style="margin-top:6px"><b style="color:var(--tx)">'+c[1]+'</b> · '+c[2]+'</div><div class="rate">'+[1,2,3,4,5].map(v=>'<button data-a="tbRate" data-k="'+c[0]+'" data-v="'+v+'" class="'+(tb.r[c[0]]===v?'on':'')+'" aria-label="'+c[1]+' '+v+' sur 5">'+v+'</button>').join('')+'</div>').join('')+
+        '<button class="btn full" data-a="tbNext"'+(ok?'':' disabled style="opacity:.5"')+'>'+(tb.i+1>=n?'Voir les résultats':'Épreuve suivante')+'</button></div>':'<button class="btn full" data-a="tbReveal">Afficher la réponse attendue</button>');
+  }
+  const it=e.it,d=DOC[it.ref],poo=!!(d&&d.poo),pts=(poo?POO_COMMON.key:(d&&(d.key||(d.gen&&DOC[d.gen]&&DOC[d.gen].key)))||[]).slice(0,3),ok=tb.r.m&&tb.r.p&&tb.r.r;
+  const mine=(it.slots||[]).filter(Boolean);
+  return top+'<div class="qcard"><span class="pill">'+esc(groupName(it.id))+tag+'</span><div class="q" style="font-size:1.4rem">'+esc(it.name)+'</div>'+(d&&d.hg?'<div class="hgq">'+esc(d.hg)+'</div>':'')+
+    '<p style="margin:6px 0">'+esc(tbPrompt(it,d))+'</p>'+
+    (mine.length?'<div class="small mu">Mes notes : '+mine.map(esc).join(' · ')+'</div>':'')+
+    (pts.length?'<div class="small mu">À contrôler : '+pts.map(esc).join(' · ')+'</div>':'')+
+    (d&&d.club&&d.what?'<details class="g" data-dk="tbdef"'+(dOpen.has('tbdef')?' open':'')+'><summary>Voir la définition du club</summary><p style="margin:6px 0 0">'+esc(d.what)+'</p></details>':'')+'</div>'+
     '<div class="card"><div class="clock" id="tbt" aria-live="off">'+fmtClock(tbMs())+'</div><button class="btn '+(tb.run?'danger':'ghost')+' full" data-a="tbClock">'+(tb.run?'⏸️ Arrêter le chrono':'⏱️ Lancer le chrono')+'</button></div>'+
     '<div class="card"><h2>Mon auto-évaluation</h2>'+CRIT.map(c=>'<div class="fl" style="margin-top:6px"><b style="color:var(--tx)">'+c[1]+'</b> · '+c[2]+'</div><div class="rate">'+[1,2,3,4,5].map(v=>'<button data-a="tbRate" data-k="'+c[0]+'" data-v="'+v+'" class="'+(tb.r[c[0]]===v?'on':'')+'" aria-label="'+c[1]+' '+v+' sur 5">'+v+'</button>').join('')+'</div>').join('')+
     '<button class="btn full" data-a="tbNext"'+(ok?'':' disabled style="opacity:.5"')+'>'+(tb.i+1>=n?'Voir les résultats':'Épreuve suivante')+'</button></div>';
@@ -823,12 +968,12 @@ function vQuiz(){
     const best=state.quizzes.reduce((a,x)=>Math.max(a,x.t?Math.round(x.s/x.t*100):0),0);
     return '<div class="card"><h2>🧠 Réviser</h2><p class="mu small" style="margin:0 0 10px">Les cartes reviennent à intervalles croissants (1, 3, 7, 14 puis 30 jours) tant que vous les connaissez. Les éléments de votre programme passent en premier.</p>'+
       '<div class="grid3"><div class="stat"><b>'+cs.due.length+'</b>à réviser</div><div class="stat"><b>'+cs.fresh.length+'</b>nouvelles</div><div class="stat"><b>'+cs.mastered+'/'+cs.total+'</b>maîtrisées</div></div>'+
-      '<button class="btn full" style="margin-top:12px" data-a="startCards">🃏 Cartes du jour (10 max)</button><button class="btn ghost full" data-a="startMcq">❓ Quiz de 10 questions</button><button class="btn ghost full" data-a="startTest">🥋 Test blanc (conditions d’examen)</button>'+
-      (lq?'<p class="mu small" style="margin:8px 0 0">Dernier quiz : '+lq.s+'/'+lq.t+' · meilleur score '+best+' % · '+state.quizzes.length+' quiz</p>':'')+'</div>'+testsHtml();
+      '<button class="btn full" style="margin-top:12px" data-a="startCards">🃏 Cartes du jour (10 max)</button><button class="btn ghost full" data-a="startMcq">❓ Quiz de 10 questions</button>'+
+      (lq?'<p class="mu small" style="margin:8px 0 0">Dernier quiz : '+lq.s+'/'+lq.t+' · meilleur score '+best+' % · '+state.quizzes.length+' quiz</p>':'')+'</div>'+chooserHtml()+testsHtml();
   }
   const n=qz.q.length,top='<div class="row mu small" style="margin:0 2px 6px"><span class="grow">'+(qz.i<n?(qz.mode==='cards'?'Carte ':'Question ')+(qz.i+1)+'/'+n:'Terminé')+'</span><button class="chip" data-a="qEnd">Quitter</button></div>'+bar(Math.round(Math.min(qz.i,n)/n*100));
   if(qz.mode==='cards'){
-    if(qz.i>=n)return top+'<div class="card" style="text-align:center"><h2 style="justify-content:center">🎉 Session terminée</h2><div class="big">'+qz.know+'/'+qz.tot+'</div><p class="mu">sues du premier coup. Les autres reviendront bientôt.</p><button class="btn full" data-a="qEnd">Terminer</button></div>';
+    if(qz.i>=n)return top+'<div class="card" style="text-align:center"><h2 style="justify-content:center">🎉 Session terminée</h2><div class="big">'+qz.know+'/'+qz.tot+'</div><p class="mu">cartes sues du premier coup. Les autres reviendront bientôt.</p><button class="btn full" data-a="qEnd">Terminer</button></div>';
     const c=qz.q[qz.i];
     return top+'<div class="qcard"><span class="pill">'+esc(c.g)+'</span><div class="q">'+esc(c.q)+'</div>'+(c.h?'<div class="hgq">'+esc(c.h)+'</div>':'')+(qz.rev?'<div class="tip">'+esc(c.a)+'</div>':'')+'</div>'+
       (qz.rev?'<div class="grid2"><button class="btn danger" data-a="qKnow" data-v="0">🔁 À revoir</button><button class="btn" data-a="qKnow" data-v="1">✅ Je savais</button></div>':'<button class="btn full" data-a="qReveal">Afficher la réponse</button>');
@@ -855,6 +1000,7 @@ function fieldHtml(f,v){
   const n=esc(f.k);
   const l='<label class="fl" for="f_'+n+'">'+esc(f.label)+'</label>';
   if(v==null)v=f.def!=null?f.def:'';
+  if(f.type==='select')return l+'<select id="f_'+n+'" name="'+n+'">'+f.opts.map(o=>'<option value="'+esc(o[0])+'"'+(String(o[0])===String(v)?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select>';
   if(f.type==='textarea')return l+'<textarea id="f_'+n+'" name="'+n+'" rows="3">'+esc(v)+'</textarea>';
   return l+'<input id="f_'+n+'" name="'+n+'" type="'+(f.type||'text')+'" value="'+esc(v)+'"'+(f.req?' required':'')+'>';
 }
@@ -925,10 +1071,10 @@ function sessionDialog(init,title){
 const ring=p=>'<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Préparation globale '+pctTxt(p)+'"><circle cx="50" cy="50" r="42" fill="none" stroke="#2a2a31" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="#ff4057" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+((p||0)*2.639).toFixed(1)+' 263.9" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">'+(p===null?'—':p+'%')+'</text></svg>';
 function itemRow(it){
   const d=DOC[it.ref],lp=learnProg(it),ds=daysSince(it.last);
-  const sub=[d&&d.fr,lp?lp.done+'/'+lp.total+' acquis':'',it.last?(ds===0?'vu aujourd’hui':'vu il y a '+ds+' j'):''].filter(Boolean).join(' · ');
+  const sub=[d&&(d.fr||(d.club&&d.what?shortTxt(d.what,64):'')),lp?lp.done+'/'+lp.total+' acquis':'',it.last?(ds===0?'vu aujourd’hui':'vu il y a '+ds+' j'):''].filter(Boolean).join(' · ');
   return '<button class="li'+(it.inProgram?'':' dim')+'" data-a="open" data-id="'+esc(it.id)+'"><span class="dot" aria-hidden="true">'+LV[it.level].e+'</span>'+
     '<span class="grow"><b>'+esc(it.name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+
-    '<span class="pills"><span class="pill">'+LV[it.level].t+'</span>'+(it.inProgram?'<span class="pill red">Au programme</span>':'')+(it.ready?'<span class="pill ok">✅ Prêt</span>':'')+'</span></span><span class="chev">›</span></button>';
+    '<span class="pills"><span class="pill">'+LV[it.level].t+'</span>'+(it.inProgram?'<span class="pill red">Au programme</span>':'')+(d&&d.vid?'<span class="pill">▶ vidéo</span>':'')+(it.ready?'<span class="pill ok">✅ Prêt</span>':'')+'</span></span><span class="chev">›</span></button>';
 }
 function vHome(){
   const all=allItems(),sel=all.filter(i=>i.inProgram),p=pct(all);
@@ -967,9 +1113,17 @@ function vHome(){
   h+='<div class="card"><h2>🗓️ Cette semaine</h2><div class="small" style="margin-bottom:2px">Objectif : '+wi.cur+'/'+wi.goal+' séance'+(wi.goal>1?'s':'')+(wi.cur>=wi.goal?' ✅':'')+(wi.streak?' · 🔥 '+wi.streak+' semaine'+(wi.streak>1?'s':'')+' d’affilée':'')+'</div>'+bar(Math.min(100,Math.round(wi.cur/wi.goal*100)),wi.cur>=wi.goal)+'<div class="grid2"><div class="stat"><b>'+wk.length+'</b>séance(s)</div><div class="stat"><b>'+fmtMin(wkMin)+'</b>d’entraînement</div></div>'+
     (lastS?'<p class="mu small" style="margin:10px 0 0">Dernière séance : '+esc(fdate(lastS.date))+' ('+lastS.duration+' min)</p>':'<p class="mu small" style="margin:10px 0 0">Aucune séance enregistrée pour l’instant.</p>')+'</div>';
   h+=badgesHtml(p,wi,cs);
-  h+='<div class="card"><h2>📈 Par rubrique</h2><button class="li" style="min-height:52px" data-a="goLearn" data-id="poo"><span class="grow"><b>🥋 Poomsae</b></span><span class="pc">'+pctTxt(pp)+'</span></button>'+bar(pp)+
-    state.modules.map(m=>{const q=pct(m.items);return '<button class="li" style="min-height:52px" data-a="goLearn" data-id="'+esc(m.id)+'"><span class="grow"><b>'+esc(m.name)+(m.mandatory?' ⭐':'')+'</b></span><span class="pc">'+pctTxt(q)+'</span></button>'+bar(q)}).join('')+
-    '<p class="mu small">« — » = aucun élément sélectionné dans cette rubrique. Seuls les éléments au programme sont comptés.</p></div>';
+  const rub=(label,items,id)=>{const q=pct(items);return '<button class="li" style="min-height:52px" data-a="goLearn" data-id="'+id+'"><span class="grow"><b>'+label+'</b></span><span class="pc">'+pctTxt(q)+'</span></button>'+bar(q)};
+  let rh='<div class="card"><h2>📈 Par rubrique</h2>';
+  GRPS.forEach(g=>{
+    const ms=state.modules.filter(m=>grpOf(m)===g[0]),its=(g[0]==='A'?state.poomsae:[]).concat(...ms.map(m=>m.items));
+    rh+='<h3 class="gh" style="display:flex"><span class="grow">'+g[1]+'</span><span class="pc">'+pctTxt(pct(its))+'</span></h3>';
+    if(g[0]==='A')rh+=rub('🥋 Poomsae',state.poomsae,'poo');
+    ms.forEach(m=>{rh+=rub(esc(m.name.replace(/^[ABC] · /,'')),m.items,esc(m.id))});
+  });
+  const oth=state.modules.filter(m=>!grpOf(m));
+  if(oth.length){rh+='<h3 class="gh">Autres rubriques</h3>';oth.forEach(m=>{rh+=rub(esc(m.name)+(m.mandatory?' ⭐':''),m.items,esc(m.id))})}
+  h+=rh+'<p class="mu small">« — » = aucun élément sélectionné dans cette rubrique. Seuls les éléments au programme sont comptés.</p></div>';
   return h;
 }
 const chipsHtml=()=>'<div class="chips">'+[['all','Tous'],['prog','Au programme'],['todo','À travailler']].map(c=>'<button class="chip'+(flt===c[0]?' on':'')+'" data-a="flt" data-id="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>';
@@ -980,6 +1134,15 @@ function lexHtml(){
   if(!names.length)return '<p class="mu">Aucun terme trouvé.</p>';
   return names.map(n=>'<h3 class="gh">'+esc(n)+'</h3>'+g[n].map(e=>'<div class="lex"><div><b>'+esc(e[0])+'</b><span class="hg">'+esc(e[1])+'</span></div><div class="mu small">'+esc(e[2])+'</div></div>').join('')).join('');
 }
+function techListHtml(){
+  const q=nk(techQ);
+  const html=state.modules.map(m=>{const p=pct(m.items),its=m.items.filter(fltOk).filter(i=>!q||nk(i.name).indexOf(q)>=0);
+    if(q&&!its.length)return '';
+    return '<details class="card mod" data-mid="'+esc(m.id)+'"'+((open.has(m.id)||q)?' open':'')+'><summary><span>'+esc(m.name)+(m.mandatory?' ⭐':'')+'</span><span class="pc">'+pctTxt(p)+'</span></summary>'+bar(p)+
+      (its.length?its.map(itemRow).join(''):'<p class="mu small">'+(m.items.length?'Aucun élément dans ce filtre.':'Aucune technique dans ce module.')+'</p>')+
+      '<div class="row wrap" style="margin-top:6px"><button class="btn sm" data-a="addItem" data-id="'+esc(m.id)+'">➕ Technique</button><button class="btn sm ghost" data-a="editMod" data-id="'+esc(m.id)+'">✏️ Renommer</button><button class="btn sm danger" data-a="delMod" data-id="'+esc(m.id)+'">🗑️ Module</button></div></details>'}).join('');
+  return html||'<p class="mu" style="text-align:center">Aucune technique trouvée.</p>';
+}
 function vLearn(){
   let h='<div class="seg" role="tablist">'+[['poo','🥋 Poomsae'],['tech','🦵 Techniques'],['quiz','🧠 Réviser'],['lex','🇰🇷 Lexique']].map(s=>'<button class="'+(seg===s[0]?'on':'')+'" data-a="seg" data-id="'+s[0]+'">'+s[1]+'</button>').join('')+'</div>';
   if(seg==='quiz')return h+vQuiz();
@@ -988,16 +1151,13 @@ function vLearn(){
   }
   if(seg==='poo'){
     const list=state.poomsae.filter(fltOk);
-    h+='<div class="card"><h2>🥋 Les 8 Taegeuk</h2><p class="mu small" style="margin:0">Chaque forme (poomsae) est un enchaînement codifié. Les 8 Taegeuk correspondent aux 8 trigrammes. Touchez une forme pour voir ce qu’elle apprend.</p>'+
+    h+='<div class="card"><h2>🥋 Les 8 Taegeuk</h2><p class="mu small" style="margin:0">Chaque forme (poomsae) est un enchaînement codifié. Les 8 Taegeuk correspondent aux 8 trigrammes. Touchez une forme pour voir ce qu’elle apprend et lancer la vidéo du club. Programme du club : Taegeuk 1 à 7.</p>'+
       '<details class="g" style="margin-top:8px"><summary>Comment progresser sur un poomsae ?</summary><ul class="ul">'+POO_COMMON.drill.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details></div>'+chipsHtml();
     h+=list.length?list.map(itemRow).join(''):'<p class="mu" style="text-align:center">Aucun poomsae dans ce filtre.</p>';
     return h+'<button class="btn full" data-a="addPoo">➕ Ajouter un Poomsae</button>';
   }
-  h+='<p class="mu small" style="margin:0 2px 10px">Fiches indicatives : votre professeur reste la référence pour le programme d’examen.</p>'+chipsHtml();
-  h+=state.modules.map(m=>{const p=pct(m.items),its=m.items.filter(fltOk);
-    return '<details class="card mod" data-mid="'+esc(m.id)+'"'+(open.has(m.id)?' open':'')+'><summary><span>'+esc(m.name)+(m.mandatory?' ⭐':'')+'</span><span class="pc">'+pctTxt(p)+'</span></summary>'+bar(p)+
-      (its.length?its.map(itemRow).join(''):'<p class="mu small">'+(m.items.length?'Aucun élément dans ce filtre.':'Aucune technique dans ce module.')+'</p>')+
-      '<div class="row wrap" style="margin-top:6px"><button class="btn sm" data-a="addItem" data-id="'+esc(m.id)+'">➕ Technique</button><button class="btn sm ghost" data-a="editMod" data-id="'+esc(m.id)+'">✏️ Renommer</button><button class="btn sm danger" data-a="delMod" data-id="'+esc(m.id)+'">🗑️ Module</button></div></details>'}).join('');
+  h+='<p class="mu small" style="margin:0 2px 10px">Définitions et vidéos du programme de votre club. Les fiches génériques (points clés, erreurs, exercices) complètent certaines techniques.</p><input id="techq" type="search" placeholder="Rechercher une technique (ex. tchagui, maki, koubi)" value="'+esc(techQ)+'" aria-label="Rechercher une technique">'+chipsHtml();
+  h+='<div id="techlist">'+techListHtml()+'</div>';
   return h+'<button class="btn full" data-a="addMod">➕ Nouveau module</button>';
 }
 function vJournal(){
@@ -1023,14 +1183,21 @@ function vProg(){
   const row=it=>'<div class="pr"><label class="chk grow"><input type="checkbox" data-id="'+esc(it.id)+'" data-f="inProgram" data-r="1"'+(it.inProgram?' checked':'')+'><span>'+esc(it.name)+'</span></label>'+
     (it.inProgram?'<label class="chk mini"><input type="checkbox" data-id="'+esc(it.id)+'" data-f="ready" data-r="1"'+(it.ready?' checked':'')+'><span>Prêt</span></label>':'')+
     '<button class="ic" data-a="open" data-id="'+esc(it.id)+'" aria-label="Ouvrir la fiche de '+esc(it.name)+'">›</button></div>';
-  const head=(title,gid,extra)=>'<div class="row"><h2 class="grow" style="margin:0">'+title+'</h2>'+(extra||'')+'</div><div class="row wrap" style="margin:6px 0"><button class="btn sm ghost" data-a="progAll" data-id="'+gid+'" data-v="1">Tout cocher</button><button class="btn sm ghost" data-a="progAll" data-id="'+gid+'" data-v="0">Tout décocher</button></div>';
-  return '<div class="card"><h2>📋 Mon programme d’examen</h2><p class="mu small" style="margin:0 0 8px">Aucun programme officiel n’est pré-rempli : cochez ce que votre club ou votre professeur exige. Seuls ces éléments comptent dans votre progression.</p>'+
-    '<div class="grid2"><div class="stat"><b>'+n+'</b>au programme</div><div class="stat"><b>'+r+'</b>jugé(s) prêt(s)</div></div></div>'+
-    '<div class="card">'+head('🥋 Poomsae ('+state.poomsae.filter(i=>i.inProgram).length+'/'+state.poomsae.length+')','poo')+state.poomsae.map(row).join('')+'<button class="btn sm ghost full" data-a="addPoo" data-p="1">➕ Ajouter un Poomsae demandé</button></div>'+
-    state.modules.map(m=>'<div class="card">'+head(esc(m.name)+' ('+m.items.filter(i=>i.inProgram).length+'/'+m.items.length+')',esc(m.id),'<button class="ic" data-a="editMod" data-id="'+esc(m.id)+'" aria-label="Renommer le module">✏️</button>')+
+  const btns=(gid,extra)=>'<div class="row wrap" style="margin:6px 0"><button class="btn sm ghost" data-a="progAll" data-id="'+gid+'" data-v="1">Tout cocher</button><button class="btn sm ghost" data-a="progAll" data-id="'+gid+'" data-v="0">Tout décocher</button>'+(extra||'')+'</div>';
+  let h='<div class="card"><h2>📋 Mon programme d’examen</h2><p class="mu small" style="margin:0 0 8px">Pré-rempli avec le programme de votre club (ceinture rouge 1 barrette noire, 2ᵉ keup). Décochez ce qui n’est pas exigé et ajoutez ce que votre professeur demande en plus. Seuls les éléments cochés comptent dans votre progression.</p>'+
+    '<div class="grid2"><div class="stat"><b>'+n+'</b>au programme</div><div class="stat"><b>'+r+'</b>jugé(s) prêt(s)</div></div>'+
+    '<button class="btn ghost full" data-a="resetProg">↩️ Revenir au programme du club</button></div>';
+  h+='<h3 class="gh">'+GRPS[0][1]+'</h3><div class="card"><div class="row"><h2 class="grow" style="margin:0">🥋 Poomsae ('+state.poomsae.filter(i=>i.inProgram).length+'/'+state.poomsae.length+')</h2></div>'+btns('poo')+state.poomsae.map(row).join('')+'<button class="btn sm ghost full" data-a="addPoo" data-p="1">➕ Ajouter un Poomsae demandé</button></div>';
+  let last='A';
+  state.modules.forEach(m=>{
+    const g=grpOf(m)||'X';
+    if(g!==last&&!(g==='A'&&last==='A')){const gi=GRPS.find(x=>x[0]===g);h+='<h3 class="gh">'+(gi?gi[1]:'Autres rubriques')+'</h3>';last=g}
+    h+='<details class="card mod" data-pid="'+esc(m.id)+'"'+(pOpen.has(m.id)?' open':'')+'><summary><span>'+esc(m.name)+'</span><span class="pc">'+m.items.filter(i=>i.inProgram).length+'/'+m.items.length+'</span></summary>'+
+      btns(esc(m.id),'<button class="btn sm ghost" data-a="bulkLvl" data-id="'+esc(m.id)+'">🎚️ Niveau de tous…</button><button class="ic" data-a="editMod" data-id="'+esc(m.id)+'" aria-label="Renommer le module">✏️</button>')+
       '<label class="chk"><input type="checkbox" data-id="'+esc(m.id)+'" data-f="mandatory" data-r="1"'+(m.mandatory?' checked':'')+'><span>⭐ Module obligatoire pour l’examen</span></label>'+
-      m.items.map(row).join('')+'<button class="btn sm ghost full" data-a="addItem" data-id="'+esc(m.id)+'" data-p="1">➕ Ajouter une technique exigée</button></div>').join('')+
-    '<button class="btn full" data-a="addMod">➕ Nouveau module</button>';
+      m.items.map(row).join('')+'<button class="btn sm ghost full" data-a="addItem" data-id="'+esc(m.id)+'" data-p="1">➕ Ajouter une technique exigée</button></details>';
+  });
+  return h+'<button class="btn full" data-a="addMod">➕ Nouveau module</button>';
 }
 function vData(){
   const le=state.meta.lastExport?new Date(state.meta.lastExport).toLocaleString('fr-FR'):'jamais';
@@ -1048,7 +1215,7 @@ function vData(){
     '<p class="mu small" style="margin:6px 0 0">Les sauvegardes de l’ancienne version sont acceptées. Avant tout import, une copie de vos données actuelles est gardée.</p></div>'+
     (prev?'<div class="card"><h2>↩️ Version précédente</h2><p class="mu small" style="margin:0 0 8px">Copie gardée automatiquement avant le dernier import ou la dernière réinitialisation ('+esc(new Date(prev.at).toLocaleString('fr-FR'))+', '+prev.data.sessions.length+' séance(s)).</p><button class="btn ghost full" data-a="restorePrev">Revenir à cette version</button></div>':'')+
     '<div class="card"><h2>🗑️ Réinitialiser</h2><button class="btn danger full" data-a="reset">Réinitialiser toutes les données</button></div>'+
-    '<p class="mu small" style="text-align:center">Fiches pédagogiques indicatives. Le programme officiel de votre examen dépend de votre club et de votre fédération.</p>';
+    '<p class="mu small" style="text-align:center">Fiches pédagogiques indicatives. Définitions, vidéos et questions : programme du club (ceinture rouge 1 barrette noire, 2ᵉ keup). Vérifiez toujours auprès de votre professeur, certaines réponses (président, adresse de la fédération) évoluent.</p>';
 }
 const views={home:vHome,learn:vLearn,journal:vJournal,prog:vProg,data:vData};
 function render(){
@@ -1066,7 +1233,7 @@ function sheetHtml(it){
   const d=DOC[it.ref]||null,mo=modOf(it.id),lp=learnProg(it);
   const sec=(k,t,arr)=>arr&&arr.length?'<details class="g" data-dk="'+k+'"'+(dOpen.has(k)?' open':'')+'><summary>'+t+'</summary><ul class="ul">'+arr.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'';
   let h='<div class="panel"><div class="ph"><div class="grow"><div class="mu small">'+esc(groupName(it.id))+'</div><h3 style="font-size:1.25rem">'+esc(it.name)+'</h3>'+
-    (d?'<div class="mu small">'+esc(d.poo?d.hg+' · '+d.kor:d.hg+' · '+d.fr)+'</div>':'')+'</div>'+
+    (d?'<div class="mu small">'+esc(d.poo?d.hg+' · '+d.kor:[d.hg,d.fr].filter(Boolean).join(' · '))+'</div>':'')+'</div>'+
     '<button class="ic" data-a="closeSheet" aria-label="Fermer">✕</button></div><div class="pb">';
   h+='<div class="fl" style="margin-top:12px">Mon niveau</div><div class="lvs" role="group" aria-label="Niveau">'+LV.map((l,i)=>'<button class="lvb'+(it.level===i?' on':'')+'" data-a="lvl" data-id="'+esc(it.id)+'" data-v="'+i+'" aria-pressed="'+(it.level===i)+'"><span>'+l.e+'</span>'+l.s+'</button>').join('')+'</div>'+
     '<div class="mu small" style="margin-bottom:4px">'+LV[it.level].e+' '+it.level+' : '+LV[it.level].t+'</div>'+
@@ -1076,11 +1243,16 @@ function sheetHtml(it){
     if(d.poo)h+='<div class="note"><b>'+d.tri+' '+esc(d.tn)+' — '+esc(d.nat)+'</b> · '+d.mv+' mouvements<br>'+esc(d.q)+'</div>';
     else h+='<div class="note">'+esc(d.what)+'</div>';
     if(d.tip)h+='<div class="tip">💡 '+esc(d.tip)+'</div>';
+    if(d.note)h+='<div class="tip">ℹ️ '+esc(d.note)+'</div>';
+    if(d.vid)h+='<a class="btn full vid" href="'+esc(d.vid)+'" target="_blank" rel="noopener noreferrer">▶ Voir la vidéo du club</a>';
     const c=new Set(it.chk);
-    h+='<details class="g" data-dk="learn"'+(dOpen.has('learn')?' open':'')+'><summary><span>🎓 Ce qu’il faut apprendre</span><span class="pill'+(lp.done===lp.total?' ok':'')+'">'+lp.done+'/'+lp.total+'</span></summary>'+
+    if(lp)h+='<details class="g" data-dk="learn"'+(dOpen.has('learn')?' open':'')+'><summary><span>'+(d.qa?'🧠 Questions et réponses du club':'🎓 Ce qu’il faut apprendre')+'</span><span class="pill'+(lp.done===lp.total?' ok':'')+'">'+lp.done+'/'+lp.total+'</span></summary>'+
       d.learn.map(x=>'<label class="lc'+(c.has(x[0])?' done':'')+'"><input type="checkbox" data-chk="'+esc(it.id)+'" data-k="'+esc(x[0])+'"'+(c.has(x[0])?' checked':'')+'><span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span></label>').join('')+'</details>';
+    if(d.slots){h+='<div class="fl" style="margin-top:12px">Mes enchaînements / étapes (à définir avec votre professeur)</div>';
+      for(let k=0;k<d.slots;k++)h+='<textarea rows="2" style="margin-top:6px" data-slot="'+k+'" data-id="'+esc(it.id)+'" placeholder="'+esc((d.slotLabel||'Note')+(d.slots>1?' '+(k+1):''))+'…">'+esc((it.slots||[])[k]||'')+'</textarea>'}
     if(d.poo){h+=sec('key','✅ Points clés',POO_COMMON.key)+sec('err','⚠️ Erreurs fréquentes',POO_COMMON.err)+sec('drill','🏋️ Comment s’entraîner',POO_COMMON.drill)}
-    else h+=sec('key','✅ Points clés',d.key)+sec('err','⚠️ Erreurs fréquentes',d.err)+sec('drill','🏋️ Comment s’entraîner',d.drill);
+    else{const g=d.key?d:(d.gen?DOC[d.gen]:null),sf=d.key?'':' (conseils généraux)';
+      if(g)h+=sec('key','✅ Points clés'+sf,g.key)+sec('err','⚠️ Erreurs fréquentes'+sf,g.err)+sec('drill','🏋️ Comment s’entraîner'+sf,g.drill)}
   }else{
     h+='<div class="note">Élément personnalisé : il n’a pas de fiche pédagogique intégrée. Utilisez le champ « Mes notes » pour y consigner ce que votre professeur vous apprend.</div>';
   }
@@ -1109,7 +1281,7 @@ async function importText(text){
   const nb=d.modules.reduce((a,m)=>a+m.items.length,0);
   const ok=await confirmBox('Remplacer TOUTES vos données actuelles par cette sauvegarde ?\n\n'+d.poomsae.length+' Poomsae, '+d.modules.length+' modules, '+nb+' techniques, '+d.sessions.length+' séance(s).\n(Une copie de vos données actuelles sera conservée.)','Remplacer',true);
   if(!ok)return;
-  backupPrev();state=d;open=new Set(state.modules.map(m=>m.id));sheetId=null;loadMsg='';save();render();toast('✅ Données restaurées');
+  backupPrev();state=d;open=new Set();sheetId=null;loadMsg='';save();render();toast('✅ Données restaurées');
 }
 function exportJSON(){
   state.meta.lastExport=new Date().toISOString();save();
@@ -1151,21 +1323,25 @@ const A={
   qNext(){if(!qz)return;qz.i++;qz.sel=null;
     if(qz.i>=qz.q.length){state.quizzes.push({d:today(),s:qz.score,t:qz.q.length});state.quizzes=state.quizzes.slice(-30);save()}render()},
   qEnd(){qz=null;render()},
-  startTest(){const pk=drawTest();if(!pk.length){toast('Choisissez d’abord votre programme (onglet 📋)');return}
-    clearInterval(tbTimer);qz=null;tb={items:pk,i:0,res:[],base:0,t0:0,run:false,r:{m:0,p:0,r:0}};window.scrollTo(0,0);render()},
-  goTest(){tab='learn';seg='quiz';A.startTest()},
+  startTest(id){const mode=id||'quick';
+    const pk=mode==='quick'?drawTest().map(it=>({k:'item',it:it,mod:''})):drawJury(mode);
+    if(!pk.length){toast('Aucune épreuve disponible : vérifiez votre programme (onglet 📋)');return}
+    clearInterval(tbTimer);qz=null;tb={mode:mode,items:pk,i:0,res:[],base:0,t0:0,run:false,rev:false,r:{m:0,p:0,r:0}};window.scrollTo(0,0);render()},
+  goTest(){tab='learn';seg='quiz';window.scrollTo(0,0);render()},
+  tbReveal(){if(tb){tb.rev=true;render()}},
   tbClock(){if(!tb)return;clearInterval(tbTimer);
     if(tb.run){tb.base+=Date.now()-tb.t0;tb.run=false}
     else{tb.t0=Date.now();tb.run=true;tbTimer=setInterval(()=>{const e=$('#tbt');if(e&&tb&&tb.run)e.textContent=fmtClock(tbMs())},250)}
     render()},
   tbRate(id,t){if(tb){tb.r[t.dataset.k]=+t.dataset.v;render()}},
-  tbNext(){if(!tb||!(tb.r.m&&tb.r.p&&tb.r.r))return;
-    const ms=tbMs(),it=tb.items[tb.i];clearInterval(tbTimer);tb.run=false;
-    tb.res.push({id:it.id,name:it.name,avg:(tb.r.m+tb.r.p+tb.r.r)/3,ms:ms});
-    tb.i++;tb.base=0;tb.r={m:0,p:0,r:0};
+  tbNext(){if(!tb)return;const e=tb.items[tb.i],qa=e.k==='qa';
+    if(!(qa?tb.r.m:(tb.r.m&&tb.r.p&&tb.r.r)))return;
+    const ms=qa?0:tbMs();clearInterval(tbTimer);tb.run=false;
+    tb.res.push({id:qa?'':e.it.id,name:qa?e.name:e.it.name,avg:qa?tb.r.m:(tb.r.m+tb.r.p+tb.r.r)/3,ms:ms,mod:e.mod||''});
+    tb.i++;tb.base=0;tb.rev=false;tb.r={m:0,p:0,r:0};
     if(tb.i>=tb.items.length){const avg=tb.res.reduce((a,x)=>a+x.avg,0)/tb.res.length;
       state.tests.push({d:today(),avg:avg,items:tb.res.map(x=>({id:x.id,name:x.name,avg:x.avg,ms:x.ms}))});state.tests=state.tests.slice(-20);
-      stamp(tb.items.map(x=>x.id),today());save()}
+      stamp(tb.items.filter(x=>x.k==='item').map(x=>x.it.id),today());save()}
     window.scrollTo(0,0);render()},
   tbEnd(){clearInterval(tbTimer);tb=null;render()},
   today(id){find(id).last=today();save();render()},
@@ -1187,6 +1363,12 @@ const A={
   async editMod(id){const m=find(id);const r=await ask('Renommer le module',[{k:'name',label:'Nom',req:1}],m);if(!r)return;m.name=r.name;save();render()},
   async delMod(id){const m=find(id);if(!await confirmBox('Supprimer le module « '+m.name+' » et ses '+m.items.length+' élément(s) ?','Supprimer',true))return;
     const before=snap();state.modules=state.modules.filter(x=>x.id!==id);save();render();toast('Module supprimé',()=>restoreSnap(before))},
+  async bulkLvl(id){const m=find(id);if(!m||!m.items)return;
+    const r=await ask('Niveau de tous les éléments',[{k:'lv',label:'Mettre tous les éléments de « '+m.name+' » au niveau…',type:'select',opts:LV.map((l,i)=>[i,l.e+' '+l.t])}],{lv:0},'Appliquer');if(!r)return;
+    const v=L(r.lv),before=snap();m.items.forEach(i=>{if(v===3&&i.level!==3)i.done=today();else if(v<3)i.done='';i.level=v});
+    save();render();toast('Niveau appliqué à '+m.items.length+' élément(s)',()=>restoreSnap(before))},
+  async resetProg(){if(!await confirmBox('Revenir au programme du club ?\nTous les éléments du programme du club (Taegeuk 1 à 7, kibon, théorie, arbitrage, combat, self-défense) seront remis « au programme », et ceux qui manquent seront recréés. Vos niveaux, notes et séances sont conservés.','Revenir',true))return;
+    const before=snap();clubSync(state,true);link(state);save();render();toast('Programme du club rétabli',()=>restoreSnap(before))},
   progAll(id,t){const v=t.dataset.v==='1';const items=id==='poo'?state.poomsae:(find(id)||{items:[]}).items;items.forEach(i=>{i.inProgram=v;if(!v)i.ready=false});save();render()},
   async newSes(){const r=await sessionDialog({date:today(),duration:60,rating:3},'Nouvelle séance');if(!r)return;
     state.sessions.push({id:uid(),date:pd(r.date)?r.date:today(),duration:r.duration,modules:sesMods(r.items,[]),items:r.items,techniques:r.techniques,difficulties:r.difficulties,advice:r.advice,next:r.next,rating:r.rating});
@@ -1201,9 +1383,9 @@ const A={
   importPaste(){const v=$('#paste').value.trim();if(!v){toast('Collez d’abord le JSON');return}importText(v)},
   async restorePrev(){const p=getPrev();if(!p){toast('Aucune version précédente');return}
     if(!await confirmBox('Revenir à la version précédente de vos données ?\nVos données actuelles seront gardées comme « version précédente ».','Revenir',true))return;
-    backupPrev();state=p.data;open=new Set(state.modules.map(m=>m.id));sheetId=null;save();render();toast('✅ Version précédente restaurée')},
+    backupPrev();state=p.data;open=new Set();sheetId=null;save();render();toast('✅ Version précédente restaurée')},
   async reset(){if(!await confirmBox('Effacer TOUTES vos données et revenir aux valeurs par défaut ?\nUne copie reste récupérable dans « Version précédente ». Pensez aussi à exporter.','Réinitialiser',true))return;
-    backupPrev();state=defaults();open=new Set(state.modules.map(m=>m.id));sheetId=null;loadMsg='';save();render();toast('Données réinitialisées')}
+    backupPrev();state=defaults();open=new Set();sheetId=null;loadMsg='';save();render();toast('Données réinitialisées')}
 };
 document.addEventListener('click',e=>{
   if(e.target.id==='sheet'){A.closeSheet();return}
@@ -1226,11 +1408,17 @@ document.addEventListener('change',e=>{
   save();if(t.dataset.r)render();
 });
 document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='techq'){techQ=t.value;$('#techlist').innerHTML=techListHtml();return}
+  if(t.dataset&&t.dataset.slot!==undefined&&t.dataset.slot!==''){
+    const o=find(t.dataset.id);if(!isItem(o))return;const k=+t.dataset.slot;
+    o.slots=Array.isArray(o.slots)?o.slots.slice():[];while(o.slots.length<=k)o.slots.push('');o.slots[k]=t.value;save();return}
   if(e.target.id==='lexq'){lexQ=e.target.value;$('#lexlist').innerHTML=lexHtml()}
 });
 document.addEventListener('toggle',e=>{
   const d=e.target;if(!d.dataset)return;
   if(d.dataset.mid){d.open?open.add(d.dataset.mid):open.delete(d.dataset.mid)}
+  if(d.dataset.pid){d.open?pOpen.add(d.dataset.pid):pOpen.delete(d.dataset.pid)}
   if(d.dataset.dk){d.open?dOpen.add(d.dataset.dk):dOpen.delete(d.dataset.dk)}
 },true);
 document.addEventListener('keydown',e=>{
